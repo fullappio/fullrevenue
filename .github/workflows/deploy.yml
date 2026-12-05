@@ -1,0 +1,186 @@
+name: deploy
+
+# Branch rules (prd/fullrevenue/PRD.md):
+#   dev  -> deploys to https://up.mabza.dev (Cloudflare account Mabza, dev tests)
+#   main -> deploys to https://up.vocostar.com (Vocostar) AND https://up.fullapp.io (FullApp)
+#
+# When CLOUDFLARE_API_TOKEN is not set in GitHub Actions secrets, this workflow exits cleanly
+# (deploys run locally via Wrangler OAuth through scripts/rust/git-hook-pre-push.sh).
+on:
+  push:
+    branches: [dev, main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  check:
+    name: Check Cloudflare CI credentials
+    runs-on: ubuntu-latest
+    outputs:
+      enabled: ${{ steps.tok.outputs.enabled }}
+    steps:
+      - id: tok
+        env:
+          TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          if [ -n "$TOKEN" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "CLOUDFLARE_API_TOKEN not set: skipping CI deploy (deploys use local Wrangler OAuth)."
+          fi
+
+  build:
+    name: Build dashboard and Worker once
+    needs: check
+    if: needs.check.outputs.enabled == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: "1.95.0"
+          targets: wasm32-unknown-unknown
+      - name: Install OpenSSL headers (worker-build)
+        run: sudo apt-get update && sudo apt-get install -y libssl-dev pkg-config
+      - name: Install binaryen (wasm-opt)
+        run: |
+          set -euo pipefail
+          curl -fsSL https://github.com/WebAssembly/binaryen/releases/download/version_123/binaryen-version_123-x86_64-linux.tar.gz | tar xz -C /tmp
+          sudo install -m 0755 /tmp/binaryen-version_123/bin/wasm-opt /usr/local/bin/wasm-opt
+          sudo cp -a /tmp/binaryen-version_123/lib/. /usr/local/lib/ 2>/dev/null || true
+          sudo ldconfig
+          wasm-opt --version
+      - name: Install Trunk 0.22.1
+        run: |
+          set -euo pipefail
+          curl -fsSL https://github.com/trunk-rs/trunk/releases/download/v0.22.1/trunk-x86_64-unknown-linux-gnu.tar.gz | tar xz -C /usr/local/bin
+          trunk --version
+      - name: Install worker-build 0.9.0
+        run: cargo install worker-build --version 0.9.0 --locked
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: |
+            . -> target
+            apps/dashboard-rust -> target
+      - name: Build Leptos dashboard
+        run: scripts/rust/build-dashboard.sh
+      - name: Build Cloudflare Worker
+        run: scripts/rust/build-worker.sh
+      - name: Upload dashboard dist
+        uses: actions/upload-artifact@v4
+        with:
+          name: dashboard-dist
+          path: apps/dashboard-rust/dist
+          retention-days: 1
+      - name: Upload Worker build
+        uses: actions/upload-artifact@v4
+        with:
+          name: worker-build
+          path: crates/fr-api-worker/build
+          retention-days: 1
+
+  deploy-dev:
+    name: Deploy dev (up.mabza.dev)
+    if: needs.check.outputs.enabled == 'true' && github.ref == 'refs/heads/dev'
+    needs: [check, build]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: dashboard-dist
+          path: apps/dashboard-rust/dist
+      - uses: actions/download-artifact@v4
+        with:
+          name: worker-build
+          path: crates/fr-api-worker/build
+      - name: Deploy and smoke test up.mabza.dev
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          FULLREVENUE_CF_ACCOUNT_DEV: ${{ secrets.FULLREVENUE_CF_ACCOUNT_DEV }}
+          FULLREVENUE_SIGNING_KEY: ${{ secrets.FULLREVENUE_SIGNING_KEY }}
+          FULLREVENUE_ENCRYPTION_KEY_DEV: ${{ secrets.FULLREVENUE_ENCRYPTION_KEY_DEV }}
+          FULLREVENUE_LICENSE_KEY: ${{ secrets.FULLREVENUE_LICENSE_KEY }}
+          FULLREVENUE_SKIP_DASHBOARD_BUILD: "1"
+          FULLREVENUE_SKIP_WORKER_BUILD: "1"
+        run: scripts/rust/deploy-cloudflare.sh --instance dev --all
+
+  deploy-vocostar:
+    name: Deploy prod Vocostar (up.vocostar.com)
+    if: needs.check.outputs.enabled == 'true' && github.ref == 'refs/heads/main'
+    needs: [check, build]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: dashboard-dist
+          path: apps/dashboard-rust/dist
+      - uses: actions/download-artifact@v4
+        with:
+          name: worker-build
+          path: crates/fr-api-worker/build
+      - name: Deploy and smoke test up.vocostar.com
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          FULLREVENUE_CF_ACCOUNT_PROD: ${{ secrets.FULLREVENUE_CF_ACCOUNT_PROD }}
+          FULLREVENUE_SIGNING_KEY: ${{ secrets.FULLREVENUE_SIGNING_KEY }}
+          FULLREVENUE_ENCRYPTION_KEY_PROD: ${{ secrets.FULLREVENUE_ENCRYPTION_KEY_PROD }}
+          FULLREVENUE_LICENSE_KEY: ${{ secrets.FULLREVENUE_LICENSE_KEY }}
+          FULLREVENUE_SKIP_DASHBOARD_BUILD: "1"
+          FULLREVENUE_SKIP_WORKER_BUILD: "1"
+        run: scripts/rust/deploy-cloudflare.sh --instance prod --all
+
+  deploy-fullapp:
+    name: Deploy prod FullApp (up.fullapp.io)
+    if: needs.check.outputs.enabled == 'true' && github.ref == 'refs/heads/main'
+    needs: [check, build]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: dashboard-dist
+          path: apps/dashboard-rust/dist
+      - uses: actions/download-artifact@v4
+        with:
+          name: worker-build
+          path: crates/fr-api-worker/build
+      - name: Deploy and smoke test up.fullapp.io
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          FULLREVENUE_CF_ACCOUNT_FULLAPP: ${{ secrets.FULLREVENUE_CF_ACCOUNT_FULLAPP }}
+          FULLREVENUE_SIGNING_KEY: ${{ secrets.FULLREVENUE_SIGNING_KEY }}
+          FULLREVENUE_ENCRYPTION_KEY_FULLAPP: ${{ secrets.FULLREVENUE_ENCRYPTION_KEY_FULLAPP }}
+          FULLREVENUE_LICENSE_KEY: ${{ secrets.FULLREVENUE_LICENSE_KEY }}
+          FULLREVENUE_SKIP_DASHBOARD_BUILD: "1"
+          FULLREVENUE_SKIP_WORKER_BUILD: "1"
+        run: scripts/rust/deploy-cloudflare.sh --instance fullapp --all

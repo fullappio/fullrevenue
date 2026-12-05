@@ -11,4 +11,8 @@
 set -euo pipefail
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 cd "$root/crates/fr-api-worker"
+if [ "${FULLREVENUE_SKIP_WORKER_BUILD:-0}" = "1" ] && [ -f build/index.js ]; then
+  echo "Reusing prebuilt Worker in crates/fr-api-worker/build"
+  exit 0
+fi
 exec worker-build --release

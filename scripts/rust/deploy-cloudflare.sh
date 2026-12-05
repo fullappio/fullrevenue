@@ -1,21 +1,23 @@
 #!/usr/bin/env bash
 # Deploys a FullRevenue instance: the Rust Worker on Cloudflare, D1 as the database.
 #
-#   scripts/rust/deploy-cloudflare.sh --instance dev  --check     # resources and secrets, no changes
-#   scripts/rust/deploy-cloudflare.sh --instance dev  --schema    # apply pending D1 migrations
-#   scripts/rust/deploy-cloudflare.sh --instance dev  --deploy    # build, deploy, set secrets
-#   scripts/rust/deploy-cloudflare.sh --instance dev  --smoke     # live checks against the host
-#   scripts/rust/deploy-cloudflare.sh --instance prod --all       # schema + deploy + smoke
+#   scripts/rust/deploy-cloudflare.sh --instance dev     --check     # resources and secrets, no changes
+#   scripts/rust/deploy-cloudflare.sh --instance dev     --schema    # apply pending D1 migrations
+#   scripts/rust/deploy-cloudflare.sh --instance dev     --deploy    # build, deploy, set secrets
+#   scripts/rust/deploy-cloudflare.sh --instance dev     --smoke     # live checks against the host
+#   scripts/rust/deploy-cloudflare.sh --instance prod    --all       # schema + deploy + smoke (Vocostar)
+#   scripts/rust/deploy-cloudflare.sh --instance fullapp --all       # schema + deploy + smoke (FullApp)
 #
-# Instances (prd/fullrevenue/PRD.md):
-#   dev  → https://up.mabza.dev     Cloudflare account Mabza,    Worker/D1 fullrevenue-dev, R2 fullrevenue-dev-exports
-#   prod → https://up.vocostar.com  Cloudflare account Vocostar, Worker/D1 fullrevenue,     R2 fullrevenue-exports
+# Instances (prd/fullrevenue/PRD.md — always `up.<domain>` by default):
+#   dev     → https://up.mabza.dev     Cloudflare account Mabza,    Worker/D1 fullrevenue-dev, R2 fullrevenue-dev-exports
+#   prod    → https://up.vocostar.com  Cloudflare account Vocostar, Worker/D1 fullrevenue,     R2 fullrevenue-exports
+#   fullapp → https://up.fullapp.io    Cloudflare account FullApp,  Worker/D1 fullrevenue,     R2 fullrevenue-exports
 #
-# Authentication: wrangler's own OAuth login (`wrangler login`), no API token.
-# Values come from ~/.config/fullrevenue/instances.env, loaded by name and never printed:
-#   FULLREVENUE_CF_ACCOUNT_DEV, FULLREVENUE_CF_ACCOUNT_PROD   Cloudflare account ids
-#   FULLREVENUE_SIGNING_KEY                                   Ed25519 root key (both instances)
-#   FULLREVENUE_ENCRYPTION_KEY_DEV, FULLREVENUE_ENCRYPTION_KEY_PROD
+# Authentication: CLOUDFLARE_API_TOKEN in CI (GitHub Actions), or wrangler's OAuth login locally.
+# Values come from the environment or ~/.config/fullrevenue/instances.env, loaded by name and never printed:
+#   FULLREVENUE_CF_ACCOUNT_DEV, FULLREVENUE_CF_ACCOUNT_PROD, FULLREVENUE_CF_ACCOUNT_FULLAPP
+#   FULLREVENUE_SIGNING_KEY                                   Ed25519 root key (all instances)
+#   FULLREVENUE_ENCRYPTION_KEY_DEV, FULLREVENUE_ENCRYPTION_KEY_PROD, FULLREVENUE_ENCRYPTION_KEY_FULLAPP
 # Optional Worker secrets, set when present in that file: FULLREVENUE_STRIPE_CONNECT_*,
 # FULLREVENUE_GOOGLE_OAUTH_CLIENT_*, FULLREVENUE_LICENSE_KEY.
 #
@@ -53,18 +55,26 @@ case "$instance" in
     host="up.vocostar.com"; mail_domain="vocostar.com"
     account_var="FULLREVENUE_CF_ACCOUNT_PROD"; enc_var="FULLREVENUE_ENCRYPTION_KEY_PROD"
     ee_dev="" ;;
-  *) die "--instance dev|prod" ;;
+  fullapp)
+    worker="fullrevenue"; db="fullrevenue"; bucket="fullrevenue-exports"
+    host="up.fullapp.io"; mail_domain="fullapp.io"
+    account_var="FULLREVENUE_CF_ACCOUNT_FULLAPP"; enc_var="FULLREVENUE_ENCRYPTION_KEY_FULLAPP"
+    ee_dev="" ;;
+  *) die "--instance dev|prod|fullapp" ;;
 esac
 
-[ -r "$env_file" ] || die "$env_file is missing"
-set -a
-# shellcheck disable=SC1090
-. "$env_file"
-set +a
+if [ -r "$env_file" ]; then
+  set -a
+  # shellcheck disable=SC1090
+  . "$env_file"
+  set +a
+fi
 CLOUDFLARE_ACCOUNT_ID="${!account_var:-}"
-[ -n "$CLOUDFLARE_ACCOUNT_ID" ] || die "$account_var is not set in $env_file"
+[ -n "$CLOUDFLARE_ACCOUNT_ID" ] || die "$account_var is not set (environment or $env_file)"
 export CLOUDFLARE_ACCOUNT_ID
-unset CLOUDFLARE_API_TOKEN
+if [ -z "${CLOUDFLARE_API_TOKEN:-}" ]; then
+  unset CLOUDFLARE_API_TOKEN
+fi
 
 wrangler() { pnpm exec wrangler "$@"; }
 deploy_config="crates/fr-api-worker/wrangler.deploy.$instance.toml"
@@ -122,7 +132,7 @@ check() {
 schema() {
   write_config
   say "== D1 migrations ($db)"
-  wrangler d1 migrations apply "$db" --remote --config "$deploy_config"
+  wrangler d1 migrations apply "$db" --remote -y --config "$deploy_config"
 }
 
 put_secrets() {
@@ -152,9 +162,13 @@ NODE
 
 deploy() {
   write_config
-  command -v wasm-opt >/dev/null || die "wasm-opt (binaryen) is needed for the dashboard build"
-  say "== dashboard"
-  scripts/rust/build-dashboard.sh
+  if [ "${FULLREVENUE_SKIP_DASHBOARD_BUILD:-0}" = "1" ] && [ -f apps/dashboard-rust/dist/index.html ]; then
+    say "== dashboard (reusing prebuilt dist)"
+  else
+    command -v wasm-opt >/dev/null || die "wasm-opt (binaryen) is needed for the dashboard build"
+    say "== dashboard"
+    scripts/rust/build-dashboard.sh
+  fi
   say "== Worker $worker → https://$host"
   WASM_BINDGEN_BIN=wasm-bindgen wrangler deploy --config "$deploy_config"
   say "== secrets"

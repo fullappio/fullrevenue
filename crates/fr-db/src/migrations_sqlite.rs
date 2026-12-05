@@ -50,6 +50,13 @@ pub const MIGRATIONS: &[Migration] = &[
         sql: include_str!("../../../packages/db/migrations-sqlite/0002_chart_rollup_batches.sql"),
         enterprise: false,
     },
+    Migration {
+        name: "0003_onboardings_and_deep_links.sql",
+        sql: include_str!(
+            "../../../packages/db/migrations-sqlite/0003_onboardings_and_deep_links.sql"
+        ),
+        enterprise: false,
+    },
 ];
 
 /// The table wrangler creates for D1 migrations, verbatim.
@@ -233,7 +240,14 @@ mod tests {
     async fn enterprise_is_applied_when_turned_on_later() {
         let client = crate::client::open_sqlite_memory().expect("an in-memory database");
         let ran = apply(&client, false).await.expect("core applies");
-        assert_eq!(ran, vec!["0000_init.sql", "0002_chart_rollup_batches.sql"]);
+        assert_eq!(
+            ran,
+            vec![
+                "0000_init.sql",
+                "0002_chart_rollup_batches.sql",
+                "0003_onboardings_and_deep_links.sql"
+            ]
+        );
         assert!(
             !schema_present(&client, schema_sqlite::TABLE_NAMES_EE)
                 .await
@@ -251,6 +265,7 @@ mod tests {
             vec![
                 "0000_init.sql",
                 "0002_chart_rollup_batches.sql",
+                "0003_onboardings_and_deep_links.sql",
                 "0001_ee.sql"
             ]
         );
@@ -267,13 +282,20 @@ mod tests {
             .await
             .unwrap();
         let ran = apply(&client, true).await.expect("later files apply");
-        assert_eq!(ran, vec!["0002_chart_rollup_batches.sql"]);
+        assert_eq!(
+            ran,
+            vec![
+                "0002_chart_rollup_batches.sql",
+                "0003_onboardings_and_deep_links.sql"
+            ]
+        );
         assert_eq!(
             names(&client).await,
             vec![
                 "0000_init.sql",
                 "0001_ee.sql",
-                "0002_chart_rollup_batches.sql"
+                "0002_chart_rollup_batches.sql",
+                "0003_onboardings_and_deep_links.sql"
             ]
         );
         assert!(
@@ -311,6 +333,9 @@ mod tests {
                 .await
                 .contains(&"build_partial".to_owned())
         );
-        assert_eq!(names(&client).await, vec!["0000_init.sql"]);
+        assert_eq!(
+            names(&client).await,
+            vec!["0000_init.sql", "0003_onboardings_and_deep_links.sql"]
+        );
     }
 }

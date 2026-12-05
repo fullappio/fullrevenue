@@ -23,10 +23,12 @@ mod billing;
 mod catalog;
 mod charts;
 mod cloudflare;
+mod connect;
 mod country;
 mod currency_grants;
 pub mod customer_counts;
 mod customers;
+mod deep_links;
 mod deferred;
 mod discounts;
 mod ee;
@@ -56,6 +58,7 @@ mod moves;
 mod notifications;
 mod oauth;
 pub mod offerings;
+mod onboardings;
 mod organizations;
 mod outreach;
 mod paddle_client;
@@ -181,6 +184,8 @@ pub fn router_with_state(state: AppState) -> Router {
         .merge(sdk::routes())
         .merge(offerings::routes())
         .merge(receipts::routes())
+        .merge(onboardings::sdk_routes())
+        .merge(deep_links::sdk_routes())
         // The SDK middleware's subscriber-token pin (`pinSubscriber`). Store notifications are
         // mounted before the SDK routes in `app.ts` (a Google push carries its own JWT), so they
         // are merged after the layer.
@@ -219,6 +224,9 @@ pub fn router_with_state(state: AppState) -> Router {
         .merge(metrics::routes())
         .merge(paywalls::routes())
         .merge(paywalls_write::routes())
+        .merge(onboardings::routes())
+        .merge(deep_links::routes())
+        .merge(connect::routes())
         .merge(product_edits::routes())
         .merge(store_products::routes())
         .merge(targeting::routes())

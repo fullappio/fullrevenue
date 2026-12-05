@@ -768,6 +768,10 @@ mod tests {
         }
         for path in [
             "/.well-known/fullrevenue-signing-key",
+            "/.well-known/fullrevenue.json",
+            "/.well-known/apple-app-site-association",
+            "/.well-known/assetlinks.json",
+            "/l/proj_1/summer",
             "/login",
             "/verified/acme",
             "/app.css",

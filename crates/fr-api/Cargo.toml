@@ -40,6 +40,8 @@ fr-charts = { path = "../fr-charts" }
 fr-db = { path = "../fr-db" }
 fr-ee = { path = "../fr-ee" }
 fr-importer = { path = "../fr-importer" }
+fr-links = { path = "../fr-links" }
+fr-onboardings = { path = "../fr-onboardings" }
 fr-paywalls = { path = "../fr-paywalls" }
 fr-secrets = { path = "../fr-secrets" }
 fr-stores = { path = "../fr-stores" }

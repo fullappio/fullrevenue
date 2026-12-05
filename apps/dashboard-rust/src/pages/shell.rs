@@ -130,6 +130,8 @@ const NAV: &[Entry] = &[
         ],
     ),
     link("Paywalls", "paywalls", "paywalls", None, false, None),
+    link("Onboardings", "onboardings", "funnels", None, false, None),
+    link("Deep links", "deep-links", "web", None, false, None),
     link("Targeting", "targeting", "targeting", None, false, None),
     link(
         "Experiments",

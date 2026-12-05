@@ -2,7 +2,7 @@
 # The dashboard is its own workspace (apps/dashboard-rust) because Leptos CSR only builds for wasm32.
 [workspace]
 resolver = "2"
-members = ["crates/fr-core", "crates/fr-db", "crates/fr-api", "crates/fr-api-node", "crates/fr-api-worker", "crates/fr-stores", "crates/fr-charts", "crates/fr-paywalls", "crates/fr-secrets", "crates/fr-ee", "crates/fr-assistant", "crates/fr-email-spike", "crates/fr-importer", "crates/fr-cli", "crates/fr-mcp", "crates/fr-test-support"]
+members = ["crates/fr-core", "crates/fr-db", "crates/fr-api", "crates/fr-api-node", "crates/fr-api-worker", "crates/fr-stores", "crates/fr-charts", "crates/fr-paywalls", "crates/fr-onboardings", "crates/fr-links", "crates/fr-secrets", "crates/fr-ee", "crates/fr-assistant", "crates/fr-email-spike", "crates/fr-importer", "crates/fr-cli", "crates/fr-mcp", "crates/fr-test-support"]
 exclude = ["apps/dashboard-rust"]
 
 [workspace.package]

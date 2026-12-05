@@ -27,7 +27,7 @@ cargo test --workspace --exclude fr-api-worker ${CARGO_JOBS:+--jobs "$CARGO_JOBS
 
 if [ "$FAST" = "0" ]; then
   echo "== wasm32 checks"
-  for p in fr-core fr-db fr-api fr-stores fr-charts; do
+  for p in fr-core fr-db fr-api fr-stores fr-charts fr-onboardings fr-links; do
     cargo check -p "$p" --target wasm32-unknown-unknown
   done
   if [ -f crates/fr-api-worker/Cargo.toml ]; then

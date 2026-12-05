@@ -43,6 +43,7 @@ use crate::pages::catalog_products::ProductsPage;
 use crate::pages::charts::ChartsPage;
 use crate::pages::customer_detail::CustomerDetailPage;
 use crate::pages::customers::CustomersPage;
+use crate::pages::deep_links::DeepLinksPage;
 use crate::pages::experiments::ExperimentsPage;
 use crate::pages::exports::{ExportDetailPage, ExportNewPage, ExportsListPage};
 use crate::pages::funnels::FunnelsPage;
@@ -55,6 +56,7 @@ use crate::pages::lifecycle_support::SupportPage;
 use crate::pages::lifecycle_winback::WinbackListPage;
 use crate::pages::login::LoginPage;
 use crate::pages::new_project::NewProjectPage;
+use crate::pages::onboardings::OnboardingsPage;
 use crate::pages::overview::OverviewPage;
 use crate::pages::partner::PartnerIntegrationPage;
 use crate::pages::paywall_editor::PaywallEditorPage;
@@ -134,6 +136,9 @@ fn App() -> impl IntoView {
                 <Route path=path!("/projects/:id/paywalls") view=PaywallsPage />
                 <Route path=path!("/projects/:id/paywalls/templates") view=PaywallGalleryPage />
                 <Route path=path!("/projects/:id/paywalls/:paywall_id") view=PaywallEditorPage />
+                <Route path=path!("/projects/:id/onboardings") view=OnboardingsPage />
+                <Route path=path!("/projects/:id/onboardings/:onboarding_id") view=OnboardingsPage />
+                <Route path=path!("/projects/:id/deep-links") view=DeepLinksPage />
                 <Route path=path!("/projects/:id/settings") view=ProjectSettingsPage />
                 <Route path=path!("/projects/:id/settings/:tab") view=ProjectSettingsPage />
                 <Route path=path!("/projects/:id/integrations/webhooks") view=WebhooksPage />

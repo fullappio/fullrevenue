@@ -1,0 +1,12 @@
+# Keep the Rust self-host build context small: the image only needs the Cargo workspace.
+target
+**/target
+node_modules
+**/node_modules
+# Generated self-host secrets (.env, deploy/docker/.env) must never enter the build context.
+.env
+**/.env
+apps/dashboard-rust/dist
+apps/site-rust/public
+crates/fr-api-worker/build
+.git

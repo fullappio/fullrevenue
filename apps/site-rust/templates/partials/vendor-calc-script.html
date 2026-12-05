@@ -1,0 +1,26 @@
+{# Ported verbatim from VendorCalc.astro. #}
+<script>
+  document.querySelectorAll(".vcalc").forEach((root) => {
+    const d = JSON.parse(root.dataset.calc);
+    const q = (s) => root.querySelector(s);
+    const fmt = (n) => "$" + Math.round(n).toLocaleString("en-US");
+    const render = () => {
+      const m = Math.max(0, Number(q(".mtr").value) || 0);
+      const plan = d.plans.find((p) => p.id === (q(".plan")?.value ?? d.plans[0].id)) ?? d.plans[0];
+      const share = q(".share") ? Number(q(".share").value) / 100 : 1;
+      if (q(".share-out")) q(".share-out").textContent = String(Math.round(share * 100));
+      const billed = m * share;
+      const v = (billed < plan.from ? 0 : billed * plan.rate) + plan.fee;
+      const r = Math.min(d.rd.cap, Math.max(0, m - d.rd.from) * d.rd.rate);
+      const max = Math.max(v, r, 1);
+      q(".v-amt").textContent = fmt(v); q(".r-amt").textContent = fmt(r);
+      q(".v-bar").style.width = (v / max) * 100 + "%"; q(".r-bar").style.width = (r / max) * 100 + "%";
+      q(".diff").textContent = `A month at ${fmt(m)} of tracked revenue: ${fmt(v * 12)} a year on ${plan.label.replace(/ \(.*\)/, "") || "this plan"} against ${fmt(r * 12)} on FullRevenue Pro.`;
+    };
+    q(".mtr").addEventListener("input", () => { q(".mtr-range").value = q(".mtr").value; render(); });
+    q(".mtr-range").addEventListener("input", () => { q(".mtr").value = q(".mtr-range").value; render(); });
+    q(".plan")?.addEventListener("change", render);
+    q(".share")?.addEventListener("input", render);
+    render();
+  });
+</script>

@@ -1,0 +1,32 @@
+# Trunk, the build tool for the Leptos CSR app (https://trunkrs.dev).
+# `trunk serve` builds the wasm bundle, serves ./dist on :8091 and proxies the API to the running
+# server (the React e2e server listens on :5199 in development).
+# Deep links (/projects/<id>/overview) are served by the SPA: Trunk answers any unknown path with
+# index.html. The API prefixes below are proxied, nothing else.
+#
+# Port 8091: on this machine 8080 belongs to an unrelated Firebase emulator.
+
+[build]
+target = "index.html"
+dist = "dist"
+filehash = false
+
+[serve]
+port = 8091
+open = false
+addresses = ["127.0.0.1"]
+
+[[proxy]]
+backend = "http://127.0.0.1:5199/auth"
+
+[[proxy]]
+backend = "http://127.0.0.1:5199/v1"
+
+[[proxy]]
+backend = "http://127.0.0.1:5199/v2"
+
+[[proxy]]
+backend = "http://127.0.0.1:5199/rcbilling"
+
+[[proxy]]
+backend = "http://127.0.0.1:5199/agents"

@@ -1,0 +1,3 @@
+{% extends "docs-page.html" %}
+
+{% block jsonld %}{% set dp = load_data(path="data/doc_pages.json") %}{% set sectionpages = dp.pages | get(key=section.extra.section) %}{% set page = sectionpages | get(key=section.extra.slug) %}<script type="application/ld+json">{{ page.jsonld | safe }}</script>{% endblock %}

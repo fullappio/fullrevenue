@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block jsonld %}<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://up.vocostar.com/#organization","name":"FullRevenue","url":"https://up.vocostar.com","logo":{"@type":"ImageObject","url":"https://up.vocostar.com/android-chrome-512.png","width":512,"height":512},"sameAs":["https://github.com/fullappio","https://github.com/fullappio/fullrevenue"],"contactPoint":[{"@type":"ContactPoint","contactType":"customer support","url":"https://github.com/fullappio/fullrevenue/issues"},{"@type":"ContactPoint","contactType":"security","url":"https://github.com/fullappio/fullrevenue/security/advisories/new"}]},{"@type":"WebPage","@id":"https://up.vocostar.com/compare#webpage","name":"Compare in-app subscription platforms","description":"Sourced comparisons of FullRevenue, RevenueCat, Adapty, Superwall, Qonversion and Apphud: price at each revenue level, open source and features.","url":"https://up.vocostar.com/compare","inLanguage":"en","isPartOf":{"@id":"https://up.vocostar.com/#website"},"publisher":{"@id":"https://up.vocostar.com/#organization"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://up.vocostar.com/og/compare.png","width":1200,"height":630},"dateModified":"2026-11-23"},{"@type":"ItemList","name":"Compare in-app subscription platforms","numberOfItems":12,"itemListElement":[{"@type":"ListItem","position":1,"name":"FullRevenue vs RevenueCat","url":"https://up.vocostar.com/compare/fullrevenue-vs-revenuecat"},{"@type":"ListItem","position":2,"name":"FullRevenue vs Adapty","url":"https://up.vocostar.com/compare/fullrevenue-vs-adapty"},{"@type":"ListItem","position":3,"name":"FullRevenue vs Qonversion","url":"https://up.vocostar.com/compare/fullrevenue-vs-qonversion"},{"@type":"ListItem","position":4,"name":"FullRevenue vs Superwall","url":"https://up.vocostar.com/compare/fullrevenue-vs-superwall"},{"@type":"ListItem","position":5,"name":"FullRevenue vs Apphud","url":"https://up.vocostar.com/compare/fullrevenue-vs-apphud"},{"@type":"ListItem","position":6,"name":"RevenueCat vs Adapty","url":"https://up.vocostar.com/compare/revenuecat-vs-adapty"},{"@type":"ListItem","position":7,"name":"RevenueCat vs Superwall","url":"https://up.vocostar.com/compare/revenuecat-vs-superwall"},{"@type":"ListItem","position":8,"name":"RevenueCat vs Qonversion","url":"https://up.vocostar.com/compare/revenuecat-vs-qonversion"},{"@type":"ListItem","position":9,"name":"RevenueCat vs Stripe","url":"https://up.vocostar.com/compare/revenuecat-vs-stripe"},{"@type":"ListItem","position":10,"name":"RevenueCat vs Superwall vs FullRevenue","url":"https://up.vocostar.com/compare/revenuecat-vs-superwall-vs-fullrevenue"},{"@type":"ListItem","position":11,"name":"The open-source RevenueCat alternative","url":"https://up.vocostar.com/revenuecat-alternative"},{"@type":"ListItem","position":12,"name":"Best RevenueCat alternatives in 2026","url":"https://up.vocostar.com/revenuecat-alternatives"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://up.vocostar.com/"},{"@type":"ListItem","position":2,"name":"Compare","item":"https://up.vocostar.com/compare"}]}]}</script>{% endblock %}
+
+{% block page_css %}
+.clipwrap[data-astro-cid-bo6n2p7j]{margin:0 auto 72px}.card[data-astro-cid-bo6n2p7j]{transition:background var(--fast) var(--ease);text-decoration:none}.card[data-astro-cid-bo6n2p7j]:hover{background:var(--hover)}.top[data-astro-cid-bo6n2p7j]{justify-content:space-between;align-items:center;min-height:4px;display:flex}.logo[data-astro-cid-bo6n2p7j]{border:1px solid var(--border);background:#fff;place-items:center;width:44px;height:44px;display:inline-grid}.logo[data-astro-cid-bo6n2p7j] img[data-astro-cid-bo6n2p7j]{object-fit:contain;width:28px;height:28px}.h2[data-astro-cid-bo6n2p7j].sm{font-size:clamp(28px,3.4vw,40px)}
+.clip[data-astro-cid-zsudem6h]{margin:0}.frame[data-astro-cid-zsudem6h]{background:var(--panel)}.frame[data-astro-cid-zsudem6h] img[data-astro-cid-zsudem6h]{object-fit:cover;width:100%;height:100%;display:block}video[data-astro-cid-zsudem6h]{object-fit:cover;opacity:0;pointer-events:none;background:#fff;width:100%;height:100%;transition:opacity .2s ease-out;position:absolute;inset:0}video[data-astro-cid-zsudem6h].on{opacity:1}@media (prefers-reduced-motion:reduce){video[data-astro-cid-zsudem6h]{transition:none}}
+{% endblock %}
+
+{% block content %}
+{% set compare = load_data(path="data/compare.json") %}
+{% set crumb_name = "Compare" %}{% include "partials/breadcrumbs.html" %}
+
+  <div class="wrap" data-astro-cid-bo6n2p7j>
+    <header class="page-head">
+      <p class="label">Compare</p>
+      <h1>Compare in-app subscription platforms</h1>
+      <p class="lede">Every subscription platform charges about 1% of tracked revenue once you pass its free limit. <strong>FullRevenue</strong> is the open-source option: it works with the RevenueCat SDK, and FullRevenue Cloud is free until your app makes $10,000 a month, then 0.5% of revenue above that, never more than $999 a month. Sign up at up.vocostar.com/signup. These pages compare it, feature by feature and price by price, with a source for every claim.</p>
+      <div class="btns" data-astro-cid-bo6n2p7j>
+        <a class="btn" href="https://up.vocostar.com/signup" data-astro-cid-bo6n2p7j>Start for free</a>
+        <a class="btn secondary" href="/docs" data-astro-cid-bo6n2p7j>Read the docs <span class="arrow" data-astro-cid-bo6n2p7j>→</span></a>
+      </div>
+    </header>
+  </div>
+
+{% for g in compare.groups %}  <section class="section{% if loop.first %} first tight{% endif %}" id="{{ g.id }}" data-astro-cid-bo6n2p7j>
+    <div class="wrap" data-astro-cid-bo6n2p7j>
+      <div class="head" data-astro-cid-bo6n2p7j>
+        <h2 class="h2 sm" data-astro-cid-bo6n2p7j>{{ g.title | safe }}</h2>
+{% if g.intro %}        <p class="lede">{{ g.intro | safe }}</p>
+{% endif %}      </div>
+      <div class="grid" data-astro-cid-bo6n2p7j>
+        <div class="gi cols-3" data-astro-cid-bo6n2p7j>
+{% for c in g.cards %}          <a class="cell card" href="{{ c.href }}" data-astro-cid-bo6n2p7j> <div class="top" data-astro-cid-bo6n2p7j>   </div> <h3 class="h3" data-astro-cid-bo6n2p7j>{{ c.title | safe }}</h3> <p data-astro-cid-bo6n2p7j>{{ c.text | safe }}</p> </a>
+{% endfor %}        </div>
+      </div>
+    </div>
+  </section>
+{% endfor %}
+  {% include "partials/cta-band.html" %}
+{% endblock %}

@@ -1,0 +1,17 @@
+Move a project between servers, or from an archive (needs the servers' HTTP API; not ported)
+
+Usage: fullrevenue-cli move [OPTIONS]
+
+Options:
+      --from <URL>           The server the project is on now (or FULLREVENUE_FROM_URL)
+      --from-key <KEY>       A secret API key of the project on --from (or FULLREVENUE_FROM_KEY)
+      --from-archive <FILE>  An archive from `fullrevenue-cli export` instead of --from
+      --to <URL>             The server the project moves to (or FULLREVENUE_TO_URL)
+      --to-token <TOKEN>     An import token from --to (Receive a project, fri_...; or FULLREVENUE_TO_TOKEN)
+      --dry-run              Export and show what would change on the target (rows per table); write nothing
+      --finish               Pause writes on --from, copy again, verify, go live on --to, forward --from there
+      --state <FILE>         State file for resuming (default: ./fullrevenue-move-<from>-to-<to>.json)
+      --replace              Replace a moved-away copy of the project that is still on --to
+      --restart              Ignore the state file and start over
+      --json                 Print the plan, verification and report as JSON
+  -h, --help                 Print help

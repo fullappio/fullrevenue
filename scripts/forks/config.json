@@ -1,0 +1,68 @@
+{
+  "org": "fullappio",
+  "patchBranch": "fullrevenue/main-patches",
+  "releaseBranchPrefix": "fullrevenue/release-",
+  "platforms": [
+    "android",
+    "web"
+  ],
+  "syncBranch": "upstream-sync",
+  "vars": {
+    "brand": "FullRevenue",
+    "brandSlug": "fullrevenue",
+    "mainRepo": "https://github.com/fullappio/fullrevenue",
+    "docsUrl": "https://github.com/fullappio/fullrevenue/tree/main/docs",
+    "lockupBase": "",
+    "apiHost": "https://up.vocostar.com",
+    "assetsHost": "https://up.vocostar.com",
+    "signingPublicKey": "BV5ZcomVqOAyW2IczQw/M3JI7zs9tvMb5vKiY1f6uWE=",
+    "mavenGroup": "io.fullapp.fullrevenue",
+    "mavenRepoUrl": "https://maven.fullapp.io",
+    "mavenR2Bucket": "fullrevenue-maven",
+    "mavenR2AccountId": "bc07854b9fb8d7831b9d34b7f9ae6e3c",
+    "npmScope": "@fullrevenue",
+    "podPrefix": "FullRevenue",
+    "gitTagSuffix": "-fullrevenue",
+    "homepage": "https://github.com/fullappio/fullrevenue",
+    "copyrightLine": "Copyright (c) 2026 FullRevenue (modifications in this fork)",
+    "disclaimer": "Fork of RevenueCat's MIT SDK, maintained by FullRevenue (https://github.com/fullappio/fullrevenue), not affiliated with RevenueCat.",
+    "bannerBody": "It keeps the upstream public API (`Purchases.configure`, `Purchases.shared`, every class and method name), so app code and RevenueCat's guides work unchanged. It talks to [FullRevenue](https://github.com/fullappio/fullrevenue) at `{{apiHost}}` by default (`setProxyURL` still points it at a self-hosted server). RevenueCat's copyright notice is kept in `LICENSE`. Patches: [scripts/forks](https://github.com/fullappio/fullrevenue/tree/main/scripts/forks). **Status: published.** Releases are the `<version>-fullrevenue` tags.",
+    "podAuthors": "{ \"FullRevenue\" => \"https://github.com/fullappio\", \"RevenueCat, Inc. (original MIT SDK)\" => \"https://github.com/RevenueCat\" }",
+    "npmAuthor": "FullRevenue (https://github.com/fullappio/fullrevenue)"
+  },
+  "npmNames": {
+    "@fullrevenue/purchases-js": "@revenuecat/purchases-js",
+    "@fullrevenue/purchases-js-hybrid-mappings": "@revenuecat/purchases-js-hybrid-mappings",
+    "@fullrevenue/purchases-typescript-internal": "@revenuecat/purchases-typescript-internal",
+    "@fullrevenue/purchases-typescript-internal-esm": "@revenuecat/purchases-typescript-internal-esm",
+    "@fullrevenue/react-native-purchases": "react-native-purchases",
+    "@fullrevenue/purchases-capacitor": "@revenuecat/purchases-capacitor"
+  },
+  "leakPatterns": [
+    "api\\.revenuecat\\.com",
+    "api-diagnostics\\.revenuecat\\.com",
+    "api-paywalls\\.revenuecat\\.com",
+    "(^|[^\\w.-])a\\.revenue\\.cat",
+    "(^|[^\\w.-])e\\.revenue\\.cat",
+    "8-lives-cat\\.io",
+    "rc-backup\\.com",
+    "da08ctfrofx1b\\.cloudfront\\.net",
+    "UC1upXWg5QVmyOSwozp755xLqquBKjjU",
+    "revenuecat-static\\.com"
+  ],
+  "scanExcludeDefault": [
+    "**/*.md",
+    "**/*.mdx",
+    "**/*.txt",
+    "**/CHANGELOG*",
+    "**/{test,tests,Tests,__tests__,testing,androidTest,testDefaults,testCustomEntitlementComputation}/**",
+    "**/*{Test,Tests,Spec,.test,.spec,_test}.*",
+    "**/{examples,example,Examples,samples,e2e-tests,e2e,apitesters,api-tester,api_tester,apiTester,IntegrationTests,Subtester,purchase-tester,PurchaseTester,TestingApps,Projects,test-apps,revenuecat_examples,stories,storybook}/**",
+    "**/{fastlane,.circleci,.github,scripts/docs,docs,api-report}/**",
+    "**/*.{snap,lock,resolved}",
+    "**/__snapshots__/**",
+    "**/{fixtures,__fixtures__,__mocks__,mocks,Mocks}/**",
+    ".env.development",
+    ".fullrevenue/**"
+  ]
+}

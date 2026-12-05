@@ -1,0 +1,27 @@
+{# On-page TOC: headings 2 and 3, in document order, shown only when there is more than one (Docs.astro). #}
+{% set_global toc_n = 0 %}
+{% for h in section.toc %}
+  {% if h.level == 2 or h.level == 3 %}{% set_global toc_n = toc_n + 1 %}{% endif %}
+  {% for c in h.children %}
+    {% if c.level == 2 or c.level == 3 %}{% set_global toc_n = toc_n + 1 %}{% endif %}
+    {% for d in c.children %}
+      {% if d.level == 2 or d.level == 3 %}{% set_global toc_n = toc_n + 1 %}{% endif %}
+    {% endfor %}
+  {% endfor %}
+{% endfor %}
+{% if toc_n > 1 %}
+<div class="dtoc-in">
+  <p class="label">On this page</p>
+  <ul>
+    {% for h in section.toc %}
+      {% if h.level == 2 or h.level == 3 %}<li class="d{{ h.level }}"><a href="#{{ h.id }}">{{ h.title | replace(from="#", to="") }}</a></li>{% endif %}
+      {% for c in h.children %}
+        {% if c.level == 2 or c.level == 3 %}<li class="d{{ c.level }}"><a href="#{{ c.id }}">{{ c.title | replace(from="#", to="") }}</a></li>{% endif %}
+        {% for d in c.children %}
+          {% if d.level == 2 or d.level == 3 %}<li class="d{{ d.level }}"><a href="#{{ d.id }}">{{ d.title | replace(from="#", to="") }}</a></li>{% endif %}
+        {% endfor %}
+      {% endfor %}
+    {% endfor %}
+  </ul>
+</div>
+{% endif %}

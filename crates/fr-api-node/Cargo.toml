@@ -1,0 +1,31 @@
+[package]
+name = "fr-api-node"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[[bin]]
+name = "fullrevenue"
+path = "src/main.rs"
+
+
+[dependencies]
+
+axum = "0.8"
+tokio = { version = "1", features = ["rt-multi-thread", "net", "macros", "signal", "time", "sync"] }
+chrono.workspace = true
+fr-api = { path = "../fr-api" }
+fr-db = { path = "../fr-db" }
+# The store HTTP clients over rustls (`AppleHttp`, `PlayHttp`, `StripeHttp`, `GoogleServiceAccount`).
+fr-stores = { path = "../fr-stores" }
+# The webhook delivery transport and Google's certificate set use their own rustls client.
+reqwest = { version = "0.13", default-features = false, features = ["rustls"] }
+serde_json.workspace = true
+lettre = { version = "0.11.24", default-features = false, features = ["smtp-transport", "builder", "rustls-tls", "hostname"] }
+
+[dev-dependencies]
+# The move tick test builds a real move row and a real manifest, and seals the import token.
+fr-importer = { path = "../fr-importer" }
+fr-secrets = { path = "../fr-secrets" }

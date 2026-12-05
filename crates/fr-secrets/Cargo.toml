@@ -1,0 +1,25 @@
+[package]
+name = "fr-secrets"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "AES-256-GCM sealing of store credentials and integration secrets (port of apps/server/src/services/secrets.ts)"
+
+[dependencies]
+aes-gcm = { version = "0.11", default-features = false, features = ["aes", "alloc"] }
+base64 = "0.22"
+hkdf = "0.12"
+sha2 = "0.10"
+serde_json.workspace = true
+thiserror.workspace = true
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+getrandom = "0.2"
+
+# `getrandom` on wasm32 needs its JavaScript backend, as in `fr-importer` and `fr-stores`.
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+getrandom = { version = "0.2", features = ["js"] }
+
+[dev-dependencies]
+serde_json.workspace = true

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block jsonld %}{% set misc = load_data(path="data/misc_pages.json") %}{% set sectionpages = misc.pages | get(key=section.extra.section) %}{% set page = sectionpages | get(key=section.extra.slug) %}<script type="application/ld+json">{{ page.jsonld | safe }}</script>{% endblock %}
+
+{% block page_css %}{% include "partials/feature-css.html" %}{% include "partials/misc-css.html" %}{% endblock %}
+
+{% block content %}
+{% set misc = load_data(path="data/misc_pages.json") %}
+{% set sectionpages = misc.pages | get(key=section.extra.section) %}
+{% set page = sectionpages | get(key=section.extra.slug) %}
+{{ page.main | safe }}
+{% endblock %}
+
+{% block scripts %}{% set misc = load_data(path="data/misc_pages.json") %}{% set sectionpages = misc.pages | get(key=section.extra.section) %}{% set page = sectionpages | get(key=section.extra.slug) %}{% for s in page.scripts %}{{ s | safe }}
+{% endfor %}{% endblock %}

@@ -1,0 +1,52 @@
+# FullRevenue self-host, Rust runtime: the axum server (`crates/fr-api-node`) on one SQLite file.
+#
+#   scripts/rust/selfhost-keys.sh --write     # once: deploy/docker/.env (git-ignored)
+#   docker compose -f deploy/docker/docker-compose.rust.yml up -d --build
+#   curl -s http://localhost:8080/healthz     # {"ok":true}
+#
+# The database is the file /data/db/fullrevenue.db on the `fullrevenue-data` volume; the binary
+# creates its schema on first start. See deploy/docker/README.rust.md for keys, ports and the smoke
+# test.
+
+name: fullrevenue
+
+services:
+  fullrevenue:
+    # `--build` builds this image from the repository root with deploy/docker/Dockerfile.rust.
+    # Pin a published build with FULLREVENUE_IMAGE (e.g. ghcr.io/fullappio/fullrevenue:latest).
+    image: ${FULLREVENUE_IMAGE:-fullrevenue:latest}
+    build:
+      context: ../..
+      dockerfile: deploy/docker/Dockerfile.rust
+    ports:
+      - "${FULLREVENUE_PORT:-8080}:8080"
+    environment:
+      PORT: "8080"
+      FULLREVENUE_DATABASE_URL: /data/db/fullrevenue.db
+      # This image is the self-hosted edition: open sign-up stays opt-in (the first account is the
+      # owner) and no Cloud-only feature is enabled.
+      FULLREVENUE_EDITION: self-hosted
+      FULLREVENUE_ALLOW_SIGNUP: ${FULLREVENUE_ALLOW_SIGNUP:-false}
+      # Base64 of a 32-byte Ed25519 seed (SDK Trusted Entitlements). Generate with
+      # scripts/rust/selfhost-keys.sh; unset leaves response signing off.
+      FULLREVENUE_SIGNING_KEY: ${FULLREVENUE_SIGNING_KEY:-}
+      # Base64 of a 32-byte AES-256-GCM key (seals store credentials and integration secrets).
+      # Unset derives it from the signing key; neither stores sealed values in the clear.
+      FULLREVENUE_ENCRYPTION_KEY: ${FULLREVENUE_ENCRYPTION_KEY:-}
+      FULLREVENUE_PUBLIC_URL: ${FULLREVENUE_PUBLIC_URL:-http://localhost:8080}
+      FULLREVENUE_ARCHIVE_DIR: /data/archives
+    volumes:
+      - fullrevenue-data:/data/db
+      - fullrevenue-archives:/data/archives
+    healthcheck:
+      # The distroless image carries BusyBox for this one probe (no shell in production).
+      test: ["CMD", "/busybox", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/healthz"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 5s
+    restart: unless-stopped
+
+volumes:
+  fullrevenue-data:
+  fullrevenue-archives:

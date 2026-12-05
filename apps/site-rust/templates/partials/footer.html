@@ -1,0 +1,10 @@
+{# Footer, ported from apps/site/src/components/Footer.astro. #}
+{% set navdata = load_data(path="data/navigation.json") %}
+<footer class="foot" data-astro-cid-jo6i4kqk> <div class="wrap" data-astro-cid-jo6i4kqk> <div class="cols" data-astro-cid-jo6i4kqk> <div class="about" data-astro-cid-jo6i4kqk> <a href="/" aria-label="FullRevenue home" class="brand" data-astro-cid-jo6i4kqk>{% set logo_height = 20 %}{% include "partials/logo.html" %}</a> <p class="small muted" data-astro-cid-jo6i4kqk>The open-source backend for in-app purchases and subscriptions on the App Store, Google Play and the web. Free until your app makes $10,000 a month.</p> <p class="pill" data-astro-cid-jo6i4kqk>
+<span class="dot" aria-hidden="true" data-astro-cid-jo6i4kqk>
+</span>Open source · AGPL-3.0</p> </div> {% for col in navdata.footer %}<nav aria-label="{{ col.title }}" data-astro-cid-jo6i4kqk> <p class="label" data-astro-cid-jo6i4kqk>{{ col.title }}</p> <ul data-astro-cid-jo6i4kqk>
+{% for l in col.links %}<li data-astro-cid-jo6i4kqk>
+<a href="{{ l.href }}" data-astro-cid-jo6i4kqk>{{ l.label }}</a>
+</li>
+{% endfor %}</ul> </nav>
+{% endfor %}</div> <div class="legal tiny" data-astro-cid-jo6i4kqk> <p data-astro-cid-jo6i4kqk>© 2026 RevenueDot. © 2026 FullRevenue. Server AGPL-3.0, SDKs MIT. <a href="{{ navdata.site.issues }}" data-astro-cid-jo6i4kqk>GitHub issues</a> · <a href="tel:{{ navdata.site.phone_tel }}" data-astro-cid-jo6i4kqk>{{ navdata.site.phone_display }}</a> (AI assistant, any time)</p> <p data-astro-cid-jo6i4kqk>FullRevenue is not affiliated with, endorsed by or sponsored by RevenueCat, Inc. "RevenueCat" is a trademark of RevenueCat, Inc., used only to describe compatibility.</p> </div> </div> </footer>

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block jsonld %}{% set charts = load_data(path="data/charts_pages.json") %}{% set page = charts.pages | get(key=section.extra.slug) %}<script type="application/ld+json">{{ page.jsonld | safe }}</script>{% endblock %}
+
+{% block page_css %}{% include "partials/feature-css.html" %}{% include "partials/chart-css.html" %}{% endblock %}
+
+{% block content %}
+{% set charts = load_data(path="data/charts_pages.json") %}
+{% set page = charts.pages | get(key=section.extra.slug) %}
+{{ page.main | safe }}
+{% endblock %}

@@ -1,0 +1,14 @@
+/* The dashboard's styles, unchanged: the design tokens first, then the React dashboard's app.css,
+   the analytics/growth-insights stylesheet the Overview's Ask bar and insights use, and the catalog
+   stylesheets the Offerings, Products and Entitlements pages use.
+   All five are byte-for-byte copies of files under design/ and apps/dashboard/src/. */
+@import "./tokens.css";
+@import "./app.css";
+@import "./analytics.css";
+@import "./catalog.css";
+@import "./store.css";
+@import "./settings.css";
+@import "./web.css";
+@import "./account.css";
+@import "./billing.css";
+@import "./ai_ui.css";

@@ -1,0 +1,108 @@
+{
+  "repo": "purchases-capacitor",
+  "upstream": "https://github.com/RevenueCat/purchases-capacitor",
+  "publishes": ["npm @fullrevenue/purchases-capacitor", "npm @fullrevenue/purchases-capacitor-ui (install both through npm aliases so Capacitor's generated pod and SPM names stay the same)"],
+  "rules": [
+    {
+      "type": "context7",
+      "file": "context7.json",
+      "title": "FullRevenue Capacitor SDK",
+      "description": "FullRevenue's MIT fork of RevenueCat's Capacitor SDK (also for Ionic), pointed at FullRevenue, the open-source RevenueCat alternative for in-app purchases and subscriptions.",
+      "excludeFolders": [
+        ".circleci",
+        ".github",
+        "fastlane",
+        ".fullrevenue",
+        "scripts",
+        "__tests__",
+        "apitesters",
+        "api-report",
+        "e2e-tests",
+        "example",
+        ".husky"
+      ],
+      "excludeFiles": [
+        "CHANGELOG.md",
+        "CHANGELOG.latest.md",
+        "CHANGELOG-LATEST.md"
+      ],
+      "rules": [
+        "Install only through npm aliases: \"@revenuecat/purchases-capacitor\": \"npm:{{npmScope}}/purchases-capacitor@<version>\", and the same for purchases-capacitor-ui. Capacitor derives native names from the npm package name.",
+        "Keep `import { Purchases } from \"@revenuecat/purchases-capacitor\"`; the alias leaves imports unchanged. Then run `npx cap sync`.",
+        "FullRevenue ({{apiHost}}) is the default API host. For a self-hosted server, call `await Purchases.setProxyURL({ url: \"https://fullrevenue.example.com\" })` before `configure`.",
+        "Pass each app's public key from the FullRevenue dashboard to `Purchases.configure`: appl_ for iOS and goog_ for Android."
+      ]
+    },
+    { "type": "replace", "files": ["RevenuecatPurchasesCapacitor.podspec"], "find": "s.dependency 'PurchasesHybridCommon', ", "replace": "s.dependency 'FullRevenuePurchasesHybridCommon', " },
+    { "type": "replace", "files": ["purchases-capacitor-ui/RevenuecatPurchasesCapacitorUI.podspec"], "find": "s.dependency 'PurchasesHybridCommonUI', ", "replace": "s.dependency 'FullRevenuePurchasesHybridCommonUI', " },
+    { "type": "replace", "files": ["Package.swift", "purchases-capacitor-ui/Package.swift"], "regex": true, "find": "\\.package\\(url: \"https://github\\.com/RevenueCat/purchases-hybrid-common\\.git\", exact: \"([0-9][^\"-]*)\"\\)", "replace": ".package(url: \"https://github.com/{{org}}/purchases-hybrid-common.git\", exact: \"$1{{gitTagSuffix}}\")", "done": "https://github.com/{{org}}/purchases-hybrid-common.git" },
+    { "type": "replace", "files": ["android/build.gradle", "purchases-capacitor-ui/android/build.gradle"], "find": "'com.revenuecat.purchases:purchases-hybrid-common", "replace": "'{{mavenGroup}}:purchases-hybrid-common" },
+
+    { "type": "json", "file": "package.json", "skipIfCurrentMatches": "^npm:", "set": {
+      "/name": "{{npmScope}}/purchases-capacitor",
+      "/dependencies/@revenuecat~1purchases-typescript-internal-esm": "npm:{{npmScope}}/purchases-typescript-internal-esm@{{current}}"
+    } },
+    { "type": "include", "group": "npm-metadata", "file": "package.json" },
+    { "type": "json", "file": "purchases-capacitor-ui/package.json", "skipIfCurrentMatches": "^npm:", "set": {
+      "/name": "{{npmScope}}/purchases-capacitor-ui",
+      "/dependencies/@revenuecat~1purchases-typescript-internal-esm": "npm:{{npmScope}}/purchases-typescript-internal-esm@{{current}}"
+    } },
+    { "type": "include", "group": "npm-metadata", "file": "purchases-capacitor-ui/package.json" },
+
+    { "type": "license", "files": ["LICENSE"] },
+    { "type": "copy", "from": "LICENSE", "to": "purchases-capacitor-ui/LICENSE", "note": "the UI package shipped without a notice" },
+    {
+      "type": "readme",
+      "file": "README.md",
+      "title": "FullRevenue Capacitor SDK",
+      "upstreamPackage": "@revenuecat/purchases-capacitor",
+      "docs": "{{docsUrl}}",
+      "badges": [
+        {
+          "alt": "npm",
+          "image": "https://img.shields.io/npm/v/@fullrevenue/purchases-capacitor?label=npm",
+          "link": "https://www.npmjs.com/package/@fullrevenue/purchases-capacitor"
+        }
+      ],
+      "install": [
+        "Install **only through npm aliases**: Capacitor derives the native pod and Swift package names from the npm package name, and the aliases keep them (and every import) unchanged.",
+        "```json",
+        "{",
+        "  \"dependencies\": {",
+        "    \"@revenuecat/purchases-capacitor\": \"npm:{{npmScope}}/purchases-capacitor@{{version}}\",",
+        "    \"@revenuecat/purchases-capacitor-ui\": \"npm:{{npmScope}}/purchases-capacitor-ui@{{version}}\"",
+        "  }",
+        "}",
+        "```",
+        "Then `npx cap sync`."
+      ],
+      "configure": {
+        "lang": "ts",
+        "code": [
+          "import { Capacitor } from \"@capacitor/core\";",
+          "import { Purchases } from \"@revenuecat/purchases-capacitor\";   // the alias keeps this import",
+          "",
+          "// Self-hosted server only: FullRevenue ({{apiHost}}) is the default.",
+          "await Purchases.setProxyURL({ url: \"https://fullrevenue.example.com\" });",
+          "await Purchases.configure({ apiKey: Capacitor.getPlatform() === \"ios\" ? \"appl_...\" : \"goog_...\" });   // each app's public key"
+        ]
+      }
+    },
+    { "type": "banner", "files": ["purchases-capacitor-ui/README.md"], "optional": true, "install": "`\"@revenuecat/purchases-capacitor-ui\": \"npm:@fullrevenue/purchases-capacitor-ui@<version>\"` next to the core alias." }
+  ],
+  "version": {"file": "package.json", "regex": "^  \"version\": \"([^\"]+)\""},
+  "pins": [
+    {"dep": "purchases-hybrid-common", "follow": "fork", "files": ["RevenuecatPurchasesCapacitor.podspec", "purchases-capacitor-ui/RevenuecatPurchasesCapacitorUI.podspec"], "find": "s\\.dependency 'FullRevenuePurchasesHybridCommon(?:UI)?', '([^']+)'"},
+    {"dep": "purchases-hybrid-common", "follow": "fork", "files": ["Package.swift", "purchases-capacitor-ui/Package.swift"], "find": "github\\.com/{{org}}/purchases-hybrid-common\\.git\", exact: \"([^\"]+?){{gitTagSuffix}}\""},
+    {"dep": "purchases-hybrid-common", "follow": "fork", "files": ["android/build.gradle", "purchases-capacitor-ui/android/build.gradle"], "find": "'{{mavenGroup}}:purchases-hybrid-common(?:-ui)?:([^']+)'"},
+    {"dep": "purchases-hybrid-common", "follow": "fork", "files": ["package.json", "purchases-capacitor-ui/package.json"], "find": "\"npm:{{npmScope}}/purchases-typescript-internal-esm@([^\"]+)\""},
+    {"dep": "purchases-capacitor", "follow": "fork", "files": ["purchases-capacitor-ui/package.json"], "find": "\"@revenuecat/purchases-capacitor\": \"([^\"]+)\"", "note": "peer dependency on the core package of the same release"}
+  ],
+  "scanExclude": ["example/**", "e2e-tests/**", "apitesters/**", "__tests__/**", "**/ios/Tests/**"],
+  "checks": [
+    { "name": "install (aliases resolved to upstream builds until ours are published)", "run": "node $FORKS_DIR/lib/unalias.mjs package.json && yarn install --ignore-scripts --non-interactive --silent 2>&1 | tail -3", "timeoutSec": 900 },
+    { "name": "typecheck", "run": "npx tsc --noEmit", "timeoutSec": 600 },
+    { "name": "jest", "run": "npx jest --silent 2>&1 | tail -6; exit ${PIPESTATUS[0]}", "timeoutSec": 600 },
+    { "name": "podspec parse", "run": "for f in RevenuecatPurchasesCapacitor.podspec purchases-capacitor-ui/RevenuecatPurchasesCapacitorUI.podspec; do LANG=en_US.UTF-8 pod ipc spec \"$f\" 2>/dev/null | node -e 'const s=JSON.parse(require(\"fs\").readFileSync(0,\"utf8\"));console.log(s.name,JSON.stringify(s.dependencies))' || exit 1; done" }
+  ]
+}

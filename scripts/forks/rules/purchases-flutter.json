@@ -1,0 +1,128 @@
+{
+  "repo": "purchases-flutter",
+  "upstream": "https://github.com/RevenueCat/purchases-flutter",
+  "publishes": ["git dependency https://github.com/fullappio/purchases-flutter (packages purchases_flutter, purchases_ui_flutter, purchases_admob_flutter; names kept so `package:purchases_flutter/...` imports work), tags <version>-fullrevenue; Android natives from https://maven.fullapp.io, iOS natives stock"],
+  "rules": [
+    { "type": "delete", "files": [".github/workflows/lock.yml"], "note": "RevenueCat housekeeping: dessant/lock-threads v2 rejects GitHub's current 100+ character tokens, so the daily run failed in every fork" },
+    {
+      "type": "context7",
+      "file": "context7.json",
+      "title": "FullRevenue Flutter SDK",
+      "description": "FullRevenue's MIT fork of RevenueCat's Flutter SDK, pointed at FullRevenue, the open-source RevenueCat alternative for in-app purchases and subscriptions.",
+      "excludeFolders": [
+        ".circleci",
+        ".github",
+        "fastlane",
+        ".fullrevenue",
+        "scripts",
+        "api_tester",
+        "e2e-tests",
+        "example",
+        "revenuecat_examples",
+        "test",
+        ".aiexclude"
+      ],
+      "excludeFiles": [
+        "CHANGELOG.md",
+        "CHANGELOG.latest.md",
+        "CHANGELOG-LATEST.md"
+      ],
+      "rules": [
+        "Install as a git dependency on https://github.com/{{org}}/purchases-flutter with `ref: <upstream version>{{gitTagSuffix}}`. The pub.dev names purchases_flutter and purchases_ui_flutter belong to RevenueCat.",
+        "The package names stay purchases_flutter and purchases_ui_flutter, so `import 'package:purchases_flutter/purchases_flutter.dart';` keeps working.",
+        "`Purchases.configure` uses {{apiHost}} as the proxy URL unless `await Purchases.setProxyURL('https://fullrevenue.example.com')` was called first.",
+        "Android pulls {{mavenGroup}}:purchases-hybrid-common from {{mavenRepoUrl}}; iOS uses RevenueCat's stock PurchasesHybridCommon pods.",
+        "Pass each app's public key from the FullRevenue dashboard to `PurchasesConfiguration`: appl_ for iOS and goog_ for Android."
+      ]
+    },
+    { "type": "replace", "files": ["lib/purchases_flutter.dart"], "find": "  static Future<void> setProxyURL(String url) =>\n      _channel.invokeMethod('setProxyURLString', {'proxyURLString': url});\n", "replace": "  static Future<void> setProxyURL(String url) {\n    _proxyURLSet = true; // {{brand}}: an explicit proxy wins over [defaultProxyURL]\n    return _channel.invokeMethod('setProxyURLString', {'proxyURLString': url});\n  }\n\n  /// {{brand}}: the server [configure] points the SDK at when the app did not call [setProxyURL] first.\n  static const String defaultProxyURL = '{{apiHost}}';\n  static bool _proxyURLSet = false;\n", "done": "static const String defaultProxyURL", "note": "behaviour patch: default proxy URL ({{apiHost}}); an explicit setProxyURL wins" },
+    { "type": "replace", "files": ["lib/purchases_flutter.dart"], "find": "    await _channel.invokeMethod(\n      'setupPurchases',\n", "replace": "    if (!_proxyURLSet) {\n      // {{brand}}: no proxy set by the app, so talk to {{apiHost}} (Android, iOS and web).\n      await _channel.invokeMethod(\n          'setProxyURLString', {'proxyURLString': defaultProxyURL});\n    }\n    await _channel.invokeMethod(\n      'setupPurchases',\n", "done": "proxyURLString': defaultProxyURL", "note": "behaviour patch: default proxy URL (part 2)" },
+    { "type": "replace", "files": ["test/purchases_flutter_test.dart"], "find": "  setUp(() {\n    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger\n        .setMockMethodCallHandler(channel, (call) async {\n      log.add(call);\n      return response;\n    });\n  });\n", "replace": "  setUp(() async {\n    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger\n        .setMockMethodCallHandler(channel, (call) async {\n      log.add(call);\n      return response;\n    });\n    // {{brand}}: an explicit proxy keeps configure() from sending the default one, so the upstream\n    // expectations hold; test/fullrevenue_default_proxy_test.dart covers the default.\n    await Purchases.setProxyURL('https://proxy.example.com');\n    log.clear();\n  });\n", "done": "fullrevenue_default_proxy_test.dart covers the default", "note": "upstream tests expect setupPurchases as the only call" },
+    { "type": "write", "file": "test/fullrevenue_default_proxy_test.dart", "note": "tests for the default proxy patch", "content": ["// {{brand}} fork: configure() uses {{apiHost}} as the proxy unless the app set one first.", "// Written by the fork pipeline ({{mainRepo}}/tree/main/scripts/forks, rules/purchases-flutter.json).", "import 'package:flutter/services.dart';", "import 'package:flutter_test/flutter_test.dart';", "import 'package:purchases_flutter/purchases_flutter.dart';", "", "void main() {", "  TestWidgetsFlutterBinding.ensureInitialized();", "  const channel = MethodChannel('purchases_flutter');", "  final log = <MethodCall>[];", "", "  setUp(() {", "    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger", "        .setMockMethodCallHandler(channel, (call) async {", "      log.add(call);", "      return null;", "    });", "  });", "", "  tearDown(log.clear);", "", "  // The tests share Purchases' static state and run in this order.", "  test('configure sets the default proxy before setupPurchases', () async {", "    await Purchases.configure(PurchasesConfiguration('goog_test'));", "    expect(log.map((c) => c.method).toList(), ['setProxyURLString', 'setupPurchases']);", "    expect(log.first.arguments, {'proxyURLString': '{{apiHost}}'});", "    expect(Purchases.defaultProxyURL, '{{apiHost}}');", "  });", "", "  test('every configure without an explicit proxy sends the default again', () async {", "    await Purchases.configure(PurchasesConfiguration('goog_test'));", "    expect(log.map((c) => c.method).toList(), ['setProxyURLString', 'setupPurchases']);", "  });", "", "  test('an explicit setProxyURL wins over the default', () async {", "    await Purchases.setProxyURL('https://iap.example.com');", "    await Purchases.configure(PurchasesConfiguration('goog_test'));", "    expect(log.map((c) => c.method).toList(), ['setProxyURLString', 'setupPurchases']);", "    expect(log.first.arguments, {'proxyURLString': 'https://iap.example.com'});", "  });", "}"] },
+    { "type": "replace", "files": ["assets/web/purchases_js_hybrid_mappings.js"], "regex": true, "find": "\\(null==\\((\\w+)=(\\w+)\\.httpConfig\\)\\?void 0:\\1\\.eventsURL\\)\\?\\?\"https://e\\.revenue\\.cat\"", "replace": "(null==($1=$2.httpConfig)?void 0:$1.eventsURL)??(null==$1?void 0:$1.proxyURL)??\"{{apiHost}}\"", "done": ".eventsURL)??(null==", "note": "behaviour patch: web analytics events go to proxyURL, else {{apiHost}} (upstream: e.revenue.cat)" },
+    { "type": "replace", "files": ["assets/web/purchases_js_hybrid_mappings.js"], "find": "\"https://api.revenuecat.com\"", "replace": "\"{{apiHost}}\"", "note": "default API host when no proxyURL is set" },
+    { "type": "replace", "files": ["assets/web/purchases_js_hybrid_mappings.js"], "find": "https://da08ctfrofx1b.cloudfront.net", "replace": "{{assetsHost}}", "note": "web checkout branding assets (upstream: RevenueCat's CloudFront)" },
+    { "type": "replace", "files": ["assets/web/purchases_js_hybrid_mappings.js"], "find": "\"https://sdk.revenuecat-static.com\"", "replace": "\"{{assetsHost}}\"", "note": "paywall web_view host script rc-host.iife.js (upstream: sdk.revenuecat-static.com)" },
+    { "type": "replace", "files": ["assets/web/purchases_js_hybrid_mappings.js"], "find": "Secure checkout by RevenueCat", "replace": "Secure checkout by {{brand}}" },
+    { "type": "replace", "platform": "ios", "files": ["**/*.podspec"], "exclude": ["example/**", "**/example/**", "e2e-tests/**", "revenuecat_examples/**", "api_tester/**"], "find": "s.dependency 'PurchasesHybridCommon', ", "replace": "s.dependency '{{podPrefix}}PurchasesHybridCommon', " },
+    { "type": "replace", "platform": "ios", "files": ["**/*.podspec"], "exclude": ["example/**", "**/example/**", "e2e-tests/**", "revenuecat_examples/**", "api_tester/**"], "find": "s.dependency 'PurchasesHybridCommonUI', ", "replace": "s.dependency '{{podPrefix}}PurchasesHybridCommonUI', " },
+    { "type": "replace", "platform": "ios", "files": ["**/Package.swift"], "exclude": ["example/**", "**/example/**", "e2e-tests/**", "revenuecat_examples/**", "api_tester/**"], "regex": true, "find": "\\.package\\(url: \"https://github\\.com/RevenueCat/purchases-hybrid-common\\.git\", exact: \"([0-9][^\"-]*)\"\\)", "replace": ".package(url: \"https://github.com/{{org}}/purchases-hybrid-common.git\", exact: \"$1{{gitTagSuffix}}\")", "done": "https://github.com/{{org}}/purchases-hybrid-common.git" },
+    { "type": "replace", "platform": "android", "files": ["android/build.gradle", "purchases_ui_flutter/android/build.gradle"], "find": "com.revenuecat.purchases:purchases-hybrid-common", "replace": "{{mavenGroup}}:purchases-hybrid-common" },
+    { "type": "replace", "platform": "android", "files": ["android/build.gradle", "purchases_ui_flutter/android/build.gradle"], "regex": true, "find": "ext\\.common_version = '(\\d+\\.\\d+\\.\\d+)'", "replace": "ext.common_version = '$1{{gitTagSuffix}}'", "done": "{{gitTagSuffix}}'", "note": "the forked hybrid-common is published as <upstream version>-fullrevenue" },
+    { "type": "replace", "platform": "android", "files": ["android/build.gradle"], "find": "rootProject.allprojects {\n    repositories {\n        google()\n        mavenCentral()\n", "replace": "rootProject.allprojects {\n    repositories {\n        google()\n        mavenCentral()\n        maven { // {{brand}}: the forked purchases-android and purchases-hybrid-common\n            url '{{mavenRepoUrl}}'\n            content { includeGroup '{{mavenGroup}}' }\n        }\n", "done": "url '{{mavenRepoUrl}}'", "note": "the plugin adds the repository to the app, as upstream adds google() and mavenCentral()" },
+    { "type": "replace", "platform": "android", "files": ["purchases_ui_flutter/android/build.gradle"], "find": "allprojects {\n    repositories {\n        google()\n        mavenCentral()\n", "replace": "allprojects {\n    repositories {\n        google()\n        mavenCentral()\n        maven { // {{brand}}: the forked purchases-android and purchases-hybrid-common\n            url '{{mavenRepoUrl}}'\n            content { includeGroup '{{mavenGroup}}' }\n        }\n", "done": "url '{{mavenRepoUrl}}'" },
+    { "type": "replace", "files": ["pubspec.yaml", "purchases_ui_flutter/pubspec.yaml", "purchases_admob_flutter/pubspec.yaml"], "regex": true, "flags": "m", "find": "^homepage: .*$", "replace": "homepage: {{homepage}}" },
+    { "type": "replace", "files": ["pubspec.yaml", "purchases_ui_flutter/pubspec.yaml", "purchases_admob_flutter/pubspec.yaml"], "regex": true, "flags": "m", "find": "^documentation: .*$", "replace": "documentation: {{docsUrl}}" },
+    { "type": "replace", "files": ["pubspec.yaml", "purchases_ui_flutter/pubspec.yaml", "purchases_admob_flutter/pubspec.yaml"], "regex": true, "flags": "mi", "find": "github\\.com/revenuecat/purchases-flutter", "replace": "github.com/{{org}}/purchases-flutter", "done": "github.com/{{org}}/purchases-flutter" },
+    { "type": "replace", "files": ["pubspec.yaml", "purchases_ui_flutter/pubspec.yaml", "purchases_admob_flutter/pubspec.yaml"], "regex": true, "flags": "m", "find": "^(version: .*)$", "replace": "$1\npublish_to: none # {{brand}} fork: installed from git; the package name is kept so imports keep working", "done": "publish_to: none" },
+    { "type": "replace", "files": ["purchases_ui_flutter/pubspec.yaml", "purchases_admob_flutter/pubspec.yaml"], "regex": true, "flags": "m", "find": "^  purchases_flutter: \\^?([0-9][^\\s]*)$", "replace": "  purchases_flutter:\n    git:\n      url: https://github.com/{{org}}/purchases-flutter.git\n      ref: $1{{gitTagSuffix}}", "done": "url: https://github.com/{{org}}/purchases-flutter.git\n      ref:", "note": "the sub-packages must not resolve RevenueCat's purchases_flutter from pub.dev" },
+    { "type": "license", "files": ["LICENSE", "purchases_ui_flutter/LICENSE", "purchases_admob_flutter/LICENSE"] },
+    {
+      "type": "readme",
+      "file": "README.md",
+      "title": "FullRevenue Flutter SDK",
+      "upstreamPackage": "purchases_flutter",
+      "docs": "{{docsUrl}}",
+      "badges": [
+        {
+          "alt": "Git tag",
+          "image": "https://img.shields.io/github/v/tag/{{org}}/{{repo}}?filter=*{{gitTagSuffix}}&label=git%20dependency",
+          "link": "https://github.com/{{org}}/{{repo}}/releases"
+        }
+      ],
+      "install": [
+        "The package names stay `purchases_flutter` and `purchases_ui_flutter`, so every `import 'package:purchases_flutter/purchases_flutter.dart'` keeps working. The fork ships as a git dependency (the pub.dev names belong to RevenueCat):",
+        "```yaml",
+        "# pubspec.yaml",
+        "dependencies:",
+        "  purchases_flutter:",
+        "    git:",
+        "      url: https://github.com/{{org}}/{{repo}}.git",
+        "      ref: {{version}}{{gitTagSuffix}}",
+        "  purchases_ui_flutter:          # only if you use paywalls",
+        "    git:",
+        "      url: https://github.com/{{org}}/{{repo}}.git",
+        "      path: purchases_ui_flutter",
+        "      ref: {{version}}{{gitTagSuffix}}",
+        "```",
+        "On Android the plugin adds `{{mavenRepoUrl}}` to the app's repositories and pulls `{{mavenGroup}}:purchases-hybrid-common` (FullRevenue's forks of purchases-hybrid-common and purchases-android) from it. An app whose `settings.gradle` sets `RepositoriesMode.FAIL_ON_PROJECT_REPOS` adds `maven { url '{{mavenRepoUrl}}' }` there itself. iOS uses RevenueCat's stock pods, which send every request to the proxy URL."
+      ],
+      "configure": {
+        "lang": "dart",
+        "code": [
+          "import 'dart:io' show Platform;",
+          "import 'package:purchases_flutter/purchases_flutter.dart';",
+          "",
+          "Future<void> initPurchases() async {",
+          "  // Optional, a self-hosted server: without this line the SDK talks to {{apiHost}}.",
+          "  await Purchases.setProxyURL('https://fullrevenue.example.com');",
+          "  await Purchases.configure(PurchasesConfiguration(Platform.isIOS ? 'appl_...' : 'goog_...'));   // each app's public key",
+          "}"
+        ]
+      },
+      "configureNote": "`configure` sets `{{apiHost}}` as the proxy URL on Android, iOS and web unless `setProxyURL` was called first; an explicit proxy wins.",
+      "signingNote": "Response-signature verification stays at Flutter's default (disabled): the Android natives trust FullRevenue's key, but iOS runs RevenueCat's stock SDK, which trusts RevenueCat's. Turning on Trusted Entitlements needs the iOS fork chain (purchases-ios, hybrid-common iOS), which comes later.",
+      "adds": [
+        "**No RevenueCat hosts:** on Android, FullRevenue's forks of purchases-hybrid-common and purchases-android send diagnostics, paywall events and ad events to the proxy URL too; on the web, the vendored purchases-js bundle sends analytics events and branding requests to the proxy or `{{apiHost}}`; iOS's stock SDK already sends everything to the proxy URL.",
+        "**The same REST API and webhook payloads** as RevenueCat, so your backend and integrations keep working ({{mainRepo}}).",
+        "**A one-line migration:** replace the pub.dev dependency with the git dependency above; app code does not change."
+      ]
+    },
+    { "type": "banner", "files": ["purchases_ui_flutter/README.md"], "optional": true, "install": "`purchases_ui_flutter: { git: { url: https://github.com/{{org}}/purchases-flutter.git, path: purchases_ui_flutter, ref: {{version}}{{gitTagSuffix}} } }`" },
+    { "type": "banner", "files": ["purchases_admob_flutter/README.md"], "optional": true, "install": "`purchases_admob_flutter: { git: { url: https://github.com/{{org}}/purchases-flutter.git, path: purchases_admob_flutter, ref: {{version}}{{gitTagSuffix}} } }`" }
+  ],
+  "version": { "file": "pubspec.yaml", "regex": "^version: (\\S+)" },
+  "pins": [
+    { "dep": "purchases-hybrid-common", "follow": "fork", "platform": "ios", "files": ["ios/purchases_flutter.podspec", "macos/purchases_flutter.podspec", "purchases_ui_flutter/ios/purchases_ui_flutter.podspec", "purchases_ui_flutter/macos/purchases_ui_flutter.podspec"], "find": "s\\.dependency '{{podPrefix}}PurchasesHybridCommon(?:UI)?', '([^']+)'" },
+    { "dep": "purchases-hybrid-common", "follow": "fork", "platform": "ios", "files": ["**/Package.swift"], "find": "github\\.com/{{org}}/purchases-hybrid-common\\.git\", exact: \"([^\"]+?){{gitTagSuffix}}\"" },
+    { "dep": "purchases-hybrid-common", "follow": "fork", "platform": "android", "files": ["android/build.gradle", "purchases_ui_flutter/android/build.gradle"], "find": "ext\\.common_version = '([^']+?){{gitTagSuffix}}'", "note": "the forked hybrid-common on the Maven repository" },
+    { "dep": "purchases-flutter", "follow": "fork", "files": ["purchases_ui_flutter/pubspec.yaml", "purchases_admob_flutter/pubspec.yaml"], "find": "url: https://github\\.com/{{org}}/purchases-flutter\\.git\\n      ref: ([^\\s]+?){{gitTagSuffix}}\\n", "note": "the sub-packages pin the core package's tag of the same release" }
+  ],
+  "scanExclude": ["example/**", "**/example/**", "revenuecat_examples/**", "api_tester/**", "e2e-tests/**", "test/**", "**/test/**"],
+  "checks": [
+    { "name": "podspec parse", "platform": "ios", "run": "for f in ios/purchases_flutter.podspec macos/purchases_flutter.podspec purchases_ui_flutter/ios/purchases_ui_flutter.podspec; do LANG=en_US.UTF-8 pod ipc spec \"$f\" 2>/dev/null | node -e 'const s=JSON.parse(require(\"fs\").readFileSync(0,\"utf8\"));console.log(s.name,JSON.stringify(s.dependencies))' || exit 1; done" },
+    { "name": "Package.swift parse", "platform": "ios", "run": "(cd ios/purchases_flutter && swift package dump-package > /dev/null) && echo ok", "timeoutSec": 300 },
+    { "name": "vendored web bundle still parses", "run": "node -e 'new Function(require(\"fs\").readFileSync(\"assets/web/purchases_js_hybrid_mappings.js\",\"utf8\"));console.log(\"ok\")'" },
+    { "name": "flutter analyze (errors fail; upstream 12.1.0 has 33 warnings) + test (purchases_flutter, purchases_ui_flutter, purchases_admob_flutter)", "timeoutSec": 1800, "run": "command -v flutter >/dev/null || { echo 'SKIPPED: Flutter SDK not installed on this machine'; exit 0; }; for d in . purchases_ui_flutter purchases_admob_flutter; do (cd $d && flutter pub get >/dev/null && flutter analyze --no-fatal-warnings --no-fatal-infos lib test && flutter test) || exit 1; done; git checkout -q -- '*analysis_options.yaml' # Flutter 3.50+ rewrites it" }
+  ]
+}

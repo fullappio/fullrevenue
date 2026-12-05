@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block jsonld %}{% set landing = load_data(path="data/landing_pages.json") %}{% set sectionpages = landing.pages | get(key=section.extra.section) %}{% set page = sectionpages | get(key=section.extra.slug) %}<script type="application/ld+json">{{ page.jsonld | safe }}</script>{% endblock %}
+
+{% block page_css %}{% include "partials/feature-css.html" %}{% endblock %}
+
+{% block content %}
+{% set landing = load_data(path="data/landing_pages.json") %}
+{% set sectionpages = landing.pages | get(key=section.extra.section) %}
+{% set page = sectionpages | get(key=section.extra.slug) %}
+{% set crumb_parent = section.extra.breadcrumb_parent %}
+{% set crumb_parent_href = section.extra.breadcrumb_parent_href %}
+{% set crumb_name = page.name %}
+{% include "partials/breadcrumbs-2.html" %}
+
+{{ page.head | safe }}
+{% for s in page.sections %}{{ s | safe }}
+{% endfor %}
+  {% include "partials/cta-band.html" %}
+{% endblock %}

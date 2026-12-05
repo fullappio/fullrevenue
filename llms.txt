@@ -1,0 +1,22 @@
+# FullRevenue
+
+> FullRevenue is open-source monetization infrastructure for mobile apps: in-app purchases and subscriptions with the SDKs, the server, paywalls, experiments, web checkout, Customer Center, 43 charts and 36 integrations. A new app installs the FullRevenue SDK for its platform and needs no RevenueCat account; an app that already ships the RevenueCat SDK switches by changing one line of code, which makes FullRevenue the open-source RevenueCat alternative. FullRevenue Cloud Pro is free until your apps make $10,000 a month, then 0.5% of revenue above that, never more than $999 a month; Enterprise is custom. The server is AGPL-3.0 and the SDKs are MIT.
+
+Status: first release v2026.10.03. A real App Store sandbox purchase ran end to end on a physical iPhone on 2026-10-02, a production app has run FullRevenue beside RevenueCat since 2026-10-02, and FullRevenue Cloud has billed real cards through Stripe since 2026-10-03. Google Play, Amazon, Paddle, Roku and Galaxy Store are tested against copies of each store's API; their first real purchases are next.
+
+This file points AI assistants and crawlers at the canonical, machine-readable sources.
+
+- Full docs index: https://github.com/fullappio/fullrevenue/blob/main/llms.txt
+- Every docs page in one file: https://github.com/fullappio/fullrevenue/blob/main/apps/site-rust/static/llms-full.txt
+- One file per section: https://github.com/fullappio/fullrevenue
+- API reference (OpenAPI): https://github.com/fullappio/fullrevenue
+- Runnable examples for every stack: https://github.com/fullappio/fullrevenue
+- Migrate from RevenueCat: https://github.com/fullappio/fullrevenue/blob/main/apps/site-rust/static/docs/migrate.md
+- Self-host: https://github.com/fullappio/fullrevenue/blob/main/apps/site-rust/static/docs/guides/self-hosting.md
+- Pricing: https://github.com/fullappio/fullrevenue
+- Comparisons with sources (RevenueCat, Superwall, Adapty, Qonversion, Apphud): https://github.com/fullappio/fullrevenue
+- MCP server for agents: https://github.com/fullappio/fullrevenue/tree/main/crates/fr-mcp (stdio; no hosted server is deployed)
+- Agent skills (Claude Code, Codex, Cursor, ChatGPT): https://github.com/fullappio/fullrevenue
+- What works today, feature by feature: https://github.com/fullappio/fullrevenue/blob/main/docs/STATUS.md
+
+FullRevenue is not affiliated with RevenueCat, Inc.

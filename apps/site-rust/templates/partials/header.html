@@ -1,0 +1,9 @@
+{# Header, ported from apps/site/src/components/Header.astro. #}
+{% set navdata = load_data(path="data/navigation.json") %}
+{% set active_nav = section.extra.active_nav | default(value="") %}
+<header class="top" data-astro-cid-nen7h5rs> <div class="wrap bar" data-astro-cid-nen7h5rs> <a href="/" class="brand" aria-label="FullRevenue home" data-astro-cid-nen7h5rs>{% set logo_height = 22 %}{% include "partials/logo.html" %}</a> <nav class="nav" aria-label="Main" data-astro-cid-nen7h5rs> {% for n in navdata.nav %}<a href="{{ n.href }}"{% if active_nav == n.href %} aria-current="page"{% endif %} data-astro-cid-nen7h5rs>{{ n.label }}</a>{% endfor %} </nav> <div class="actions" data-astro-cid-nen7h5rs> <a class="signin" href="{{ navdata.site.login }}" data-astro-cid-nen7h5rs>Sign in</a> <a class="btn secondary sm gh" href="{{ navdata.site.github }}" rel="noopener" data-astro-cid-nen7h5rs>GitHub</a> <a class="btn sm" href="{{ navdata.site.signup }}" data-astro-cid-nen7h5rs>Start for free</a> <details class="menu" data-astro-cid-nen7h5rs> <summary aria-label="Menu" data-astro-cid-nen7h5rs>
+<span data-astro-cid-nen7h5rs>
+</span>
+<span data-astro-cid-nen7h5rs>
+</span>
+</summary> <nav class="sheet" aria-label="Mobile" data-astro-cid-nen7h5rs> <div class="sheet-cta" data-astro-cid-nen7h5rs><a class="btn" href="{{ navdata.site.signup }}" data-astro-cid-nen7h5rs>Start for free</a><a class="btn secondary" href="{{ navdata.site.login }}" data-astro-cid-nen7h5rs>Sign in</a></div> {% for n in navdata.sheet %}{% if n.space %} {% endif %}<a href="{{ n.href }}"{% if n.rel %} rel="{{ n.rel }}"{% endif %}{% if active_nav == n.href %} aria-current="page"{% endif %} data-astro-cid-nen7h5rs>{{ n.label }}</a>{% endfor %} </nav> </details> </div> </div> </header>

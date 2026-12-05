@@ -1,0 +1,49 @@
+[package]
+name = "fr-assistant"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+description = "FullRevenue AI's Durable Object and model/turn loop (spike S2 + streaming, tools, caps)"
+
+[features]
+# The real tool executor calls the REST API v2 over `reqwest` on the host. Tests use `FakeApi`
+# and never enable a socket; a Worker uses `WorkerFetchApiTransport` instead.
+default = ["native-http"]
+native-http = ["dep:reqwest"]
+
+[dependencies]
+# The Workers runtime. Only the Durable Object surface and the `Fetch`/`AI` adapters are used;
+# `worker` also compiles for the host so the pure modules can be tested natively.
+worker = "0.9"
+# `#[durable_object]` expands to `#[wasm_bindgen]` bindings whose derive macros name the
+# `wasm_bindgen` crate directly, so it must be a direct dependency (worker's own re-export is not
+# enough for the generated paths).
+wasm-bindgen = "0.2"
+# The model response is a byte stream on both targets (`reqwest::Response::bytes_stream()` on the
+# host, `worker::Response::stream()` in a Worker). Production only needs the stream traits; the
+# `executor` feature (a blocking test runner) is pulled in by the dev-dependency below.
+futures = { version = "0.3", default-features = false, features = ["std", "async-await"] }
+# `redact_secrets` uses the TypeScript assistant's own patterns (`tools.ts`), so the Rust port
+# hides exactly the same values from the model.
+regex = "1"
+# Path segments that come from a model (customer ids, product ids, chart names) are encoded like
+# `encodeURIComponent`, so an id cannot move a request out of its project.
+percent-encoding = "2"
+# The 43 chart definitions `list-charts` answers from and the `get-chart` input schema's enum.
+fr-charts = { path = "../fr-charts" }
+serde.workspace = true
+serde_json.workspace = true
+chrono.workspace = true
+thiserror.workspace = true
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+# The self-host binary's model transport (AI Gateway, Anthropic, OpenAI all speak HTTP/SSE) and
+# the real tool executor. `stream` gives `Response::bytes_stream()`; rustls keeps the build
+# OpenSSL-free like `fr-mcp`.
+reqwest = { version = "0.13", default-features = false, features = ["rustls", "stream"], optional = true }
+
+[dev-dependencies]
+# `futures::executor::block_on` drives the turn loop in tests; production builds never need it.
+futures = { version = "0.3", features = ["executor"] }

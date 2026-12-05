@@ -1,0 +1,2870 @@
+{
+  "churn_month": {
+    "category": "churn",
+    "description": "Paid subscriptions that ended in each period as a share of those active when it started.",
+    "display_name": "Churn",
+    "display_type": "line",
+    "documentation_link": "https://github.com/fullappio/fullrevenue/blob/main/apps/site-rust/static/docs/guides/charts.md#churn",
+    "end_date": 1788134400000,
+    "filtering_allowed": true,
+    "last_computed_at": 1788264000000,
+    "measures": [
+      {
+        "chartable": true,
+        "decimal_precision": 1,
+        "description": "Churned actives ÷ actives at the start of the period.",
+        "display_name": "Churn Rate",
+        "id": "churn_rate",
+        "tabulable": true,
+        "unit": "%"
+      },
+      {
+        "chartable": false,
+        "decimal_precision": 0,
+        "description": "Paid subscriptions active at the start of the period.",
+        "display_name": "Actives",
+        "id": "actives",
+        "tabulable": true,
+        "unit": "#"
+      },
+      {
+        "chartable": false,
+        "decimal_precision": 0,
+        "description": "Paid subscriptions that ended (including product-change replacements), net of billing recoveries.",
+        "display_name": "Churned Actives",
+        "id": "churned_actives",
+        "tabulable": true,
+        "unit": "#"
+      }
+    ],
+    "object": "chart_data",
+    "resolution": "month",
+    "segmenting_allowed": true,
+    "segments": null,
+    "segments_limit": null,
+    "start_date": 1780272000000,
+    "summary": {
+      "average": {
+        "Actives": 0.33,
+        "Churn Rate": 100,
+        "Churned Actives": 0.33
+      },
+      "total": {
+        "Churned Actives": 1
+      }
+    },
+    "user_selectors": null,
+    "values": [
+      {
+        "cohort": 1780272000,
+        "incomplete": false,
+        "measure": 0,
+        "value": null
+      },
+      {
+        "cohort": 1780272000,
+        "incomplete": false,
+        "measure": 1,
+        "value": 0
+      },
+      {
+        "cohort": 1780272000,
+        "incomplete": false,
+        "measure": 2,
+        "value": 0
+      },
+      {
+        "cohort": 1782864000,
+        "incomplete": false,
+        "measure": 0,
+        "value": null
+      },
+      {
+        "cohort": 1782864000,
+        "incomplete": false,
+        "measure": 1,
+        "value": 0
+      },
+      {
+        "cohort": 1782864000,
+        "incomplete": false,
+        "measure": 2,
+        "value": 0
+      },
+      {
+        "cohort": 1785542400,
+        "incomplete": false,
+        "measure": 0,
+        "value": 100
+      },
+      {
+        "cohort": 1785542400,
+        "incomplete": false,
+        "measure": 1,
+        "value": 1
+      },
+      {
+        "cohort": 1785542400,
+        "incomplete": false,
+        "measure": 2,
+        "value": 1
+      }
+    ],
+    "yaxis": "%",
+    "yaxis_currency": "USD"
+  },
+  "cohort_table": {
+    "category": "ltv",
+    "description": "Customer cohorts measured month by month of each customer's own age: revenue, realized LTV, retained subscriptions.",
+    "display_name": "Cohort Explorer",
+    "display_type": "cohort",
+    "documentation_link": "https://github.com/fullappio/fullrevenue/blob/main/apps/site-rust/static/docs/guides/charts.md#cohort_explorer",
+    "end_date": 1788134400000,
+    "filtering_allowed": true,
+    "last_computed_at": 1788264000000,
+    "measures": [
+      {
+        "chartable": true,
+        "decimal_precision": 2,
+        "description": "Realized LTV / Customer by month of customer age.",
+        "display_name": "Realized LTV / Customer",
+        "id": "value",
+        "tabulable": true,
+        "unit": "$"
+      }
+    ],
+    "object": "chart_data",
+    "periods": [
+      {
+        "chartable": true,
+        "decimal_precision": 0,
+        "description": "Customers in the cohort.",
+        "display_name": "New Customers",
+        "is_other": false,
+        "is_total": false,
+        "scale": "absolute",
+        "tabulable": true,
+        "unit": "#"
+      },
+      {
+        "chartable": true,
+        "decimal_precision": 2,
+        "description": "Realized LTV / Customer through month 0 of each customer's age.",
+        "display_name": "Month 0",
+        "is_other": false,
+        "is_total": false,
+        "scale": "absolute",
+        "tabulable": true,
+        "unit": "$"
+      },
+      {
+        "chartable": true,
+        "decimal_precision": 2,
+        "description": "Realized LTV / Customer through month 1 of each customer's age.",
+        "display_name": "Month 1",
+        "is_other": false,
+        "is_total": false,
+        "scale": "absolute",
+        "tabulable": true,
+        "unit": "$"
+      },
+      {
+        "chartable": true,
+        "decimal_precision": 2,
+        "description": "Realized LTV / Customer through month 2 of each customer's age.",
+        "display_name": "Month 2",
+        "is_other": false,
+        "is_total": false,
+        "scale": "absolute",
+        "tabulable": true,
+        "unit": "$"
+      },
+      {
+        "chartable": true,
+        "decimal_precision": 2,
+        "description": "Realized LTV / Customer through month 3 of each customer's age.",
+        "display_name": "Month 3",
+        "is_other": false,
+        "is_total": false,
+        "scale": "absolute",
+        "tabulable": true,
+        "unit": "$"
+      }
+    ],
+    "resolution": "month",
+    "segmenting_allowed": false,
+    "segments": null,
+    "segments_limit": null,
+    "start_date": 1780272000000,
+    "summary": {
+      "average": {
+        "Month 0": 6.53,
+        "Month 1": 9.86,
+        "Month 2": 13.99,
+        "Month 3": 22.98,
+        "New Customers": 2.33
+      }
+    },
+    "user_selectors": {
+      "cohort_measure": "realized_ltv_per_customer",
+      "cohorting_date": "new_customers"
+    },
+    "values": [
+      {
+        "cohort": 1780272000,
+        "incomplete": false,
+        "period": 0,
+        "value": 1
+      },
+      {
+        "cohort": 1780272000,
+        "incomplete": false,
+        "period": 1,
+        "value": 0
+      },
+      {
+        "cohort": 1780272000,
+        "incomplete": false,
+        "period": 2,
+        "value": 9.99
+      },
+      {
+        "cohort": 1780272000,
+        "incomplete": true,
+        "period": 3,
+        "value": 22.98
+      },
+      {
+        "cohort": 1780272000,
+        "incomplete": true,
+        "period": 4,
+        "value": 22.98
+      },
+      {
+        "cohort": 1782864000,
+        "incomplete": false,
+        "period": 0,
+        "value": 1
+      },
+      {
+        "cohort": 1782864000,
+        "incomplete": false,
+        "period": 1,
+        "value": 4.99
+      },
+      {
+        "cohort": 1782864000,
+        "incomplete": true,
+        "period": 2,
+        "value": 4.99
+      },
+      {
+        "cohort": 1782864000,
+        "incomplete": true,
+        "period": 3,
+        "value": 4.99
+      },
+      {
+        "cohort": 1782864000,
+        "incomplete": true,
+        "period": 4,
+        "value": null
+      },
+      {
+        "cohort": 1785542400,
+        "incomplete": false,
+        "period": 0,
+        "value": 5
+      },
+      {
+        "cohort": 1785542400,
+        "incomplete": true,
+        "period": 1,
+        "value": 14.59
+      },
+      {
+        "cohort": 1785542400,
+        "incomplete": true,
+        "period": 2,
+        "value": 14.59
+      },
+      {
+        "cohort": 1785542400,
+        "incomplete": true,
+        "period": 3,
+        "value": null
+      },
+      {
+        "cohort": 1785542400,
+        "incomplete": true,
+        "period": 4,
+        "value": null
+      }
+    ],
+    "yaxis": "$",
+    "yaxis_currency": "USD"
+  },
+  "customer_center_options": {
+    "filters": [
+      {
+        "display_name": "App",
+        "group_display_name": "Store and product",
+        "id": "app",
+        "object": "chart_filter_option",
+        "options": [
+          {
+            "display_name": "Charts iOS",
+            "id": "app_charts_ios"
+          },
+          {
+            "display_name": "Charts Android",
+            "id": "app_charts_android"
+          }
+        ]
+      },
+      {
+        "display_name": "Country",
+        "group_display_name": "Customer",
+        "id": "country",
+        "object": "chart_filter_option",
+        "options": [
+          {
+            "display_name": "United States",
+            "id": "US"
+          },
+          {
+            "display_name": "Brazil",
+            "id": "BR"
+          },
+          {
+            "display_name": "United Kingdom",
+            "id": "GB"
+          },
+          {
+            "display_name": "China",
+            "id": "CN"
+          },
+          {
+            "display_name": "Germany",
+            "id": "DE"
+          },
+          {
+            "display_name": "Japan",
+            "id": "JP"
+          }
+        ]
+      },
+      {
+        "display_name": "Platform",
+        "group_display_name": "Customer",
+        "id": "platform",
+        "object": "chart_filter_option",
+        "options": [
+          {
+            "display_name": "iOS",
+            "id": "iOS"
+          },
+          {
+            "display_name": "Android",
+            "id": "Android"
+          }
+        ]
+      },
+      {
+        "display_name": "App version",
+        "group_display_name": "Customer",
+        "id": "app_version",
+        "object": "chart_filter_option",
+        "options": [
+          {
+            "display_name": "2.0.1",
+            "id": "2.0.1"
+          },
+          {
+            "display_name": "1.2.0",
+            "id": "1.2.0"
+          },
+          {
+            "display_name": "1.3.0",
+            "id": "1.3.0"
+          }
+        ]
+      },
+      {
+        "display_name": "Media source",
+        "group_display_name": "Attribution",
+        "id": "media_source",
+        "object": "chart_filter_option",
+        "options": [
+          {
+            "display_name": "No attribution",
+            "id": ""
+          },
+          {
+            "display_name": "Meta",
+            "id": "Meta"
+          },
+          {
+            "display_name": "Google",
+            "id": "Google"
+          },
+          {
+            "display_name": "TikTok",
+            "id": "TikTok"
+          }
+        ]
+      },
+      {
+        "display_name": "Campaign",
+        "group_display_name": "Attribution",
+        "id": "campaign",
+        "object": "chart_filter_option",
+        "options": [
+          {
+            "display_name": "No attribution",
+            "id": ""
+          },
+          {
+            "display_name": "Summer",
+            "id": "Summer"
+          },
+          {
+            "display_name": "Brand",
+            "id": "Brand"
+          },
+          {
+            "display_name": "Launch",
+            "id": "Launch"
+          }
+        ]
+      },
+      {
+        "display_name": "Ad group",
+        "group_display_name": "Attribution",
+        "id": "ad_group",
+        "object": "chart_filter_option",
+        "options": [
+          {
+            "display_name": "No attribution",
+            "id": ""
+          },
+          {
+            "display_name": "BR",
+            "id": "BR"
+          },
+          {
+            "display_name": "EU",
+            "id": "EU"
+          },
+          {
+            "display_name": "JP",
+            "id": "JP"
+          },
+          {
+            "display_name": "US",
+            "id": "US"
+          }
+        ]
+      },
+      {
+        "display_name": "Keyword",
+        "group_display_name": "Attribution",
+        "id": "keyword",
+        "object": "chart_filter_option",
+        "options": [
+          {
+            "display_name": "No attribution",
+            "id": ""
+          },
+          {
+            "display_name": "sale",
+            "id": "sale"
+          }
+        ]
+      },
+      {
+        "display_name": "Ad",
+        "group_display_name": "Attribution",
+        "id": "ad",
+        "object": "chart_filter_option",
+        "options": [
+          {
+            "display_name": "No attribution",
+            "id": ""
+          }
+        ]
+      },
+      {
+        "display_name": "Creative",
+        "group_display_name": "Attribution",
+        "id": "creative",
+        "object": "chart_filter_option",
+        "options": [
+          {
+            "display_name": "No attribution",
+            "id": ""
+          }
+        ]
+      },
+      {
+        "display_name": "plan",
+        "group_display_name": "Custom attributes",
+        "id": "custom_attribute:plan",
+        "object": "chart_filter_option",
+        "options": [
+          {
+            "display_name": "pro",
+            "id": "pro"
+          },
+          {
+            "display_name": "free",
+            "id": "free"
+          }
+        ]
+      }
+    ],
+    "object": "chart_options",
+    "resolutions": [
+      {
+        "display_name": "day",
+        "id": "0"
+      },
+      {
+        "display_name": "week",
+        "id": "1"
+      },
+      {
+        "display_name": "month",
+        "id": "2"
+      },
+      {
+        "display_name": "quarter",
+        "id": "3"
+      },
+      {
+        "display_name": "year",
+        "id": "4"
+      }
+    ],
+    "segments": [
+      {
+        "display_name": "App",
+        "group_display_name": "Store and product",
+        "id": "app",
+        "object": "chart_segment_option"
+      },
+      {
+        "display_name": "Country",
+        "group_display_name": "Customer",
+        "id": "country",
+        "object": "chart_segment_option"
+      },
+      {
+        "display_name": "Platform",
+        "group_display_name": "Customer",
+        "id": "platform",
+        "object": "chart_segment_option"
+      },
+      {
+        "display_name": "App version",
+        "group_display_name": "Customer",
+        "id": "app_version",
+        "object": "chart_segment_option"
+      },
+      {
+        "display_name": "Media source",
+        "group_display_name": "Attribution",
+        "id": "media_source",
+        "object": "chart_segment_option"
+      },
+      {
+        "display_name": "Campaign",
+        "group_display_name": "Attribution",
+        "id": "campaign",
+        "object": "chart_segment_option"
+      },
+      {
+        "display_name": "Ad group",
+        "group_display_name": "Attribution",
+        "id": "ad_group",
+        "object": "chart_segment_option"
+      },
+      {
+        "display_name": "Keyword",
+        "group_display_name": "Attribution",
+        "id": "keyword",
+        "object": "chart_segment_option"
+      },
+      {
+        "display_name": "Ad",
+        "group_display_name": "Attribution",
+        "id": "ad",
+        "object": "chart_segment_option"
+      },
+      {
+        "display_name": "Creative",
+        "group_display_name": "Attribution",
+        "id": "creative",
+        "object": "chart_segment_option"
+      },
+      {
+        "display_name": "plan",
+        "group_display_name": "Custom attributes",
+        "id": "custom_attribute:plan",
+        "object": "chart_segment_option"
+      }
+    ],
+    "user_selectors": null
+  },
+  "customers_json": {
+    "chart_name": "revenue",
+    "currency": "USD",
+    "date_label": "Latest purchase",
+    "items": [
+      {
+        "app_user_id": "ana",
+        "contributed_at": 1787824800000,
+        "customer_id": "cus_ch_ana",
+        "first_seen_at": 1780272000000,
+        "object": "chart_customer",
+        "product_id": "charts_pro_monthly",
+        "segment": null,
+        "status": "active",
+        "store": "app_store",
+        "value": 16.511
+      },
+      {
+        "app_user_id": "eli",
+        "contributed_at": 1787385600000,
+        "customer_id": "cus_ch_eli",
+        "first_seen_at": 1786320000000,
+        "object": "chart_customer",
+        "product_id": "charts_pro_yearly",
+        "segment": null,
+        "status": "active",
+        "store": "app_store",
+        "value": 49.99
+      },
+      {
+        "app_user_id": "fara",
+        "contributed_at": 1787076000000,
+        "customer_id": "cus_ch_fara",
+        "first_seen_at": 1786492800000,
+        "object": "chart_customer",
+        "product_id": "charts_pro_monthly",
+        "segment": null,
+        "status": "none",
+        "store": "play_store",
+        "value": 2.99
+      },
+      {
+        "app_user_id": "dora",
+        "contributed_at": 1786546800000,
+        "customer_id": "cus_ch_dora",
+        "first_seen_at": 1785888000000,
+        "object": "chart_customer",
+        "product_id": "charts_pro_monthly",
+        "segment": null,
+        "status": "expired",
+        "store": "play_store",
+        "value": 0
+      },
+      {
+        "app_user_id": "chen",
+        "contributed_at": 1785931200000,
+        "customer_id": "cus_ch_chen",
+        "first_seen_at": 1785542400000,
+        "object": "chart_customer",
+        "product_id": "charts_lifetime",
+        "segment": null,
+        "status": "none",
+        "store": "app_store",
+        "value": 19.99
+      }
+    ],
+    "object": "chart_customers",
+    "segment": null,
+    "sum": "total",
+    "total_count": 6,
+    "unattributed_value": 0.5,
+    "value": {
+      "display_name": "Revenue",
+      "id": "revenue",
+      "unit": "$"
+    }
+  },
+  "customers_new_week": {
+    "category": "customers",
+    "description": "Customers first seen (or first purchasing) in each period. Aliases of one customer count once.",
+    "display_name": "New Customers",
+    "display_type": "bar",
+    "documentation_link": "https://github.com/fullappio/fullrevenue/blob/main/apps/site-rust/static/docs/guides/charts.md#customers_new",
+    "end_date": 1788134400000,
+    "filtering_allowed": true,
+    "last_computed_at": 1788264000000,
+    "measures": [
+      {
+        "chartable": true,
+        "decimal_precision": 0,
+        "description": "Customers whose cohort date is in the period.",
+        "display_name": "New Customers",
+        "id": "new_customers",
+        "tabulable": true,
+        "unit": "#"
+      }
+    ],
+    "object": "chart_data",
+    "resolution": "week",
+    "segmenting_allowed": true,
+    "segments": null,
+    "segments_limit": null,
+    "start_date": 1785542400000,
+    "summary": {
+      "average": {
+        "New Customers": 0.83
+      },
+      "total": {
+        "New Customers": 5
+      }
+    },
+    "user_selectors": null,
+    "values": [
+      {
+        "cohort": 1785110400,
+        "incomplete": true,
+        "measure": 0,
+        "value": 1
+      },
+      {
+        "cohort": 1785715200,
+        "incomplete": false,
+        "measure": 0,
+        "value": 1
+      },
+      {
+        "cohort": 1786320000,
+        "incomplete": false,
+        "measure": 0,
+        "value": 2
+      },
+      {
+        "cohort": 1786924800,
+        "incomplete": false,
+        "measure": 0,
+        "value": 1
+      },
+      {
+        "cohort": 1787529600,
+        "incomplete": false,
+        "measure": 0,
+        "value": 0
+      },
+      {
+        "cohort": 1788134400,
+        "incomplete": true,
+        "measure": 0,
+        "value": 0
+      }
+    ],
+    "yaxis": "#",
+    "yaxis_currency": "USD"
+  },
+  "customers_segment_json": {
+    "chart_name": "revenue",
+    "currency": "USD",
+    "date_label": "Latest purchase",
+    "items": [
+      {
+        "app_user_id": "ana",
+        "contributed_at": 1787824800000,
+        "customer_id": "cus_ch_ana",
+        "first_seen_at": 1780272000000,
+        "object": "chart_customer",
+        "product_id": "charts_pro_monthly",
+        "segment": "App Store",
+        "status": "active",
+        "store": "app_store",
+        "value": 12.99
+      },
+      {
+        "app_user_id": "eli",
+        "contributed_at": 1787385600000,
+        "customer_id": "cus_ch_eli",
+        "first_seen_at": 1786320000000,
+        "object": "chart_customer",
+        "product_id": "charts_pro_yearly",
+        "segment": "App Store",
+        "status": "active",
+        "store": "app_store",
+        "value": 49.99
+      },
+      {
+        "app_user_id": "fara",
+        "contributed_at": 1787076000000,
+        "customer_id": "cus_ch_fara",
+        "first_seen_at": 1786492800000,
+        "object": "chart_customer",
+        "product_id": "charts_pro_monthly",
+        "segment": "Google Play",
+        "status": "none",
+        "store": "play_store",
+        "value": 2.99
+      },
+      {
+        "app_user_id": "dora",
+        "contributed_at": 1786546800000,
+        "customer_id": "cus_ch_dora",
+        "first_seen_at": 1785888000000,
+        "object": "chart_customer",
+        "product_id": "charts_pro_monthly",
+        "segment": "Google Play",
+        "status": "expired",
+        "store": "play_store",
+        "value": 0
+      },
+      {
+        "app_user_id": "ana",
+        "contributed_at": 1786356000000,
+        "customer_id": "cus_ch_ana",
+        "first_seen_at": 1780272000000,
+        "object": "chart_customer",
+        "product_id": null,
+        "segment": "Ad revenue",
+        "status": "active",
+        "store": null,
+        "value": 3.521
+      },
+      {
+        "app_user_id": "chen",
+        "contributed_at": 1785931200000,
+        "customer_id": "cus_ch_chen",
+        "first_seen_at": 1785542400000,
+        "object": "chart_customer",
+        "product_id": "charts_lifetime",
+        "segment": "App Store",
+        "status": "none",
+        "store": "app_store",
+        "value": 19.99
+      },
+      {
+        "app_user_id": "ben@example.com",
+        "contributed_at": 1785574800000,
+        "customer_id": "cus_ch_ben",
+        "first_seen_at": 1784073600000,
+        "object": "chart_customer",
+        "product_id": "charts_pro_monthly",
+        "segment": "Google Play",
+        "status": "expired",
+        "store": "play_store",
+        "value": 4.99
+      }
+    ],
+    "object": "chart_customers",
+    "segment": "store",
+    "sum": "total",
+    "total_count": 7,
+    "unattributed_value": 0.5,
+    "value": {
+      "display_name": "Revenue",
+      "id": "revenue",
+      "unit": "$"
+    }
+  },
+  "mrr_month": {
+    "category": "revenue",
+    "description": "Monthly recurring revenue: every active paid subscription's price normalised to one month, at the end of each period.",
+    "display_name": "MRR",
+    "display_type": "line",
+    "documentation_link": "https://github.com/fullappio/fullrevenue/blob/main/apps/site-rust/static/docs/guides/charts.md#mrr",
+    "end_date": 1788134400000,
+    "filtering_allowed": true,
+    "last_computed_at": 1788264000000,
+    "measures": [
+      {
+        "chartable": true,
+        "decimal_precision": 2,
+        "description": "Sum of the monthly value of each paid subscription with access at the end of the period.",
+        "display_name": "MRR",
+        "id": "mrr",
+        "tabulable": true,
+        "unit": "$"
+      }
+    ],
+    "object": "chart_data",
+    "resolution": "month",
+    "segmenting_allowed": true,
+    "segments": null,
+    "segments_limit": null,
+    "start_date": 1780272000000,
+    "summary": {
+      "average": {
+        "MRR": 8.38
+      },
+      "total": {}
+    },
+    "user_selectors": null,
+    "values": [
+      {
+        "cohort": 1780272000,
+        "incomplete": false,
+        "measure": 0,
+        "value": 0
+      },
+      {
+        "cohort": 1782864000,
+        "incomplete": false,
+        "measure": 0,
+        "value": 9.99
+      },
+      {
+        "cohort": 1785542400,
+        "incomplete": false,
+        "measure": 0,
+        "value": 15.15
+      }
+    ],
+    "yaxis": "$",
+    "yaxis_currency": "USD"
+  },
+  "revenue_aggregate_total": {
+    "category": "revenue",
+    "description": "Money received in each period from subscriptions, one-time purchases and ads, minus refunds recorded in the period.",
+    "display_name": "Revenue",
+    "display_type": "bar",
+    "documentation_link": "https://github.com/fullappio/fullrevenue/blob/main/apps/site-rust/static/docs/guides/charts.md#revenue",
+    "end_date": 1788134400000,
+    "filtering_allowed": true,
+    "last_computed_at": 1788264000000,
+    "measures": [
+      {
+        "chartable": true,
+        "decimal_precision": 2,
+        "description": "Gross purchases, renewals, one-time purchases and ad revenue, minus refunds recorded in the period.",
+        "display_name": "Revenue",
+        "id": "revenue",
+        "tabulable": true,
+        "unit": "$"
+      },
+      {
+        "chartable": true,
+        "decimal_precision": 0,
+        "description": "Paid purchases and renewals in the period. Refunds do not reduce it; ad revenue is not a transaction.",
+        "display_name": "Transactions",
+        "id": "transactions",
+        "tabulable": true,
+        "unit": "#"
+      }
+    ],
+    "object": "chart_data",
+    "resolution": "week",
+    "segmenting_allowed": true,
+    "segments": null,
+    "segments_limit": null,
+    "start_date": 1785542400000,
+    "summary": {
+      "total": {
+        "Revenue": 94.97,
+        "Transactions": 7
+      }
+    },
+    "user_selectors": {
+      "revenue_type": "revenue"
+    },
+    "values": [],
+    "yaxis": "$",
+    "yaxis_currency": "USD"
+  },
+  "revenue_day": {
+    "category": "revenue",
+    "description": "Money received in each period from subscriptions, one-time purchases and ads, minus refunds recorded in the period.",
+    "display_name": "Revenue",
+    "display_type": "bar",
+    "documentation_link": "https://github.com/fullappio/fullrevenue/blob/main/apps/site-rust/static/docs/guides/charts.md#revenue",
+    "end_date": 1788134400000,
+    "filtering_allowed": true,
+    "last_computed_at": 1788264000000,
+    "measures": [
+      {
+        "chartable": true,
+        "decimal_precision": 2,
+        "description": "Gross purchases, renewals, one-time purchases and ad revenue, minus refunds recorded in the period.",
+        "display_name": "Revenue",
+        "id": "revenue",
+        "tabulable": true,
+        "unit": "$"
+      },
+      {
+        "chartable": true,
+        "decimal_precision": 0,
+        "description": "Paid purchases and renewals in the period. Refunds do not reduce it; ad revenue is not a transaction.",
+        "display_name": "Transactions",
+        "id": "transactions",
+        "tabulable": true,
+        "unit": "#"
+      }
+    ],
+    "object": "chart_data",
+    "resolution": "day",
+    "segmenting_allowed": true,
+    "segments": null,
+    "segments_limit": null,
+    "start_date": 1785542400000,
+    "summary": {
+      "average": {
+        "Revenue": 3.06,
+        "Transactions": 0.23
+      },
+      "total": {
+        "Revenue": 94.97,
+        "Transactions": 7
+      }
+    },
+    "user_selectors": {
+      "revenue_type": "revenue"
+    },
+    "values": [
+      {
+        "cohort": 1785542400,
+        "incomplete": false,
+        "measure": 0,
+        "value": 4.99
+      },
+      {
+        "cohort": 1785542400,
+        "incomplete": false,
+        "measure": 1,
+        "value": 1
+      },
+      {
+        "cohort": 1785628800,
+        "incomplete": false,
+        "measure": 0,
+        "value": 0
+      },
+      {
+        "cohort": 1785628800,
+        "incomplete": false,
+        "measure": 1,
+        "value": 0
+      },
+      {
+        "cohort": 1785715200,
+        "incomplete": false,
+        "measure": 0,
+        "value": 4.25
+      },
+      {
+        "cohort": 1785715200,
+        "incomplete": false,
+        "measure": 1,
+        "value": 1
+      },
+      {
+        "cohort": 1785801600,
+        "incomplete": false,
+        "measure": 0,
+        "value": 0
+      },
+      {
+        "cohort": 1785801600,
+        "incomplete": false,
+        "measure": 1,
+        "value": 0
+      },
+      {
+        "cohort": 1785888000,
+        "incomplete": false,
+        "measure": 0,
+        "value": 19.99
+      },
+      {
+        "cohort": 1785888000,
+        "incomplete": false,
+        "measure": 1,
+        "value": 1
+      },
+      {
+        "cohort": 1785974400,
+        "incomplete": false,
+        "measure": 0,
+        "value": 0
+      },
+      {
+        "cohort": 1785974400,
+        "incomplete": false,
+        "measure": 1,
+        "value": 0
+      },
+      {
+        "cohort": 1786060800,
+        "incomplete": false,
+        "measure": 0,
+        "value": 0
+      },
+      {
+        "cohort": 1786060800,
+        "incomplete": false,
+        "measure": 1,
+        "value": 0
+      },
+      {
+        "cohort": 1786147200,
+        "incomplete": false,
+        "measure": 0,
+        "value": 0
+      },
+      {
+        "cohort": 1786147200,
+        "incomplete": false,
+        "measure": 1,
+        "value": 0
+      },
+      {
+        "cohort": 1786233600,
+        "incomplete": false,
+        "measure": 0,
+        "value": 0
+      },
+      {
+        "cohort": 1786233600,
+        "incomplete": false,
+        "measure": 1,
+        "value": 0
+      },
+      {
+        "cohort": 1786320000,
+        "incomplete": false,
+        "measure": 0,
+        "value": 12.26
+      },
+      {
+        "cohort": 1786320000,
+        "incomplete": false,
+        "measure": 1,
+        "value": 1
+      },
+      {
+        "cohort": 1786406400,
+        "incomplete": false,
+        "measure": 0,
+        "value": 0.5
+      },
+      {
+        "cohort": 1786406400,
+        "incomplete": false,
+        "measure": 1,
+        "value": 0
+      },
+      {
+        "cohort": 1786492800,
+        "incomplete": false,
+        "measure": 0,
+        "value": -9.99
+      },
+      {
+        "cohort": 1786492800,
+        "incomplete": false,
+        "measure": 1,
+        "value": 0
+      },
+      {
+        "cohort": 1786579200,
+        "incomplete": false,
+        "measure": 0,
+        "value": 0
+      },
+      {
+        "cohort": 1786579200,
+        "incomplete": false,
+        "measure": 1,
+        "value": 0
+      },
+      {
+        "cohort": 1786665600,
+        "incomplete": false,
+        "measure": 0,
+        "value": 0
+      },
+      {
+        "cohort": 1786665600,
+        "incomplete": false,
+        "measure": 1,
+        "value": 0
+      },
+      {
+        "cohort": 1786752000,
+        "incomplete": false,
+        "measure": 0,
+        "value": 0
+      },
+      {
+        "cohort": 1786752000,
+        "incomplete": false,
+        "measure": 1,
+        "value": 0
+      },
+      {
+        "cohort": 1786838400,
+        "incomplete": false,
+        "measure": 0,
+        "value": 0
+      },
+      {
+        "cohort": 1786838400,
+        "incomplete": false,
+        "measure": 1,
+        "value": 0
+      },
+      {
+        "cohort": 1786924800,
+        "incomplete": false,
+        "measure": 0,
+        "value": 0
+      },
+      {
+        "cohort": 1786924800,
+        "incomplete": false,
+        "measure": 1,
+        "value": 0
+      },
+      {
+        "cohort": 1787011200,
+        "incomplete": false,
+        "measure": 0,
+        "value": 2.99
+      },
+      {
+        "cohort": 1787011200,
+        "incomplete": false,
+        "measure": 1,
+        "value": 1
+      },
+      {
+        "cohort": 1787097600,
+        "incomplete": false,
+        "measure": 0,
+        "value": 0
+      },
+      {
+        "cohort": 1787097600,
+        "incomplete": false,
+        "measure": 1,
+        "value": 0
+      },
+      {
+        "cohort": 1787184000,
+        "incomplete": false,
+        "measure": 0,
+        "value": 0
+      },
+      {
+        "cohort": 1787184000,
+        "incomplete": false,
+        "measure": 1,
+        "value": 0
+      },
+      {
+        "cohort": 1787270400,
+        "incomplete": false,
+        "measure": 0,
+        "value": 0
+      },
+      {
+        "cohort": 1787270400,
+        "incomplete": false,
+        "measure": 1,
+        "value": 0
+      },
+      {
+        "cohort": 1787356800,
+        "incomplete": false,
+        "measure": 0,
+        "value": 49.99
+      },
+      {
+        "cohort": 1787356800,
+        "incomplete": false,
+        "measure": 1,
+        "value": 1
+      },
+      {
+        "cohort": 1787443200,
+        "incomplete": false,
+        "measure": 0,
+        "value": 0
+      },
+      {
+        "cohort": 1787443200,
+        "incomplete": false,
+        "measure": 1,
+        "value": 0
+      },
+      {
+        "cohort": 1787529600,
+        "incomplete": false,
+        "measure": 0,
+        "value": 0
+      },
+      {
+        "cohort": 1787529600,
+        "incomplete": false,
+        "measure": 1,
+        "value": 0
+      },
+      {
+        "cohort": 1787616000,
+        "incomplete": false,
+        "measure": 0,
+        "value": 0
+      },
+      {
+        "cohort": 1787616000,
+        "incomplete": false,
+        "measure": 1,
+        "value": 0
+      },
+      {
+        "cohort": 1787702400,
+        "incomplete": false,
+        "measure": 0,
+        "value": 0
+      },
+      {
+        "cohort": 1787702400,
+        "incomplete": false,
+        "measure": 1,
+        "value": 0
+      },
+      {
+        "cohort": 1787788800,
+        "incomplete": false,
+        "measure": 0,
+        "value": 9.99
+      },
+      {
+        "cohort": 1787788800,
+        "incomplete": false,
+        "measure": 1,
+        "value": 1
+      },
+      {
+        "cohort": 1787875200,
+        "incomplete": false,
+        "measure": 0,
+        "value": 0
+      },
+      {
+        "cohort": 1787875200,
+        "incomplete": false,
+        "measure": 1,
+        "value": 0
+      },
+      {
+        "cohort": 1787961600,
+        "incomplete": false,
+        "measure": 0,
+        "value": 0
+      },
+      {
+        "cohort": 1787961600,
+        "incomplete": false,
+        "measure": 1,
+        "value": 0
+      },
+      {
+        "cohort": 1788048000,
+        "incomplete": false,
+        "measure": 0,
+        "value": 0
+      },
+      {
+        "cohort": 1788048000,
+        "incomplete": false,
+        "measure": 1,
+        "value": 0
+      },
+      {
+        "cohort": 1788134400,
+        "incomplete": false,
+        "measure": 0,
+        "value": 0
+      },
+      {
+        "cohort": 1788134400,
+        "incomplete": false,
+        "measure": 1,
+        "value": 0
+      }
+    ],
+    "yaxis": "$",
+    "yaxis_currency": "USD"
+  },
+  "revenue_month_segment_store": {
+    "category": "revenue",
+    "description": "Money received in each period from subscriptions, one-time purchases and ads, minus refunds recorded in the period.",
+    "display_name": "Revenue",
+    "display_type": "bar",
+    "documentation_link": "https://github.com/fullappio/fullrevenue/blob/main/apps/site-rust/static/docs/guides/charts.md#revenue",
+    "end_date": 1788134400000,
+    "filtering_allowed": true,
+    "last_computed_at": 1788264000000,
+    "measures": [
+      {
+        "chartable": true,
+        "decimal_precision": 2,
+        "description": "Gross purchases, renewals, one-time purchases and ad revenue, minus refunds recorded in the period.",
+        "display_name": "Revenue",
+        "id": "revenue",
+        "tabulable": true,
+        "unit": "$"
+      },
+      {
+        "chartable": true,
+        "decimal_precision": 0,
+        "description": "Paid purchases and renewals in the period. Refunds do not reduce it; ad revenue is not a transaction.",
+        "display_name": "Transactions",
+        "id": "transactions",
+        "tabulable": true,
+        "unit": "#"
+      }
+    ],
+    "object": "chart_data",
+    "resolution": "month",
+    "segmenting_allowed": true,
+    "segments": [
+      {
+        "chartable": true,
+        "decimal_precision": 2,
+        "description": "Gross purchases, renewals, one-time purchases and ad revenue, minus refunds recorded in the period.",
+        "display_name": "App Store",
+        "id": "app_store",
+        "is_other": false,
+        "is_total": false,
+        "nested_measures": [
+          {
+            "chartable": true,
+            "decimal_precision": 2,
+            "description": "Gross purchases, renewals, one-time purchases and ad revenue, minus refunds recorded in the period.",
+            "display_name": "Revenue",
+            "is_other": false,
+            "is_total": false,
+            "scale": "absolute",
+            "tabulable": true,
+            "unit": "$"
+          },
+          {
+            "chartable": true,
+            "decimal_precision": 0,
+            "description": "Paid purchases and renewals in the period. Refunds do not reduce it; ad revenue is not a transaction.",
+            "display_name": "Transactions",
+            "is_other": false,
+            "is_total": false,
+            "scale": "absolute",
+            "tabulable": true,
+            "unit": "#"
+          }
+        ],
+        "scale": "absolute",
+        "tabulable": true,
+        "unit": "$"
+      },
+      {
+        "chartable": true,
+        "decimal_precision": 2,
+        "description": "Gross purchases, renewals, one-time purchases and ad revenue, minus refunds recorded in the period.",
+        "display_name": "Google Play",
+        "id": "play_store",
+        "is_other": false,
+        "is_total": false,
+        "nested_measures": [
+          {
+            "chartable": true,
+            "decimal_precision": 2,
+            "description": "Gross purchases, renewals, one-time purchases and ad revenue, minus refunds recorded in the period.",
+            "display_name": "Revenue",
+            "is_other": false,
+            "is_total": false,
+            "scale": "absolute",
+            "tabulable": true,
+            "unit": "$"
+          },
+          {
+            "chartable": true,
+            "decimal_precision": 0,
+            "description": "Paid purchases and renewals in the period. Refunds do not reduce it; ad revenue is not a transaction.",
+            "display_name": "Transactions",
+            "is_other": false,
+            "is_total": false,
+            "scale": "absolute",
+            "tabulable": true,
+            "unit": "#"
+          }
+        ],
+        "scale": "absolute",
+        "tabulable": true,
+        "unit": "$"
+      },
+      {
+        "chartable": true,
+        "decimal_precision": 2,
+        "description": "Gross purchases, renewals, one-time purchases and ad revenue, minus refunds recorded in the period.",
+        "display_name": "Ad revenue",
+        "id": "$ad_revenue",
+        "is_other": false,
+        "is_total": false,
+        "nested_measures": [
+          {
+            "chartable": true,
+            "decimal_precision": 2,
+            "description": "Gross purchases, renewals, one-time purchases and ad revenue, minus refunds recorded in the period.",
+            "display_name": "Revenue",
+            "is_other": false,
+            "is_total": false,
+            "scale": "absolute",
+            "tabulable": true,
+            "unit": "$"
+          },
+          {
+            "chartable": true,
+            "decimal_precision": 0,
+            "description": "Paid purchases and renewals in the period. Refunds do not reduce it; ad revenue is not a transaction.",
+            "display_name": "Transactions",
+            "is_other": false,
+            "is_total": false,
+            "scale": "absolute",
+            "tabulable": true,
+            "unit": "#"
+          }
+        ],
+        "scale": "absolute",
+        "tabulable": true,
+        "unit": "$"
+      },
+      {
+        "chartable": true,
+        "decimal_precision": 2,
+        "description": "Gross purchases, renewals, one-time purchases and ad revenue, minus refunds recorded in the period.",
+        "display_name": "Total",
+        "id": "Total",
+        "is_other": false,
+        "is_total": true,
+        "nested_measures": [
+          {
+            "chartable": true,
+            "decimal_precision": 2,
+            "description": "Gross purchases, renewals, one-time purchases and ad revenue, minus refunds recorded in the period.",
+            "display_name": "Revenue",
+            "is_other": false,
+            "is_total": false,
+            "scale": "absolute",
+            "tabulable": true,
+            "unit": "$"
+          },
+          {
+            "chartable": true,
+            "decimal_precision": 0,
+            "description": "Paid purchases and renewals in the period. Refunds do not reduce it; ad revenue is not a transaction.",
+            "display_name": "Transactions",
+            "is_other": false,
+            "is_total": false,
+            "scale": "absolute",
+            "tabulable": true,
+            "unit": "#"
+          }
+        ],
+        "scale": "absolute",
+        "tabulable": true,
+        "unit": "$"
+      }
+    ],
+    "segments_limit": null,
+    "start_date": 1780272000000,
+    "summary": {
+      "average": {
+        "Revenue": 34.99,
+        "Transactions": 2.67
+      },
+      "total": {
+        "Revenue": 104.96,
+        "Transactions": 8
+      }
+    },
+    "user_selectors": {
+      "revenue_type": "revenue"
+    },
+    "values": [
+      {
+        "cohort": 1780272000,
+        "incomplete": false,
+        "measure": 0,
+        "segment": 0,
+        "value": 0
+      },
+      {
+        "cohort": 1780272000,
+        "incomplete": false,
+        "measure": 1,
+        "segment": 0,
+        "value": 0
+      },
+      {
+        "cohort": 1782864000,
+        "incomplete": false,
+        "measure": 0,
+        "segment": 0,
+        "value": 9.99
+      },
+      {
+        "cohort": 1782864000,
+        "incomplete": false,
+        "measure": 1,
+        "segment": 0,
+        "value": 1
+      },
+      {
+        "cohort": 1785542400,
+        "incomplete": false,
+        "measure": 0,
+        "segment": 0,
+        "value": 82.97
+      },
+      {
+        "cohort": 1785542400,
+        "incomplete": false,
+        "measure": 1,
+        "segment": 0,
+        "value": 4
+      },
+      {
+        "cohort": 1780272000,
+        "incomplete": false,
+        "measure": 0,
+        "segment": 1,
+        "value": 0
+      },
+      {
+        "cohort": 1780272000,
+        "incomplete": false,
+        "measure": 1,
+        "segment": 1,
+        "value": 0
+      },
+      {
+        "cohort": 1782864000,
+        "incomplete": false,
+        "measure": 0,
+        "segment": 1,
+        "value": 0
+      },
+      {
+        "cohort": 1782864000,
+        "incomplete": false,
+        "measure": 1,
+        "segment": 1,
+        "value": 0
+      },
+      {
+        "cohort": 1785542400,
+        "incomplete": false,
+        "measure": 0,
+        "segment": 1,
+        "value": 7.98
+      },
+      {
+        "cohort": 1785542400,
+        "incomplete": false,
+        "measure": 1,
+        "segment": 1,
+        "value": 3
+      },
+      {
+        "cohort": 1780272000,
+        "incomplete": false,
+        "measure": 0,
+        "segment": 2,
+        "value": 0
+      },
+      {
+        "cohort": 1780272000,
+        "incomplete": false,
+        "measure": 1,
+        "segment": 2,
+        "value": 0
+      },
+      {
+        "cohort": 1782864000,
+        "incomplete": false,
+        "measure": 0,
+        "segment": 2,
+        "value": 0
+      },
+      {
+        "cohort": 1782864000,
+        "incomplete": false,
+        "measure": 1,
+        "segment": 2,
+        "value": 0
+      },
+      {
+        "cohort": 1785542400,
+        "incomplete": false,
+        "measure": 0,
+        "segment": 2,
+        "value": 4.02
+      },
+      {
+        "cohort": 1785542400,
+        "incomplete": false,
+        "measure": 1,
+        "segment": 2,
+        "value": 0
+      },
+      {
+        "cohort": 1780272000,
+        "incomplete": false,
+        "measure": 0,
+        "segment": 3,
+        "value": 0
+      },
+      {
+        "cohort": 1780272000,
+        "incomplete": false,
+        "measure": 1,
+        "segment": 3,
+        "value": 0
+      },
+      {
+        "cohort": 1782864000,
+        "incomplete": false,
+        "measure": 0,
+        "segment": 3,
+        "value": 9.99
+      },
+      {
+        "cohort": 1782864000,
+        "incomplete": false,
+        "measure": 1,
+        "segment": 3,
+        "value": 1
+      },
+      {
+        "cohort": 1785542400,
+        "incomplete": false,
+        "measure": 0,
+        "segment": 3,
+        "value": 94.97
+      },
+      {
+        "cohort": 1785542400,
+        "incomplete": false,
+        "measure": 1,
+        "segment": 3,
+        "value": 7
+      }
+    ],
+    "yaxis": "$",
+    "yaxis_currency": "USD"
+  },
+  "revenue_options": {
+    "filters": [
+      {
+        "display_name": "App",
+        "group_display_name": "Store and product",
+        "id": "app",
+        "object": "chart_filter_option",
+        "options": [
+          {
+            "display_name": "Charts iOS",
+            "id": "app_charts_ios"
+          },
+          {
+            "display_name": "Charts Android",
+            "id": "app_charts_android"
+          }
+        ]
+      },
+      {
+        "display_name": "Store",
+        "group_display_name": "Store and product",
+        "id": "store",
+        "object": "chart_filter_option",
+        "options": [
+          {
+            "display_name": "App Store",
+            "id": "app_store"
+          },
+          {
+            "display_name": "Google Play",
+            "id": "play_store"
+          },
+          {
+            "display_name": "Ad revenue",
+            "id": "$ad_revenue"
+          }
+        ]
+      },
+      {
+        "display_name": "Product",
+        "group_display_name": "Store and product",
+        "id": "product",
+        "object": "chart_filter_option",
+        "options": [
+          {
+            "display_name": "Pro Monthly (Play)",
+            "id": "charts_pro_monthly"
+          },
+          {
+            "display_name": "Ad revenue",
+            "id": "$ad_revenue"
+          },
+          {
+            "display_name": "Pro Yearly",
+            "id": "charts_pro_yearly"
+          },
+          {
+            "display_name": "Lifetime",
+            "id": "charts_lifetime"
+          }
+        ]
+      },
+      {
+        "display_name": "Product duration",
+        "group_display_name": "Store and product",
+        "id": "product_duration",
+        "object": "chart_filter_option",
+        "options": [
+          {
+            "display_name": "1 month",
+            "id": "P1M"
+          },
+          {
+            "display_name": "Ad revenue",
+            "id": "$ad_revenue"
+          },
+          {
+            "display_name": "1 year",
+            "id": "P1Y"
+          },
+          {
+            "display_name": "Unknown",
+            "id": ""
+          }
+        ]
+      },
+      {
+        "display_name": "Offering",
+        "group_display_name": "Store and product",
+        "id": "offering",
+        "object": "chart_filter_option",
+        "options": [
+          {
+            "display_name": "ofr_ch_default",
+            "id": "ofr_ch_default"
+          },
+          {
+            "display_name": "Ad revenue",
+            "id": "$ad_revenue"
+          },
+          {
+            "display_name": "ofr_ch_premium",
+            "id": "ofr_ch_premium"
+          },
+          {
+            "display_name": "Unknown",
+            "id": ""
+          }
+        ]
+      },
+      {
+        "display_name": "Country",
+        "group_display_name": "Customer",
+        "id": "country",
+        "object": "chart_filter_option",
+        "options": [
+          {
+            "display_name": "United States",
+            "id": "US"
+          },
+          {
+            "display_name": "Brazil",
+            "id": "BR"
+          },
+          {
+            "display_name": "United Kingdom",
+            "id": "GB"
+          },
+          {
+            "display_name": "China",
+            "id": "CN"
+          },
+          {
+            "display_name": "Germany",
+            "id": "DE"
+          },
+          {
+            "display_name": "Japan",
+            "id": "JP"
+          }
+        ]
+      },
+      {
+        "display_name": "Platform",
+        "group_display_name": "Customer",
+        "id": "platform",
+        "object": "chart_filter_option",
+        "options": [
+          {
+            "display_name": "iOS",
+            "id": "iOS"
+          },
+          {
+            "display_name": "Android",
+            "id": "Android"
+          }
+        ]
+      },
+      {
+        "display_name": "App version",
+        "group_display_name": "Customer",
+        "id": "app_version",
+        "object": "chart_filter_option",
+        "options": [
+          {
+            "display_name": "2.0.1",
+            "id": "2.0.1"
+          },
+          {
+            "display_name": "1.2.0",
+            "id": "1.2.0"
+          },
+          {
+            "display_name": "1.3.0",
+            "id": "1.3.0"
+          }
+        ]
+      },
+      {
+        "display_name": "Media source",
+        "group_display_name": "Attribution",
+        "id": "media_source",
+        "object": "chart_filter_option",
+        "options": [
+          {
+            "display_name": "No attribution",
+            "id": ""
+          },
+          {
+            "display_name": "Meta",
+            "id": "Meta"
+          },
+          {
+            "display_name": "Google",
+            "id": "Google"
+          },
+          {
+            "display_name": "TikTok",
+            "id": "TikTok"
+          }
+        ]
+      },
+      {
+        "display_name": "Campaign",
+        "group_display_name": "Attribution",
+        "id": "campaign",
+        "object": "chart_filter_option",
+        "options": [
+          {
+            "display_name": "No attribution",
+            "id": ""
+          },
+          {
+            "display_name": "Summer",
+            "id": "Summer"
+          },
+          {
+            "display_name": "Brand",
+            "id": "Brand"
+          },
+          {
+            "display_name": "Launch",
+            "id": "Launch"
+          }
+        ]
+      },
+      {
+        "display_name": "Ad group",
+        "group_display_name": "Attribution",
+        "id": "ad_group",
+        "object": "chart_filter_option",
+        "options": [
+          {
+            "display_name": "No attribution",
+            "id": ""
+          },
+          {
+            "display_name": "BR",
+            "id": "BR"
+          },
+          {
+            "display_name": "EU",
+            "id": "EU"
+          },
+          {
+            "display_name": "JP",
+            "id": "JP"
+          },
+          {
+            "display_name": "US",
+            "id": "US"
+          }
+        ]
+      },
+      {
+        "display_name": "Keyword",
+        "group_display_name": "Attribution",
+        "id": "keyword",
+        "object": "chart_filter_option",
+        "options": [
+          {
+            "display_name": "No attribution",
+            "id": ""
+          },
+          {
+            "display_name": "sale",
+            "id": "sale"
+          }
+        ]
+      },
+      {
+        "display_name": "Ad",
+        "group_display_name": "Attribution",
+        "id": "ad",
+        "object": "chart_filter_option",
+        "options": [
+          {
+            "display_name": "No attribution",
+            "id": ""
+          }
+        ]
+      },
+      {
+        "display_name": "Creative",
+        "group_display_name": "Attribution",
+        "id": "creative",
+        "object": "chart_filter_option",
+        "options": [
+          {
+            "display_name": "No attribution",
+            "id": ""
+          }
+        ]
+      },
+      {
+        "display_name": "Renewal Cycle",
+        "group_display_name": "Subscription",
+        "id": "subscription_renewal_cycle_group",
+        "object": "chart_filter_option",
+        "options": [
+          {
+            "display_name": "Non-subscription",
+            "id": ""
+          },
+          {
+            "display_name": "Cycle 1",
+            "id": "cycle_1"
+          },
+          {
+            "display_name": "Cycle 3",
+            "id": "cycle_3"
+          },
+          {
+            "display_name": "Trial",
+            "id": "trial"
+          },
+          {
+            "display_name": "Cycle 2",
+            "id": "cycle_2"
+          }
+        ]
+      },
+      {
+        "display_name": "Offer type",
+        "group_display_name": "Products and offerings",
+        "id": "offer_type",
+        "object": "chart_filter_option",
+        "options": [
+          {
+            "display_name": "No offer",
+            "id": "no_offer"
+          },
+          {
+            "display_name": "Free trial",
+            "id": "free_trial"
+          },
+          {
+            "display_name": "Introductory price",
+            "id": "introductory"
+          }
+        ]
+      },
+      {
+        "display_name": "plan",
+        "group_display_name": "Custom attributes",
+        "id": "custom_attribute:plan",
+        "object": "chart_filter_option",
+        "options": [
+          {
+            "display_name": "pro",
+            "id": "pro"
+          },
+          {
+            "display_name": "free",
+            "id": "free"
+          }
+        ]
+      }
+    ],
+    "object": "chart_options",
+    "resolutions": [
+      {
+        "display_name": "day",
+        "id": "0"
+      },
+      {
+        "display_name": "week",
+        "id": "1"
+      },
+      {
+        "display_name": "month",
+        "id": "2"
+      },
+      {
+        "display_name": "quarter",
+        "id": "3"
+      },
+      {
+        "display_name": "year",
+        "id": "4"
+      }
+    ],
+    "segments": [
+      {
+        "display_name": "App",
+        "group_display_name": "Store and product",
+        "id": "app",
+        "object": "chart_segment_option"
+      },
+      {
+        "display_name": "Store",
+        "group_display_name": "Store and product",
+        "id": "store",
+        "object": "chart_segment_option"
+      },
+      {
+        "display_name": "Product",
+        "group_display_name": "Store and product",
+        "id": "product",
+        "object": "chart_segment_option"
+      },
+      {
+        "display_name": "Product duration",
+        "group_display_name": "Store and product",
+        "id": "product_duration",
+        "object": "chart_segment_option"
+      },
+      {
+        "display_name": "Offering",
+        "group_display_name": "Store and product",
+        "id": "offering",
+        "object": "chart_segment_option"
+      },
+      {
+        "display_name": "Country",
+        "group_display_name": "Customer",
+        "id": "country",
+        "object": "chart_segment_option"
+      },
+      {
+        "display_name": "Platform",
+        "group_display_name": "Customer",
+        "id": "platform",
+        "object": "chart_segment_option"
+      },
+      {
+        "display_name": "App version",
+        "group_display_name": "Customer",
+        "id": "app_version",
+        "object": "chart_segment_option"
+      },
+      {
+        "display_name": "Media source",
+        "group_display_name": "Attribution",
+        "id": "media_source",
+        "object": "chart_segment_option"
+      },
+      {
+        "display_name": "Campaign",
+        "group_display_name": "Attribution",
+        "id": "campaign",
+        "object": "chart_segment_option"
+      },
+      {
+        "display_name": "Ad group",
+        "group_display_name": "Attribution",
+        "id": "ad_group",
+        "object": "chart_segment_option"
+      },
+      {
+        "display_name": "Keyword",
+        "group_display_name": "Attribution",
+        "id": "keyword",
+        "object": "chart_segment_option"
+      },
+      {
+        "display_name": "Ad",
+        "group_display_name": "Attribution",
+        "id": "ad",
+        "object": "chart_segment_option"
+      },
+      {
+        "display_name": "Creative",
+        "group_display_name": "Attribution",
+        "id": "creative",
+        "object": "chart_segment_option"
+      },
+      {
+        "display_name": "Renewal Cycle",
+        "group_display_name": "Subscription",
+        "id": "subscription_renewal_cycle_group",
+        "object": "chart_segment_option"
+      },
+      {
+        "display_name": "Offer type",
+        "group_display_name": "Products and offerings",
+        "id": "offer_type",
+        "object": "chart_segment_option"
+      },
+      {
+        "display_name": "plan",
+        "group_display_name": "Custom attributes",
+        "id": "custom_attribute:plan",
+        "object": "chart_segment_option"
+      }
+    ],
+    "user_selectors": {
+      "revenue_type": {
+        "default": "revenue",
+        "display_name": "Revenue type",
+        "options": [
+          {
+            "display_name": "Revenue",
+            "id": "revenue"
+          },
+          {
+            "display_name": "Revenue (net of taxes)",
+            "id": "revenue_net_of_taxes"
+          },
+          {
+            "display_name": "Proceeds",
+            "id": "proceeds"
+          }
+        ]
+      }
+    }
+  },
+  "revenue_segment_product_filter_country": {
+    "category": "revenue",
+    "description": "Money received in each period from subscriptions, one-time purchases and ads, minus refunds recorded in the period.",
+    "display_name": "Revenue",
+    "display_type": "bar",
+    "documentation_link": "https://github.com/fullappio/fullrevenue/blob/main/apps/site-rust/static/docs/guides/charts.md#revenue",
+    "end_date": 1788134400000,
+    "filtering_allowed": true,
+    "last_computed_at": 1788264000000,
+    "measures": [
+      {
+        "chartable": true,
+        "decimal_precision": 2,
+        "description": "Gross purchases, renewals, one-time purchases and ad revenue, minus refunds recorded in the period.",
+        "display_name": "Revenue",
+        "id": "revenue",
+        "tabulable": true,
+        "unit": "$"
+      },
+      {
+        "chartable": true,
+        "decimal_precision": 0,
+        "description": "Paid purchases and renewals in the period. Refunds do not reduce it; ad revenue is not a transaction.",
+        "display_name": "Transactions",
+        "id": "transactions",
+        "tabulable": true,
+        "unit": "#"
+      }
+    ],
+    "object": "chart_data",
+    "resolution": "week",
+    "segmenting_allowed": true,
+    "segments": [
+      {
+        "chartable": true,
+        "decimal_precision": 2,
+        "description": "Gross purchases, renewals, one-time purchases and ad revenue, minus refunds recorded in the period.",
+        "display_name": "Pro Monthly (Play)",
+        "id": "charts_pro_monthly",
+        "is_other": false,
+        "is_total": false,
+        "nested_measures": [
+          {
+            "chartable": true,
+            "decimal_precision": 2,
+            "description": "Gross purchases, renewals, one-time purchases and ad revenue, minus refunds recorded in the period.",
+            "display_name": "Revenue",
+            "is_other": false,
+            "is_total": false,
+            "scale": "absolute",
+            "tabulable": true,
+            "unit": "$"
+          },
+          {
+            "chartable": true,
+            "decimal_precision": 0,
+            "description": "Paid purchases and renewals in the period. Refunds do not reduce it; ad revenue is not a transaction.",
+            "display_name": "Transactions",
+            "is_other": false,
+            "is_total": false,
+            "scale": "absolute",
+            "tabulable": true,
+            "unit": "#"
+          }
+        ],
+        "scale": "absolute",
+        "tabulable": true,
+        "unit": "$"
+      },
+      {
+        "chartable": true,
+        "decimal_precision": 2,
+        "description": "Gross purchases, renewals, one-time purchases and ad revenue, minus refunds recorded in the period.",
+        "display_name": "Ad revenue",
+        "id": "$ad_revenue",
+        "is_other": false,
+        "is_total": false,
+        "nested_measures": [
+          {
+            "chartable": true,
+            "decimal_precision": 2,
+            "description": "Gross purchases, renewals, one-time purchases and ad revenue, minus refunds recorded in the period.",
+            "display_name": "Revenue",
+            "is_other": false,
+            "is_total": false,
+            "scale": "absolute",
+            "tabulable": true,
+            "unit": "$"
+          },
+          {
+            "chartable": true,
+            "decimal_precision": 0,
+            "description": "Paid purchases and renewals in the period. Refunds do not reduce it; ad revenue is not a transaction.",
+            "display_name": "Transactions",
+            "is_other": false,
+            "is_total": false,
+            "scale": "absolute",
+            "tabulable": true,
+            "unit": "#"
+          }
+        ],
+        "scale": "absolute",
+        "tabulable": true,
+        "unit": "$"
+      },
+      {
+        "chartable": true,
+        "decimal_precision": 2,
+        "description": "Gross purchases, renewals, one-time purchases and ad revenue, minus refunds recorded in the period.",
+        "display_name": "Total",
+        "id": "Total",
+        "is_other": false,
+        "is_total": true,
+        "nested_measures": [
+          {
+            "chartable": true,
+            "decimal_precision": 2,
+            "description": "Gross purchases, renewals, one-time purchases and ad revenue, minus refunds recorded in the period.",
+            "display_name": "Revenue",
+            "is_other": false,
+            "is_total": false,
+            "scale": "absolute",
+            "tabulable": true,
+            "unit": "$"
+          },
+          {
+            "chartable": true,
+            "decimal_precision": 0,
+            "description": "Paid purchases and renewals in the period. Refunds do not reduce it; ad revenue is not a transaction.",
+            "display_name": "Transactions",
+            "is_other": false,
+            "is_total": false,
+            "scale": "absolute",
+            "tabulable": true,
+            "unit": "#"
+          }
+        ],
+        "scale": "absolute",
+        "tabulable": true,
+        "unit": "$"
+      }
+    ],
+    "segments_limit": null,
+    "start_date": 1785542400000,
+    "summary": {
+      "average": {
+        "Revenue": 2.75,
+        "Transactions": 0.33
+      },
+      "total": {
+        "Revenue": 16.51,
+        "Transactions": 2
+      }
+    },
+    "user_selectors": {
+      "revenue_type": "revenue"
+    },
+    "values": [
+      {
+        "cohort": 1785110400,
+        "incomplete": true,
+        "measure": 0,
+        "segment": 0,
+        "value": 0
+      },
+      {
+        "cohort": 1785110400,
+        "incomplete": true,
+        "measure": 1,
+        "segment": 0,
+        "value": 0
+      },
+      {
+        "cohort": 1785715200,
+        "incomplete": false,
+        "measure": 0,
+        "segment": 0,
+        "value": 3
+      },
+      {
+        "cohort": 1785715200,
+        "incomplete": false,
+        "measure": 1,
+        "segment": 0,
+        "value": 1
+      },
+      {
+        "cohort": 1786320000,
+        "incomplete": false,
+        "measure": 0,
+        "segment": 0,
+        "value": 0
+      },
+      {
+        "cohort": 1786320000,
+        "incomplete": false,
+        "measure": 1,
+        "segment": 0,
+        "value": 0
+      },
+      {
+        "cohort": 1786924800,
+        "incomplete": false,
+        "measure": 0,
+        "segment": 0,
+        "value": 0
+      },
+      {
+        "cohort": 1786924800,
+        "incomplete": false,
+        "measure": 1,
+        "segment": 0,
+        "value": 0
+      },
+      {
+        "cohort": 1787529600,
+        "incomplete": false,
+        "measure": 0,
+        "segment": 0,
+        "value": 9.99
+      },
+      {
+        "cohort": 1787529600,
+        "incomplete": false,
+        "measure": 1,
+        "segment": 0,
+        "value": 1
+      },
+      {
+        "cohort": 1788134400,
+        "incomplete": true,
+        "measure": 0,
+        "segment": 0,
+        "value": 0
+      },
+      {
+        "cohort": 1788134400,
+        "incomplete": true,
+        "measure": 1,
+        "segment": 0,
+        "value": 0
+      },
+      {
+        "cohort": 1785110400,
+        "incomplete": true,
+        "measure": 0,
+        "segment": 1,
+        "value": 0
+      },
+      {
+        "cohort": 1785110400,
+        "incomplete": true,
+        "measure": 1,
+        "segment": 1,
+        "value": 0
+      },
+      {
+        "cohort": 1785715200,
+        "incomplete": false,
+        "measure": 0,
+        "segment": 1,
+        "value": 1.25
+      },
+      {
+        "cohort": 1785715200,
+        "incomplete": false,
+        "measure": 1,
+        "segment": 1,
+        "value": 0
+      },
+      {
+        "cohort": 1786320000,
+        "incomplete": false,
+        "measure": 0,
+        "segment": 1,
+        "value": 2.27
+      },
+      {
+        "cohort": 1786320000,
+        "incomplete": false,
+        "measure": 1,
+        "segment": 1,
+        "value": 0
+      },
+      {
+        "cohort": 1786924800,
+        "incomplete": false,
+        "measure": 0,
+        "segment": 1,
+        "value": 0
+      },
+      {
+        "cohort": 1786924800,
+        "incomplete": false,
+        "measure": 1,
+        "segment": 1,
+        "value": 0
+      },
+      {
+        "cohort": 1787529600,
+        "incomplete": false,
+        "measure": 0,
+        "segment": 1,
+        "value": 0
+      },
+      {
+        "cohort": 1787529600,
+        "incomplete": false,
+        "measure": 1,
+        "segment": 1,
+        "value": 0
+      },
+      {
+        "cohort": 1788134400,
+        "incomplete": true,
+        "measure": 0,
+        "segment": 1,
+        "value": 0
+      },
+      {
+        "cohort": 1788134400,
+        "incomplete": true,
+        "measure": 1,
+        "segment": 1,
+        "value": 0
+      },
+      {
+        "cohort": 1785110400,
+        "incomplete": true,
+        "measure": 0,
+        "segment": 2,
+        "value": 0
+      },
+      {
+        "cohort": 1785110400,
+        "incomplete": true,
+        "measure": 1,
+        "segment": 2,
+        "value": 0
+      },
+      {
+        "cohort": 1785715200,
+        "incomplete": false,
+        "measure": 0,
+        "segment": 2,
+        "value": 4.25
+      },
+      {
+        "cohort": 1785715200,
+        "incomplete": false,
+        "measure": 1,
+        "segment": 2,
+        "value": 1
+      },
+      {
+        "cohort": 1786320000,
+        "incomplete": false,
+        "measure": 0,
+        "segment": 2,
+        "value": 2.27
+      },
+      {
+        "cohort": 1786320000,
+        "incomplete": false,
+        "measure": 1,
+        "segment": 2,
+        "value": 0
+      },
+      {
+        "cohort": 1786924800,
+        "incomplete": false,
+        "measure": 0,
+        "segment": 2,
+        "value": 0
+      },
+      {
+        "cohort": 1786924800,
+        "incomplete": false,
+        "measure": 1,
+        "segment": 2,
+        "value": 0
+      },
+      {
+        "cohort": 1787529600,
+        "incomplete": false,
+        "measure": 0,
+        "segment": 2,
+        "value": 9.99
+      },
+      {
+        "cohort": 1787529600,
+        "incomplete": false,
+        "measure": 1,
+        "segment": 2,
+        "value": 1
+      },
+      {
+        "cohort": 1788134400,
+        "incomplete": true,
+        "measure": 0,
+        "segment": 2,
+        "value": 0
+      },
+      {
+        "cohort": 1788134400,
+        "incomplete": true,
+        "measure": 1,
+        "segment": 2,
+        "value": 0
+      }
+    ],
+    "yaxis": "$",
+    "yaxis_currency": "USD"
+  },
+  "revenue_week": {
+    "category": "revenue",
+    "description": "Money received in each period from subscriptions, one-time purchases and ads, minus refunds recorded in the period.",
+    "display_name": "Revenue",
+    "display_type": "bar",
+    "documentation_link": "https://github.com/fullappio/fullrevenue/blob/main/apps/site-rust/static/docs/guides/charts.md#revenue",
+    "end_date": 1788134400000,
+    "filtering_allowed": true,
+    "last_computed_at": 1788264000000,
+    "measures": [
+      {
+        "chartable": true,
+        "decimal_precision": 2,
+        "description": "Gross purchases, renewals, one-time purchases and ad revenue, minus refunds recorded in the period.",
+        "display_name": "Revenue",
+        "id": "revenue",
+        "tabulable": true,
+        "unit": "$"
+      },
+      {
+        "chartable": true,
+        "decimal_precision": 0,
+        "description": "Paid purchases and renewals in the period. Refunds do not reduce it; ad revenue is not a transaction.",
+        "display_name": "Transactions",
+        "id": "transactions",
+        "tabulable": true,
+        "unit": "#"
+      }
+    ],
+    "object": "chart_data",
+    "resolution": "week",
+    "segmenting_allowed": true,
+    "segments": null,
+    "segments_limit": null,
+    "start_date": 1785542400000,
+    "summary": {
+      "average": {
+        "Revenue": 15.83,
+        "Transactions": 1.17
+      },
+      "total": {
+        "Revenue": 94.97,
+        "Transactions": 7
+      }
+    },
+    "user_selectors": {
+      "revenue_type": "revenue"
+    },
+    "values": [
+      {
+        "cohort": 1785110400,
+        "incomplete": true,
+        "measure": 0,
+        "value": 4.99
+      },
+      {
+        "cohort": 1785110400,
+        "incomplete": true,
+        "measure": 1,
+        "value": 1
+      },
+      {
+        "cohort": 1785715200,
+        "incomplete": false,
+        "measure": 0,
+        "value": 24.24
+      },
+      {
+        "cohort": 1785715200,
+        "incomplete": false,
+        "measure": 1,
+        "value": 2
+      },
+      {
+        "cohort": 1786320000,
+        "incomplete": false,
+        "measure": 0,
+        "value": 2.77
+      },
+      {
+        "cohort": 1786320000,
+        "incomplete": false,
+        "measure": 1,
+        "value": 1
+      },
+      {
+        "cohort": 1786924800,
+        "incomplete": false,
+        "measure": 0,
+        "value": 52.98
+      },
+      {
+        "cohort": 1786924800,
+        "incomplete": false,
+        "measure": 1,
+        "value": 2
+      },
+      {
+        "cohort": 1787529600,
+        "incomplete": false,
+        "measure": 0,
+        "value": 9.99
+      },
+      {
+        "cohort": 1787529600,
+        "incomplete": false,
+        "measure": 1,
+        "value": 1
+      },
+      {
+        "cohort": 1788134400,
+        "incomplete": true,
+        "measure": 0,
+        "value": 0
+      },
+      {
+        "cohort": 1788134400,
+        "incomplete": true,
+        "measure": 1,
+        "value": 0
+      }
+    ],
+    "yaxis": "$",
+    "yaxis_currency": "USD"
+  },
+  "trials_month": {
+    "category": "trials",
+    "description": "Free trials with access at the end of each period, whatever their auto-renew state.",
+    "display_name": "Active Trials",
+    "display_type": "line",
+    "documentation_link": "https://github.com/fullappio/fullrevenue/blob/main/apps/site-rust/static/docs/guides/charts.md#trials",
+    "end_date": 1788134400000,
+    "filtering_allowed": true,
+    "last_computed_at": 1788264000000,
+    "measures": [
+      {
+        "chartable": true,
+        "decimal_precision": 0,
+        "description": "Free trials with access at the end of the period.",
+        "display_name": "Active Trials",
+        "id": "trials",
+        "tabulable": true,
+        "unit": "#"
+      }
+    ],
+    "object": "chart_data",
+    "resolution": "month",
+    "segmenting_allowed": true,
+    "segments": null,
+    "segments_limit": null,
+    "start_date": 1780272000000,
+    "summary": {
+      "average": {
+        "Active Trials": 0
+      },
+      "total": {}
+    },
+    "user_selectors": null,
+    "values": [
+      {
+        "cohort": 1780272000,
+        "incomplete": false,
+        "measure": 0,
+        "value": 0
+      },
+      {
+        "cohort": 1782864000,
+        "incomplete": false,
+        "measure": 0,
+        "value": 0
+      },
+      {
+        "cohort": 1785542400,
+        "incomplete": false,
+        "measure": 0,
+        "value": 0
+      }
+    ],
+    "yaxis": "#",
+    "yaxis_currency": "USD"
+  }
+}

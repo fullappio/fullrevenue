@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block jsonld %}{% set cp = load_data(path="data/content_pages.json") %}{% set page = cp.pages | get(key=section.extra.key) %}<script type="application/ld+json">{{ page.jsonld | safe }}</script>{% endblock %}
+
+{% block page_css %}{% include "partials/feature-css.html" %}{% include "partials/content-hub-css.html" %}{% endblock %}
+
+{% block head_extra %}{% if section.extra.key == "blog" %}<link rel="alternate" type="text/markdown" href="/blog.md" title="The blog index as Markdown">{% endif %}{% endblock %}
+
+{% block content %}
+{% set cp = load_data(path="data/content_pages.json") %}
+{% set page = cp.pages | get(key=section.extra.key) %}
+{{ page.main | safe }}
+{% endblock %}
+
+{% block scripts %}{% set cp = load_data(path="data/content_pages.json") %}{% set page = cp.pages | get(key=section.extra.key) %}{% for s in page.scripts %}{{ s | safe }}
+{% endfor %}{% endblock %}

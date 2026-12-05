@@ -1,0 +1,76 @@
+[package]
+name = "fr-api"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+
+[dependencies]
+axum = { version = "0.8", default-features = false, features = ["json", "query"] }
+base64 = "0.22"
+chrono.workspace = true
+# `rand_core` brings `SigningKey::generate`; `rand`'s `OsRng` is the CSPRNG (`getrandom` above).
+ed25519-dalek = { version = "2.2", features = ["rand_core"] }
+# The PNG link previews (Verified Metrics) deflate their IDAT chunks.
+flate2 = "1"
+futures = "0.3"
+hmac = "0.12"
+http = "1"
+# The Apple Search Ads ES256 client secret and the AdMob SSV P-256 verification.
+p256 = { version = "0.13", default-features = false, features = ["ecdsa", "pkcs8", "pem"] }
+pbkdf2 = { version = "0.12", default-features = false, features = ["hmac"] }
+rand = "0.8"
+regex = "1"
+serde.workspace = true
+serde_json.workspace = true
+sha2 = "0.10"
+sha1 = "0.10"
+subtle = "2"
+thiserror.workspace = true
+tower-http = { version = "0.6", features = ["cors"] }
+# FullRevenue AI's tools call this server's own router in process (`ServiceExt::oneshot`).
+tower = { version = "0.5", default-features = false, features = ["util"] }
+url = "2"
+# The sample-app download: deflate only, through the same `flate2` backend as the PNG previews.
+zip = { version = "6", default-features = false, features = ["deflate-flate2"] }
+fr-core = { path = "../fr-core" }
+fr-assistant = { path = "../fr-assistant" }
+fr-charts = { path = "../fr-charts" }
+fr-db = { path = "../fr-db" }
+fr-ee = { path = "../fr-ee" }
+fr-importer = { path = "../fr-importer" }
+fr-paywalls = { path = "../fr-paywalls" }
+fr-secrets = { path = "../fr-secrets" }
+fr-stores = { path = "../fr-stores" }
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+# `getrandom` reaches the OS entropy source natively (`/dev/urandom`, `getrandom(2)`).
+getrandom = "0.2"
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+# The Workers edge cache (`caches.default`) for the public pages, and `SendFuture` for the
+# Cloudflare for SaaS client (`worker::Fetch`'s promise is not `Send`).
+worker = { version = "0.9", features = ["http", "axum"] }
+# `spawn_local` for the one handler that must await a `worker::Fetch` future (insights): a Worker's
+# fetch future is not `Send`, and axum handlers must be, so the generation runs on the local task
+# queue while the handler waits on a channel.
+wasm-bindgen-futures = "0.4"
+# In a Worker, `getrandom`'s `js` feature calls `crypto.getRandomValues`.
+getrandom = { version = "0.2", features = ["js"] }
+
+[dev-dependencies]
+# The integration-test database fixture: a fresh SQLite database with the schema applied.
+fr-test-support = { path = "../fr-test-support" }
+# The Apple notification tests sign their payloads with a throwaway P-256 chain.
+p256 = { version = "0.13", default-features = false, features = ["ecdsa", "pkcs8"] }
+# The Google notification tests sign Pub/Sub OIDC tokens with a throwaway RS256 key.
+rsa = { version = "0.9", features = ["sha2"] }
+rcgen = "0.14"
+# The Parquet writer's tests read its files back with the reference reader (tests only: the
+# Worker build never links it). Apache-2.0.
+parquet = { version = "55", default-features = false }
+# The SAML tests canonicalize the responses their test identity provider signs.
+roxmltree = "0.20"
+tower = { version = "0.5", features = ["util"] }
+tokio = { version = "1", features = ["macros", "rt", "rt-multi-thread", "time"] }

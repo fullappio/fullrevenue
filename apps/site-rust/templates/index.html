@@ -1,0 +1,311 @@
+{% extends "base.html" %}
+
+{% block jsonld %}<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://up.vocostar.com/#organization","name":"FullRevenue","url":"https://up.vocostar.com","logo":{"@type":"ImageObject","url":"https://up.vocostar.com/android-chrome-512.png","width":512,"height":512},"sameAs":["https://github.com/fullappio","https://github.com/fullappio/fullrevenue"],"contactPoint":[{"@type":"ContactPoint","contactType":"customer support","url":"https://github.com/fullappio/fullrevenue/issues"},{"@type":"ContactPoint","contactType":"security","url":"https://github.com/fullappio/fullrevenue/security/advisories/new"}]},{"@type":"WebSite","@id":"https://up.vocostar.com/#website","name":"FullRevenue","url":"https://up.vocostar.com","publisher":{"@id":"https://up.vocostar.com/#organization"}},{"@type":"SoftwareApplication","@id":"https://up.vocostar.com/#software","name":"FullRevenue","url":"https://up.vocostar.com","description":"FullRevenue is an open-source backend for in-app purchases and subscriptions on the App Store, Google Play, Amazon, Stripe and the web. It checks every purchase, keeps each customer's access in sync and runs your paywalls and revenue charts. FullRevenue Cloud is free until your apps make $10,000 a month. Apps on RevenueCat switch by changing one line.","applicationCategory":"DeveloperApplication","operatingSystem":"Web (FullRevenue Cloud)","license":"https://www.gnu.org/licenses/agpl-3.0.html","isAccessibleForFree":true,"publisher":{"@id":"https://up.vocostar.com/#organization"},"sameAs":["https://github.com/fullappio/fullrevenue"],"offers":[{"@type":"Offer","name":"FullRevenue Pro","price":"0","priceCurrency":"USD","description":"$0 until your apps make $10,000 a month, then 0.5% of revenue above $10,000, never more than $999 a month. Building and testing are free, no card needed. Add a card when you go live; Pro costs $0 until your apps make $10,000 a month.","url":"https://up.vocostar.com/signup"},{"@type":"Offer","name":"FullRevenue Enterprise","price":"50000","priceCurrency":"USD","priceSpecification":{"@type":"UnitPriceSpecification","minPrice":50000,"priceCurrency":"USD","unitText":"YEAR"},"description":"Custom pricing from $50,000 a year. For apps above $1M a month and companies with security and compliance rules: volume pricing, an uptime SLA, fast help and the paperwork your security team asks for.","url":"https://up.vocostar.com/contact-sales"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is FullRevenue?","acceptedAnswer":{"@type":"Answer","text":"FullRevenue is an open-source backend for in-app purchases and subscriptions on the App Store, Google Play, Amazon, Stripe and the web. Your app installs the FullRevenue SDK. FullRevenue checks every purchase with the store, keeps each customer's access in sync, sends webhooks to your server, and gives you paywalls, experiments and revenue charts. FullRevenue Cloud is free until your apps make $10,000 a month, then 0.5% of revenue above that, never more than $999 a month."}},{"@type":"Question","name":"Do I need a RevenueCat account to use FullRevenue?","acceptedAnswer":{"@type":"Answer","text":"No. You install the FullRevenue SDK for your platform and use the keys FullRevenue gives each app. The SDK is built from RevenueCat's open-source SDK (MIT license), so your code imports RevenueCat and calls Purchases, but it sends every request to FullRevenue. FullRevenue is not affiliated with RevenueCat."}},{"@type":"Question","name":"How much does FullRevenue cost?","acceptedAnswer":{"@type":"Answer","text":"FullRevenue has two plans. Pro costs $0 until your apps make $10,000 a month, then 0.5% of revenue above $10,000, never more than $999 a month, with every feature included. Building and testing are free, no card needed. Add a card when you go live. Enterprise has custom pricing from $50,000 a year; contact sales at up.vocostar.com/contact-sales."}},{"@type":"Question","name":"Which stores and platforms does FullRevenue support?","acceptedAnswer":{"@type":"Answer","text":"The App Store (StoreKit 1 and 2, App Store Server API, Server Notifications v2), Google Play (Play Developer API, real-time notifications), the Amazon Appstore, Stripe and a Test Store. There is a FullRevenue SDK for iOS, Android, React Native and Expo, Flutter, the web, Capacitor, Cordova, Unity and Kotlin Multiplatform. Apps that already ship the RevenueCat SDK work too, after one line of setup. Web checkout with Stripe, purchase links and web funnels are built in."}},{"@type":"Question","name":"Can I move an app that already sells in-app purchases with its own code?","acceptedAnswer":{"@type":"Answer","text":"Yes. Import your products from App Store Connect, Google Play or Stripe, replace your purchase code with the FullRevenue SDK, and call syncPurchases() once on the first launch of the update. Each subscriber's purchases are checked with the store and their access carries over. FullRevenue can also forward store notifications to your old server while you move."}},{"@type":"Question","name":"How do I migrate from RevenueCat without losing subscribers?","acceptedAnswer":{"@type":"Answer","text":"Run the importer with a read-only RevenueCat secret key to copy your catalog, SDK keys, customers and purchase history. Point App Store and Google Play notifications at FullRevenue, which forwards each one to RevenueCat so both systems stay current. Then ship the one-line proxy change. Current access is imported, so no subscriber loses access on switch day."}},{"@type":"Question","name":"Is there an open-source RevenueCat alternative?","acceptedAnswer":{"@type":"Answer","text":"Yes. FullRevenue is an open-source (AGPL-3.0) backend for in-app purchases and subscriptions that implements the API the RevenueCat SDKs call. You keep the RevenueCat SDK in your app, point it at FullRevenue with one line (the SDK's proxy URL), and keep your purchase code, offerings and customers. FullRevenue Cloud Pro is free until your apps make $10,000 a month, then 0.5% of revenue above that, never more than $999 a month."}},{"@type":"Question","name":"How is FullRevenue tested?","acceptedAnswer":{"@type":"Answer","text":"A real App Store sandbox purchase has run end to end on an iPhone, from Apple's purchase sheet to the webhook. The FullRevenue web, Flutter web and React Native web SDKs, installed from their registries, bought Test Store subscriptions against FullRevenue, and the unmodified RevenueCat iOS and Android SDKs pass a Test Store purchase on a simulator and an emulator. Webhooks are delivered live to 23 example backends. Moving from RevenueCat, you can run both side by side, because FullRevenue forwards every store notification to RevenueCat."}},{"@type":"Question","name":"Is FullRevenue affiliated with RevenueCat?","acceptedAnswer":{"@type":"Answer","text":"No. FullRevenue is an independent project. It is not affiliated with, endorsed by or sponsored by RevenueCat, Inc. The name RevenueCat is used only to describe compatibility with RevenueCat's MIT-licensed SDKs."}}]}]}</script>{% endblock %}
+
+{% block page_css %}
+.card-rule[data-astro-cid-lcdefpme]{margin-top:16px}.alt[data-astro-cid-lcdefpme]{margin-top:14px}.alt[data-astro-cid-lcdefpme] a[data-astro-cid-lcdefpme]{color:var(--fg)}.hero[data-astro-cid-lcdefpme]{padding:72px 0 0}.hero[data-astro-cid-lcdefpme] .wrap[data-astro-cid-lcdefpme]:first-child{grid-template-columns:minmax(0,1fr);justify-items:start;gap:24px;display:grid}.hero[data-astro-cid-lcdefpme] h1[data-astro-cid-lcdefpme]{text-wrap:balance;max-width:1120px}.h2[data-astro-cid-lcdefpme]{text-wrap:balance}.hero-shot[data-astro-cid-lcdefpme]{margin-top:56px;margin-bottom:96px}.path[data-astro-cid-lcdefpme]{transition:background var(--fast) var(--ease);grid-template-rows:auto auto 1fr auto;text-decoration:none}.path[data-astro-cid-lcdefpme]:hover{background:var(--hover)}.path[data-astro-cid-lcdefpme] .h3[data-astro-cid-lcdefpme]{font-size:18px}.go-line[data-astro-cid-lcdefpme]{letter-spacing:var(--tracking-label);text-transform:uppercase;color:var(--fg);margin-top:6px;font-size:13px;font-weight:600}.sdk-grid[data-astro-cid-lcdefpme]{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:32px;display:grid}.sdk-grid[data-astro-cid-lcdefpme] pre{white-space:pre-wrap;overflow-wrap:anywhere}.more[data-astro-cid-lcdefpme]{max-width:860px;margin-top:20px}.more[data-astro-cid-lcdefpme] a[data-astro-cid-lcdefpme]{color:var(--fg)}.first[data-astro-cid-lcdefpme]{grid-template-columns:minmax(0,4fr) minmax(0,8fr);align-items:center;gap:32px;margin-top:48px;display:grid}.first-copy[data-astro-cid-lcdefpme]{gap:10px;display:grid}.first-copy[data-astro-cid-lcdefpme] a[data-astro-cid-lcdefpme]{color:var(--fg)}.proof[data-astro-cid-lcdefpme]{margin-top:32px}.proof[data-astro-cid-lcdefpme] .stat[data-astro-cid-lcdefpme]{font-size:clamp(24px,2.4vw,30px)}.lede[data-astro-cid-lcdefpme] a[data-astro-cid-lcdefpme]{color:var(--fg)}.card[data-astro-cid-lcdefpme]{transition:background var(--fast) var(--ease);text-decoration:none}.card[data-astro-cid-lcdefpme]:hover{background:var(--hover)}.go[data-astro-cid-lcdefpme]{color:var(--fg-3)}.wall[data-astro-cid-lcdefpme]{border:1px solid var(--border);background:var(--panel);grid-template-columns:repeat(8,minmax(0,1fr));display:grid}.logo-tile[data-astro-cid-lcdefpme]{border-right:1px solid var(--border-2);border-bottom:1px solid var(--border-2);color:var(--fg-2);transition:background var(--fast) var(--ease);justify-items:center;gap:10px;padding:22px 8px;font-size:12px;font-weight:600;text-decoration:none;display:grid}.logo-tile[data-astro-cid-lcdefpme]:hover{background:var(--hover);color:var(--fg)}.logo-tile[data-astro-cid-lcdefpme] img[data-astro-cid-lcdefpme]{object-fit:contain;border:1px solid var(--border);background:#fff;width:52px;height:52px;padding:8px}@media (width<=900px){.wall[data-astro-cid-lcdefpme]{grid-template-columns:repeat(4,minmax(0,1fr))}.first[data-astro-cid-lcdefpme]{grid-template-columns:minmax(0,1fr);gap:16px}}.pair[data-astro-cid-lcdefpme]{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;display:grid}.pair-item[data-astro-cid-lcdefpme]{align-content:start;gap:16px;display:grid}@media (width<=900px){.pair[data-astro-cid-lcdefpme],.sdk-grid[data-astro-cid-lcdefpme]{grid-template-columns:1fr}}@media (width<=720px){.hero[data-astro-cid-lcdefpme]{padding-top:40px}.hero-shot[data-astro-cid-lcdefpme]{margin:40px auto 64px}}
+{% endblock %}
+
+{% block content %}
+{% set home = load_data(path="data/home.json") %}
+  <section class="hero" data-astro-cid-lcdefpme>
+    <div class="wrap" data-astro-cid-lcdefpme>
+      <a class="pill rise" href="/changelog" data-astro-cid-lcdefpme><span class="dot" aria-hidden="true" data-astro-cid-lcdefpme></span>Open source · see what shipped <span class="arrow" data-astro-cid-lcdefpme>→</span></a>
+      <h1 class="display rise d1" data-astro-cid-lcdefpme>In-app purchases and subscriptions for every app</h1>
+      <p class="lede rise d2" data-astro-cid-lcdefpme>FullRevenue checks every purchase on the App Store, Google Play and the web, keeps each customer's access in sync, and runs your paywalls and revenue charts, free until your app makes $10,000 a month.</p>
+      <div class="btns rise d3" data-astro-cid-lcdefpme>
+        <a class="btn" href="https://up.vocostar.com/signup" data-astro-cid-lcdefpme>Start for free</a>
+        <a class="btn secondary" href="/docs/getting-started/quickstart" data-astro-cid-lcdefpme>Read the 5-minute quickstart <span class="arrow" data-astro-cid-lcdefpme>→</span></a>
+      </div>
+      <p class="small muted rise d3 alt" data-astro-cid-lcdefpme>Already have an account? <a href="https://up.vocostar.com/login" data-astro-cid-lcdefpme>Sign in</a> · Switching from RevenueCat? <a href="/migrate-from-revenuecat" data-astro-cid-lcdefpme>Change one line</a></p>
+    </div>
+    <div class="wrap hero-shot" data-astro-cid-lcdefpme>
+<figure class="figure" data-astro-cid-aatdr2li> <div class="shot" data-astro-cid-aatdr2li> <picture data-astro-cid-aatdr2li> <source media="(prefers-color-scheme: dark)" type="image/avif" srcset="/_astro/overview-dark.DOV-dBgW_2fTkA6.avif 640w, /_astro/overview-dark.DOV-dBgW_Z1N4VI4.avif 960w, /_astro/overview-dark.DOV-dBgW_Z2caUeL.avif 1280w, /_astro/overview-dark.DOV-dBgW_Z1oLq6d.avif 1920w, /_astro/overview-dark.DOV-dBgW_2lrtAB.avif 2400w" sizes="(max-width: 1264px) 100vw, 1200px" data-astro-cid-aatdr2li> <source media="(prefers-color-scheme: dark)" type="image/webp" srcset="/_astro/overview-dark.DOV-dBgW_12t7fH.webp 640w, /_astro/overview-dark.DOV-dBgW_23FXKt.webp 960w, /_astro/overview-dark.DOV-dBgW_E5rVv.webp 1280w, /_astro/overview-dark.DOV-dBgW_Z1QSdea.webp 1920w, /_astro/overview-dark.DOV-dBgW_1SkGsE.webp 2400w" sizes="(max-width: 1264px) 100vw, 1200px" data-astro-cid-aatdr2li> <source type="image/avif" srcset="/_astro/overview-light.CNXkuXIv_Z1gJVKF.avif 640w, /_astro/overview-light.CNXkuXIv_Z9AlFM.avif 960w, /_astro/overview-light.CNXkuXIv_12cAz5.avif 1280w, /_astro/overview-light.CNXkuXIv_ZLyFqf.avif 1920w, /_astro/overview-light.CNXkuXIv_Z780bu.avif 2400w" sizes="(max-width: 1264px) 100vw, 1200px" data-astro-cid-aatdr2li> <img src="/_astro/overview-light.CNXkuXIv_Z1V3dq6.webp" srcset="/_astro/overview-light.CNXkuXIv_1zvqpB.webp 640w, /_astro/overview-light.CNXkuXIv_Z2nw7jr.webp 960w, /_astro/overview-light.CNXkuXIv_Z1V3dq6.webp 1280w, /_astro/overview-light.CNXkuXIv_bzhY5.webp 1920w, /_astro/overview-light.CNXkuXIv_Q0XdP.webp 2400w" sizes="(max-width: 1264px) 100vw, 1200px" alt="FullRevenue dashboard overview: active trials, active subscriptions, MRR, revenue, new and active customers with sparklines, recent transactions and setup health" width="2880" height="1800" loading="eager" fetchpriority="high" decoding="async" data-astro-cid-aatdr2li> </picture> </div> <figcaption class="caption tiny" data-astro-cid-aatdr2li>The FullRevenue dashboard, captured from the running app with demo data.</figcaption> </figure>
+    </div>
+  </section>
+
+  <section class="section tight" aria-label="FullRevenue in numbers" data-astro-cid-lcdefpme>
+    <div class="wrap" data-astro-cid-lcdefpme>
+      <div class="grid" data-astro-cid-lcdefpme>
+        <div class="gi cols-4" data-astro-cid-lcdefpme>
+{% for n in home.numbers %}          <div class="cell" data-astro-cid-lcdefpme>
+            <p class="label" data-astro-cid-lcdefpme>{{ n.label }}</p>
+            <p class="stat" data-astro-cid-lcdefpme>{{ n.stat }}</p>
+            <p data-astro-cid-lcdefpme>{{ n.text | safe }}</p>
+          </div>
+{% endfor %}        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="start" data-fast-scroll="viewed_home_paths" data-astro-cid-lcdefpme>
+    <div class="wrap" data-astro-cid-lcdefpme>
+      <div class="head" data-astro-cid-lcdefpme>
+        <p class="label" data-astro-cid-lcdefpme>Where to start</p>
+        <h2 class="h2" data-astro-cid-lcdefpme>Start from where your app is today</h2>
+        <p class="lede" data-astro-cid-lcdefpme>Pick the case closest to yours. Every path starts with the same FullRevenue Cloud project, free until your app makes $10,000 a month.</p>
+      </div>
+      <div class="grid" data-astro-cid-lcdefpme>
+        <div class="gi cols-3" data-astro-cid-lcdefpme>
+{% for p in home.paths %}          <a class="cell card path" href="{{ p.href }}" data-astro-cid-lcdefpme>
+            <p class="label" data-astro-cid-lcdefpme>{{ p.label }}</p>
+            <h3 class="h3" data-astro-cid-lcdefpme>{{ p.title }}</h3>
+            <p data-astro-cid-lcdefpme>{{ p.text | safe }}</p>
+            <span class="go-line" data-astro-cid-lcdefpme>{{ p.go }} <span class="arrow" data-astro-cid-lcdefpme>→</span></span>
+          </a>
+{% endfor %}        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="how" data-fast-scroll="viewed_how_it_works" data-astro-cid-lcdefpme>
+    <div class="wrap" data-astro-cid-lcdefpme>
+      <div class="head" data-astro-cid-lcdefpme>
+        <p class="label" data-astro-cid-lcdefpme>How it works</p>
+        <h2 class="h2" data-astro-cid-lcdefpme>Install the SDK, add your key, start selling</h2>
+        <p class="lede" data-astro-cid-lcdefpme>On FullRevenue Cloud there is no server to run. You install the FullRevenue SDK, pass your app's key, and FullRevenue does the rest with Apple and Google.</p>
+      </div>
+      <div class="grid" data-astro-cid-lcdefpme>
+        <div class="gi cols-3" data-astro-cid-lcdefpme>
+{% for s in home.steps_how %}          <div class="cell" data-astro-cid-lcdefpme>
+            <p class="num" data-astro-cid-lcdefpme>{{ s.num }}</p>
+            <h3 class="h3" data-astro-cid-lcdefpme>{{ s.title }}</h3>
+            <p data-astro-cid-lcdefpme>{{ s.text | safe }}</p>
+          </div>
+{% endfor %}        </div>
+      </div>
+      <div class="sdk-grid" data-astro-cid-lcdefpme>
+{% for c in home.sdk_quick %}        <div class="code">
+          <div class="code-head">
+            <span class="label">{{ c.title }}</span>
+            <span class="num">{{ c.label }}</span>
+          </div>
+          <pre tabindex="0" aria-label="{{ c.aria }}">{{ c.code | safe }}</pre>
+        </div>
+{% endfor %}      </div>
+      <p class="small muted more" data-astro-cid-lcdefpme>The FullRevenue SDK is built from RevenueCat's open-source SDK (MIT license), so your code imports <code data-astro-cid-lcdefpme>RevenueCat</code> and calls <code data-astro-cid-lcdefpme>Purchases</code>. It sends every request to FullRevenue and needs no RevenueCat account. <a href="/sdks" data-astro-cid-lcdefpme>All 9 SDKs <span class="arrow" data-astro-cid-lcdefpme>→</span></a></p>
+      <div class="first" data-astro-cid-lcdefpme>
+        <div class="first-copy" data-astro-cid-lcdefpme>
+          <p class="label" data-astro-cid-lcdefpme>Your first purchase in 78 seconds</p>
+          <p class="small muted" data-astro-cid-lcdefpme>Sign up, follow the setup checklist and make a Test Store purchase. No server and no App Store account needed. <a href="/docs/getting-started/quickstart" data-astro-cid-lcdefpme>Follow the quickstart <span class="arrow" data-astro-cid-lcdefpme>→</span></a></p>
+        </div>
+        <div class="tour" data-tour data-name="fullrevenue-first-purchase" data-src="https://customer-fmxk2rh71xv35llp.cloudflarestream.com/e38ce0c11f5a379b85897f5bde1bf711/iframe?poster=https%3A%2F%2Fup.vocostar.com%2Fvideos%2Ffullrevenue-first-purchase.webp&amp;preload=metadata" data-origin="https://customer-fmxk2rh71xv35llp.cloudflarestream.com" data-title="78-second tutorial: your first in-app purchase with FullRevenue in 5 minutes, no server and no App Store account" data-location="home" data-astro-cid-5glk5vgm>
+          <div class="shot stream stage" data-astro-cid-5glk5vgm>
+            <button type="button" class="play" aria-label="Watch the first purchase · 1:18: 78-second tutorial: your first in-app purchase with FullRevenue in 5 minutes, no server and no App Store account" data-astro-cid-5glk5vgm>
+              <picture data-astro-cid-5glk5vgm>  <img data-src="/videos/fullrevenue-first-purchase.webp" alt="" width="1280" height="720" decoding="async" data-astro-cid-5glk5vgm> </picture>
+              <span class="badge" data-astro-cid-5glk5vgm><span class="tri" aria-hidden="true" data-astro-cid-5glk5vgm></span>Watch the first purchase · 1:18</span>
+            </button>
+          </div>
+          <noscript><p class="tiny" data-astro-cid-5glk5vgm><a href="/videos/fullrevenue-first-purchase.mp4" data-astro-cid-5glk5vgm>Watch the 1:18 video (MP4)</a></p></noscript>
+        </div>
+      </div>
+    </div>
+  </section>
+  {% include "partials/tour-script.html" %}
+
+  <section class="section" id="switch" data-fast-scroll="viewed_home_switch" data-astro-cid-lcdefpme>
+    <div class="wrap" data-astro-cid-lcdefpme>
+      <div class="head" data-astro-cid-lcdefpme>
+        <p class="label" data-astro-cid-lcdefpme>Switching from RevenueCat</p>
+        <h2 class="h2" data-astro-cid-lcdefpme>Apps on RevenueCat keep their SDK and change one line</h2>
+        <p class="lede" data-astro-cid-lcdefpme>FullRevenue answers the calls the RevenueCat SDK makes, in the same format, so your purchase code, paywalls and backend webhook handlers keep working. An app can move in an afternoon, and current access is imported, so no subscriber loses access on switch day.</p>
+      </div>
+      <div class="grid" data-astro-cid-lcdefpme>
+        <div class="gi cols-3" data-astro-cid-lcdefpme>
+{% for s in home.steps_switch %}          <div class="cell" data-astro-cid-lcdefpme>
+            <p class="num" data-astro-cid-lcdefpme>{{ s.num }}</p>
+            <h3 class="h3" data-astro-cid-lcdefpme>{{ s.title }}</h3>
+            <p data-astro-cid-lcdefpme>{{ s.text | safe }}</p>
+          </div>
+{% endfor %}        </div>
+      </div>
+      <div class="sdk-grid" data-astro-cid-lcdefpme>
+{% for c in home.sdk_proxy %}        <div class="code">
+          <div class="code-head">
+            <span class="label">{{ c.title }}</span>
+            <span class="num">{{ c.label }}</span>
+          </div>
+          <pre tabindex="0" aria-label="{{ c.aria }}">{{ c.code | safe }}</pre>
+        </div>
+{% endfor %}      </div>
+      <p class="small muted more" data-astro-cid-lcdefpme>The stock iOS and Android SDKs also need entitlement verification set to disabled, because FullRevenue cannot sign with RevenueCat's key. <a href="/migrate-from-revenuecat" data-astro-cid-lcdefpme>See the line for every SDK, the importer and the side-by-side run <span class="arrow" data-astro-cid-lcdefpme>→</span></a></p>
+      <div class="grid proof" data-astro-cid-lcdefpme>
+        <div class="gi cols-4" data-astro-cid-lcdefpme>
+{% for p in home.proof %}          <div class="cell" data-astro-cid-lcdefpme>
+            <p class="label" data-astro-cid-lcdefpme>{{ p.label }}</p>
+            <p class="stat" data-astro-cid-lcdefpme>{{ p.stat }}</p>
+            <p data-astro-cid-lcdefpme>{{ p.text | safe }}</p>
+          </div>
+{% endfor %}        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="features" data-fast-scroll="viewed_features" data-astro-cid-lcdefpme>
+    <div class="wrap" data-astro-cid-lcdefpme>
+      <div class="head" data-astro-cid-lcdefpme>
+        <p class="label" data-astro-cid-lcdefpme>Everything in one backend</p>
+        <h2 class="h2" data-astro-cid-lcdefpme>Paywalls, experiments, web checkout and charts come with every plan</h2>
+        <p class="lede" data-astro-cid-lcdefpme>The tools subscription apps often buy separately are included, before your app earns a dollar. <a href="/features" data-astro-cid-lcdefpme>See every feature <span class="arrow" data-astro-cid-lcdefpme>→</span></a></p>
+      </div>
+      <div class="grid" data-astro-cid-lcdefpme>
+        <div class="gi cols-4" data-astro-cid-lcdefpme>
+{% for f in home.features %}          <a class="cell card" href="{{ f.href }}" data-astro-cid-lcdefpme>
+            <h3 class="h3" data-astro-cid-lcdefpme>{{ f.title }}</h3>
+            <p data-astro-cid-lcdefpme>{{ f.text | safe }}</p>
+            <span class="arrow go" data-astro-cid-lcdefpme>→</span>
+          </a>
+{% endfor %}        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="product" data-astro-cid-lcdefpme>
+    <div class="wrap" data-astro-cid-lcdefpme>
+      <div class="head" data-astro-cid-lcdefpme>
+        <p class="label" data-astro-cid-lcdefpme>The dashboard</p>
+        <h2 class="h2" data-astro-cid-lcdefpme>Every customer, product and paywall is one click away</h2>
+        <p class="lede" data-astro-cid-lcdefpme>Look up any customer's purchases and access, grant or refund in a click, and change what your paywall sells without an app release.</p>
+      </div>
+      <div class="pair" data-astro-cid-lcdefpme>
+        <div class="pair-item" data-astro-cid-lcdefpme>
+<figure class="clip" data-astro-cid-zsudem6h> <div class="shot frame" style="aspect-ratio: 1440 / 900" data-astro-cid-zsudem6h> <img src="/_astro/fullrevenue-loop-customers-v1.g9duzzYe_Z11kTmv.webp" srcset="/_astro/fullrevenue-loop-customers-v1.g9duzzYe_2v3w34.webp 640w, /_astro/fullrevenue-loop-customers-v1.g9duzzYe_ZFiOgB.webp 960w, /_astro/fullrevenue-loop-customers-v1.g9duzzYe_Z11kTmv.webp 1280w, /_astro/fullrevenue-loop-customers-v1.g9duzzYe_N5mQP.webp 1440w" sizes="(max-width: 900px) 100vw, 600px" alt="The Customers list in FullRevenue with its filters, then one customer's page: the app user ID, the active entitlement and App Store subscription, details and history" width="1440" height="900" loading="lazy" decoding="async" data-astro-cid-zsudem6h> <video data-clip data-src="/clips/fullrevenue-loop-customers-v1.mp4" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1" width="1440" height="900" data-astro-cid-zsudem6h></video> </div>  </figure>
+          <p class="small" data-astro-cid-lcdefpme>
+            <strong data-astro-cid-lcdefpme>Customers.</strong> <span class="muted" data-astro-cid-lcdefpme>Every purchase, entitlement, alias and event for one app user, with grants and refunds a click away.</span>
+          </p>
+        </div>
+        <div class="pair-item" data-astro-cid-lcdefpme>
+<figure class="figure" data-astro-cid-aatdr2li> <div class="shot" data-astro-cid-aatdr2li> <picture data-astro-cid-aatdr2li>   <source type="image/avif" srcset="/_astro/offerings-light.D3VOsvaU_Z1jAzk0.avif 640w, /_astro/offerings-light.D3VOsvaU_Z2gitdu.avif 960w, /_astro/offerings-light.D3VOsvaU_Z1coPK6.avif 1280w, /_astro/offerings-light.D3VOsvaU_2wImD1.avif 1920w, /_astro/offerings-light.D3VOsvaU_Z1cKGDr.avif 2400w" sizes="(max-width: 900px) 100vw, 600px" data-astro-cid-aatdr2li> <img src="/_astro/offerings-light.D3VOsvaU_Z1LQE6R.webp" srcset="/_astro/offerings-light.D3VOsvaU_MkJtK.webp 640w, /_astro/offerings-light.D3VOsvaU_Z9m9oJ.webp 960w, /_astro/offerings-light.D3VOsvaU_Z1LQE6R.webp 1280w, /_astro/offerings-light.D3VOsvaU_255GAz.webp 1920w, /_astro/offerings-light.D3VOsvaU_Z1EomFS.webp 2400w" sizes="(max-width: 900px) 100vw, 600px" alt="The Offerings page in FullRevenue: default and win-back offerings with their packages" width="2880" height="1800" loading="lazy" decoding="async" data-astro-cid-aatdr2li> </picture> </div>  </figure>
+          <p class="small" data-astro-cid-lcdefpme>
+            <strong data-astro-cid-lcdefpme>Product catalog.</strong> <span class="muted" data-astro-cid-lcdefpme>Offerings, packages, products and entitlements. Change the current offering and every app shows it on the next launch.</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+  {% include "partials/clip-script.html" %}
+
+  <section class="section" id="demo" data-fast-scroll="viewed_platform_demo" data-astro-cid-lcdefpme>
+    <div class="wrap" data-astro-cid-lcdefpme>
+      <div class="head" data-astro-cid-lcdefpme>
+        <p class="label" data-astro-cid-lcdefpme>See the whole platform in 2½ minutes</p>
+        <h2 class="h2" data-astro-cid-lcdefpme>One dashboard runs charts, paywalls, experiments and integrations</h2>
+        <p class="lede" data-astro-cid-lcdefpme>The tour starts with an app moving from RevenueCat, then opens every part of the dashboard: charts, customers, paywalls, experiments, win-back, integrations and the AI assistant. Use the chapters to jump to the part you need.</p>
+      </div>
+      <div class="tour" data-tour data-name="fullrevenue-platform-demo" data-src="https://customer-fmxk2rh71xv35llp.cloudflarestream.com/2c1ee96b760bade2f41b145246e5a4d7/iframe?poster=https%3A%2F%2Fup.vocostar.com%2Fvideos%2Ffullrevenue-platform-demo.webp&amp;preload=metadata" data-origin="https://customer-fmxk2rh71xv35llp.cloudflarestream.com" data-title="2½-minute demo of the FullRevenue platform: switch from RevenueCat in one line, import and verify, then the dashboard, enterprise controls, self-hosting and pricing" data-location="home" data-astro-cid-5glk5vgm>
+        <div class="shot stream stage" data-astro-cid-5glk5vgm>
+          <button type="button" class="play" aria-label="Watch the demo · 2:32: 2½-minute demo of the FullRevenue platform: switch from RevenueCat in one line, import and verify, then the dashboard, enterprise controls, self-hosting and pricing" data-astro-cid-5glk5vgm>
+            <picture data-astro-cid-5glk5vgm>
+              <source type="image/avif" data-srcset="/_astro/fullrevenue-platform-demo.biz8u9GP_ZSNpWj.avif 480w, /_astro/fullrevenue-platform-demo.biz8u9GP_Z2vU398.avif 640w, /_astro/fullrevenue-platform-demo.biz8u9GP_Z1olSs4.avif 960w, /_astro/fullrevenue-platform-demo.biz8u9GP_Z1EyrOq.avif 1280w" sizes="(max-width: 1264px) calc(100vw - 32px), 1200px" data-astro-cid-5glk5vgm>
+              <img sizes="(max-width: 1264px) calc(100vw - 32px), 1200px" data-src="/_astro/fullrevenue-platform-demo.biz8u9GP_1nArft.webp" data-srcset="/_astro/fullrevenue-platform-demo.biz8u9GP_1S8TKe.webp 480w, /_astro/fullrevenue-platform-demo.biz8u9GP_g2hyp.webp 640w, /_astro/fullrevenue-platform-demo.biz8u9GP_1nArft.webp 960w, /_astro/fullrevenue-platform-demo.biz8u9GP_Z1JinBx.webp 1280w" alt="" width="1280" height="720" decoding="async" data-astro-cid-5glk5vgm>
+            </picture>
+            <span class="badge" data-astro-cid-5glk5vgm><span class="tri" aria-hidden="true" data-astro-cid-5glk5vgm></span>Watch the demo · 2:32</span>
+          </button>
+        </div>
+        <noscript><p class="tiny" data-astro-cid-5glk5vgm><a href="/videos/fullrevenue-platform-demo.mp4" data-astro-cid-5glk5vgm>Watch the 2:32 video (MP4)</a></p></noscript>
+        <ol class="chapters" aria-label="Chapters" data-astro-cid-5glk5vgm>
+{% for c in home.chapters %}          <li data-astro-cid-5glk5vgm>
+            <button type="button" data-t="{{ c.t }}" data-title="{{ c.title }}" data-astro-cid-5glk5vgm>
+              <span class="time" data-astro-cid-5glk5vgm>{{ c.time }}</span>
+              <span class="name" data-astro-cid-5glk5vgm>{{ c.name }}</span>
+            </button>
+          </li>
+{% endfor %}        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="integrations" data-fast-scroll="viewed_integrations" data-astro-cid-lcdefpme>
+    <div class="wrap" data-astro-cid-lcdefpme>
+      <div class="head" data-astro-cid-lcdefpme>
+        <p class="label" data-astro-cid-lcdefpme>Integrations</p>
+        <h2 class="h2" data-astro-cid-lcdefpme>Every purchase event reaches the tools you already use</h2>
+        <p class="lede" data-astro-cid-lcdefpme>36 integrations get every purchase, renewal, trial, cancellation and refund, on every plan. <a href="/integrations" data-astro-cid-lcdefpme>All integrations <span class="arrow" data-astro-cid-lcdefpme>→</span></a></p>
+      </div>
+      <div class="wall" data-astro-cid-lcdefpme>
+{% for i in home.integrations %}        <a href="{{ i.href }}" class="logo-tile" title="{{ i.title }}" data-astro-cid-lcdefpme>
+          <img src="{{ i.logo }}" alt="{{ i.name }}" width="52" height="52" loading="lazy" decoding="async" data-astro-cid-lcdefpme>
+          <span data-astro-cid-lcdefpme>{{ i.name }}</span>
+        </a>
+{% endfor %}      </div>
+    </div>
+  </section>
+
+  <section class="section" id="chat" data-astro-cid-lcdefpme>
+    <div class="wrap" data-astro-cid-lcdefpme>
+      <div class="head" data-astro-cid-lcdefpme>
+        <p class="label" data-astro-cid-lcdefpme>In ChatGPT and Claude</p>
+        <h2 class="h2" data-astro-cid-lcdefpme>Run your subscriptions by asking in chat</h2>
+        <p class="lede" data-astro-cid-lcdefpme>Connect FullRevenue to ChatGPT or Claude, then check revenue, find a customer, grant access or fix a webhook in plain words. It asks before changing anything, never moves money without your approval, and never takes your store keys.</p>
+      </div>
+      <div class="shot stream" data-astro-cid-lcdefpme>
+        <iframe src="https://customer-fmxk2rh71xv35llp.cloudflarestream.com/268e07161316f8ff9857a94fe1c7d195/iframe?poster=https%3A%2F%2Fup.vocostar.com%2Fvideos%2Ffullrevenue-chatgpt-demo.webp&amp;preload=metadata" title="87-second demo: FullRevenue running a subscription app from ChatGPT" loading="lazy" allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen data-astro-cid-lcdefpme></iframe>
+      </div>
+      <p class="small more" data-astro-cid-lcdefpme>
+        <a href="/docs/guides/connect-ai-assistants" data-astro-cid-lcdefpme>Connect ChatGPT, Claude or Cursor</a> <span class="muted" data-astro-cid-lcdefpme>in about a minute with one URL.</span>
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="cost" data-fast-scroll="viewed_cost_comparison" data-astro-cid-lcdefpme>
+    <div class="wrap" data-astro-cid-lcdefpme>
+      <div class="head" data-astro-cid-lcdefpme>
+        <p class="label" data-astro-cid-lcdefpme>What it costs</p>
+        <h2 class="h2" data-astro-cid-lcdefpme>Free until $10,000 a month, then never more than $999</h2>
+        <p class="lede" data-astro-cid-lcdefpme>Tracked revenue is your store revenue before Apple and Google take their cut. Above $10,000 a month, FullRevenue Pro charges 0.5% of the revenue above it. RevenueCat's price, from its public pricing checked November 2026, is shown for comparison.</p>
+      </div>
+      <div class="table-wrap" data-astro-cid-lcdefpme>
+        <table data-astro-cid-lcdefpme>
+          <thead data-astro-cid-lcdefpme>
+            <tr data-astro-cid-lcdefpme>
+              <th scope="col" data-astro-cid-lcdefpme>Monthly tracked revenue</th>
+              <th scope="col" data-astro-cid-lcdefpme>FullRevenue Pro</th>
+              <th scope="col" data-astro-cid-lcdefpme>RevenueCat</th>
+            </tr>
+          </thead>
+          <tbody data-astro-cid-lcdefpme>
+{% for t in home.tiers %}            <tr data-astro-cid-lcdefpme> <th scope="row" class="num-cell" data-astro-cid-lcdefpme>{{ t.revenue }}</th> <td class="num-cell" data-astro-cid-lcdefpme>{{ t.pro }}</td> <td class="num-cell" data-astro-cid-lcdefpme>{{ t.revenuecat }}</td> </tr>
+{% endfor %}          </tbody>
+        </table>
+      </div>
+      <p class="small muted card-rule" data-astro-cid-lcdefpme>Building and testing are free, no card needed. Add a card when you go live; Pro costs $0 until your apps make $10,000 a month.</p>
+      <p class="tiny caption" data-astro-cid-lcdefpme>RevenueCat source: <a href="https://www.revenuecat.com/pricing" rel="noopener" data-astro-cid-lcdefpme>revenuecat.com/pricing</a>. <a href="/pricing" data-astro-cid-lcdefpme>See pricing</a> · <a href="/tools/revenuecat-fee-calculator" data-astro-cid-lcdefpme>Compare your own bill</a>.</p>
+    </div>
+  </section>
+
+  <section class="section" id="resources" data-astro-cid-lcdefpme>
+    <div class="wrap" data-astro-cid-lcdefpme>
+      <div class="head" data-astro-cid-lcdefpme>
+        <p class="label" data-astro-cid-lcdefpme>Guides and free tools</p>
+        <h2 class="h2" data-astro-cid-lcdefpme>Answers for subscription app developers</h2>
+      </div>
+      <div class="grid" data-astro-cid-lcdefpme>
+        <div class="gi cols-3" data-astro-cid-lcdefpme>
+{% for r in home.resources %}          <a class="cell card" href="{{ r.href }}" data-astro-cid-lcdefpme>
+            <p class="label" data-astro-cid-lcdefpme>{{ r.label }}</p>
+            <h3 class="h3" data-astro-cid-lcdefpme>{{ r.title }}</h3>
+            <p data-astro-cid-lcdefpme>{{ r.text | safe }}</p>
+            <span class="arrow go" data-astro-cid-lcdefpme>→</span>
+          </a>
+{% endfor %}        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq" data-fast-scroll="viewed_faq" data-astro-cid-lcdefpme>
+    <div class="wrap" data-astro-cid-lcdefpme>
+      <div class="head" data-astro-cid-lcdefpme>
+        <p class="label" data-astro-cid-lcdefpme>FAQ</p>
+        <h2 class="h2" data-astro-cid-lcdefpme>Answers to the questions developers ask first</h2>
+      </div>
+      <div class="faq">
+{% for f in home.faq %}        <details{% if loop.index0 == 0 %} open{% endif %}>
+          <summary>{{ f.q }}</summary>
+          <p class="answer">{{ f.a | safe }}</p>
+        </details>
+{% endfor %}      </div>
+    </div>
+  </section>
+
+  {% include "partials/cta-band.html" %}
+{% endblock %}

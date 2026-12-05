@@ -1,0 +1,312 @@
+{
+  "plans": [
+    {
+      "label": "Pro",
+      "title": "Start for free",
+      "price": "<span class=\"big\" data-astro-cid-u3mqw4ek>$0</span> <span class=\"unit\" data-astro-cid-u3mqw4ek>until your apps make $10,000 a month</span>",
+      "copy": "Then <strong data-astro-cid-u3mqw4ek>0.5% of revenue above $10,000</strong>, and never more than <strong data-astro-cid-u3mqw4ek>$999 a month</strong>. The rate never rises. For apps up to $1M a month.",
+      "cta_class": "btn",
+      "cta_href": "https://up.vocostar.com/signup",
+      "cta_rel": true,
+      "cta": "Start for free",
+      "cta_arrow": false,
+      "tiny": "Building and testing are free, no card needed. Add a card when you go live; Pro costs $0 until your apps make $10,000 a month.",
+      "side_label": "Everything's included",
+      "side_lede": "Every feature of FullRevenue is in Pro. You never upgrade to unlock one.",
+      "features": [
+        "Paywalls with a visual editor and templates",
+        "Experiments and price tests",
+        "43 revenue charts",
+        "36 integrations and webhooks",
+        "Web checkout with your own Stripe",
+        "Unlimited apps, projects and teammates",
+        "Organizations and custom roles",
+        "Single sign-on with SAML 2.0 or OpenID Connect",
+        "Email support, first reply within 2 business days"
+      ]
+    },
+    {
+      "label": "Enterprise",
+      "title": "Custom pricing",
+      "price": "<span class=\"unit\" data-astro-cid-u3mqw4ek>From</span> <span class=\"big sm\" data-astro-cid-u3mqw4ek>$50,000</span> <span class=\"unit\" data-astro-cid-u3mqw4ek>a year</span>",
+      "copy": "For apps above $1M a month and companies with security and compliance rules: volume pricing, an uptime SLA, fast help and the paperwork your security team asks for.",
+      "cta_class": "btn secondary",
+      "cta_href": "/contact-sales",
+      "cta_rel": false,
+      "cta": "Contact sales",
+      "cta_arrow": true,
+      "tiny": null,
+      "side_label": "Everything in Pro, plus",
+      "side_lede": null,
+      "features": [
+        "Volume pricing for apps above $1M a month",
+        "SCIM provisioning",
+        "Audit log kept from 30 days to 10 years",
+        "Signed compliance exports of the audit log and access review",
+        "99.9% uptime SLA on purchases, with service credits",
+        "Help within 1 hour when purchases fail, and a named engineer",
+        "A DPA and answers to your security review",
+        "A commercial license to run FullRevenue on your own servers"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "num": "01",
+      "title": "Build and test for free",
+      "text": "Create apps, connect the stores, build paywalls and buy in sandbox and the Test Store. Nothing before launch costs money."
+    },
+    {
+      "num": "02",
+      "title": "Add a card when you go live",
+      "text": "After your app&#39;s first live sale, you have 14 days to start Pro. Checkout charges $0 that day."
+    },
+    {
+      "num": "03",
+      "title": "$0 until $10,000 a month",
+      "text": "Pro costs nothing in any month your apps make less than $10,000."
+    },
+    {
+      "num": "04",
+      "title": "Then 0.5%, capped at $999",
+      "text": "Above $10,000 a month you pay 0.5% of the revenue above it. The bill never passes $999 a month, and the rate never rises."
+    }
+  ],
+  "initial": {
+    "mtr": "$50,000",
+    "cloud": "$200",
+    "rc": "$500",
+    "save": "$300"
+  },
+  "examples": [
+    {
+      "revenue": "$5,000",
+      "pro": "$0",
+      "rc": "$50",
+      "keep": "$50"
+    },
+    {
+      "revenue": "$25,000",
+      "pro": "$75",
+      "rc": "$250",
+      "keep": "$175"
+    },
+    {
+      "revenue": "$50,000",
+      "pro": "$200",
+      "rc": "$500",
+      "keep": "$300"
+    },
+    {
+      "revenue": "$100,000",
+      "pro": "$450",
+      "rc": "$1,000",
+      "keep": "$550"
+    },
+    {
+      "revenue": "$250,000",
+      "pro": "$999",
+      "rc": "$2,500",
+      "keep": "$1,501"
+    },
+    {
+      "revenue": "$500,000",
+      "pro": "$999",
+      "rc": "$5,000",
+      "keep": "$4,001"
+    }
+  ],
+  "evidence": "<div class=\"ev grid\" style=\"--w: 340px;\" data-astro-cid-aih3mhrt> <figure class=\"evf\" style=\"--w: 340px;\" data-astro-cid-aih3mhrt> <a class=\"shot evi\" href=\"/_astro/pricing-enterprise-2026-10-04.DahgGJ6D_Z1OTGig.webp\" target=\"_blank\" rel=\"noopener\" title=\"Open the screenshot at full size\" style=\"--w: 340px;\" data-astro-cid-aih3mhrt> <img src=\"/_astro/pricing-enterprise-2026-10-04.DahgGJ6D_Z1iLDSA.webp\" srcset=\"/_astro/pricing-enterprise-2026-10-04.DahgGJ6D_Z1iLDSA.webp 480w, /_astro/pricing-enterprise-2026-10-04.DahgGJ6D_ZklQxi.webp 960w\" sizes=\"(max-width: 640px) calc(100vw - 64px), 340px\" width=\"1600\" height=\"1077\" alt=\"RevenueCat pricing: the Pro card says 'Pay nothing for up to $2,500 in monthly tracked revenue. Then pay 1% of what you track once you hit $2,500 in MTR.'\" loading=\"lazy\" decoding=\"async\" style=\"--w: 340px;\" data-astro-cid-aih3mhrt> </a> <figcaption class=\"tiny\" style=\"--w: 340px;\" data-astro-cid-aih3mhrt> <strong style=\"--w: 340px;\" data-astro-cid-aih3mhrt>RevenueCat pricing page</strong>, captured 4 Oct 2026: Free to $2,500 monthly tracked revenue, then 1% of what you track. <span class=\"links\" style=\"--w: 340px;\" data-astro-cid-aih3mhrt><a href=\"https://www.revenuecat.com/pricing/\" rel=\"noopener nofollow\" target=\"_blank\" style=\"--w: 340px;\" data-astro-cid-aih3mhrt>Source ↗</a> · <a href=\"/_astro/pricing-full-1-2026-10-04.kRfVXlPj_Z2rRnbJ.webp\" target=\"_blank\" rel=\"noopener\" style=\"--w: 340px;\" data-astro-cid-aih3mhrt>Full page ↗</a></span> </figcaption> </figure><figure class=\"evf\" style=\"--w: 340px;\" data-astro-cid-aih3mhrt> <a class=\"shot evi\" href=\"/_astro/community-pro-plan-payments-staff-reply-1-percent-of-whole-mtr-2026-10-04.CC-UIcVE_Z19sEE9.webp\" target=\"_blank\" rel=\"noopener\" title=\"Open the screenshot at full size\" style=\"--w: 340px;\" data-astro-cid-aih3mhrt> <img src=\"/_astro/community-pro-plan-payments-staff-reply-1-percent-of-whole-mtr-2026-10-04.CC-UIcVE_1vLHrj.webp\" srcset=\"/_astro/community-pro-plan-payments-staff-reply-1-percent-of-whole-mtr-2026-10-04.CC-UIcVE_1vLHrj.webp 480w, /_astro/community-pro-plan-payments-staff-reply-1-percent-of-whole-mtr-2026-10-04.CC-UIcVE_1K2ArY.webp 960w\" sizes=\"(max-width: 640px) calc(100vw - 64px), 340px\" width=\"1600\" height=\"1616\" alt=\"RevenueCat community thread: staff reply 'We won't start charging you until you hit 2500 in MTR, but pricing will still be 1% of your whole MTR, so $25.'\" loading=\"lazy\" decoding=\"async\" style=\"--w: 340px;\" data-astro-cid-aih3mhrt> </a> <figcaption class=\"tiny\" style=\"--w: 340px;\" data-astro-cid-aih3mhrt> <strong style=\"--w: 340px;\" data-astro-cid-aih3mhrt>RevenueCat community thread</strong>, captured 4 Oct 2026: Staff reply: 1% of the whole MTR once you reach $2,500. <span class=\"links\" style=\"--w: 340px;\" data-astro-cid-aih3mhrt><a href=\"https://community.revenuecat.com/general-questions-7/questions-about-pro-plan-payments-3618\" rel=\"noopener nofollow\" target=\"_blank\" style=\"--w: 340px;\" data-astro-cid-aih3mhrt>Source ↗</a> · <a href=\"/_astro/community-pro-plan-payments-full-2026-10-04.BvIOEa6Y_B2WGf.webp\" target=\"_blank\" rel=\"noopener\" style=\"--w: 340px;\" data-astro-cid-aih3mhrt>Full page ↗</a></span> </figcaption> </figure> </div>",
+  "plan_rows": [
+    {
+      "topic": "Price",
+      "pro": "$0 until your apps make $10,000 a month, then 0.5% of revenue above $10,000, never more than $999 a month.",
+      "pro_class": "",
+      "ent": "Custom, from $50,000 a year",
+      "ent_class": ""
+    },
+    {
+      "topic": "Revenue covered",
+      "pro": "Apps up to $1M a month",
+      "pro_class": "",
+      "ent": "No limit, with volume pricing",
+      "ent_class": ""
+    },
+    {
+      "topic": "Card",
+      "pro": "Added when you go live, $0 due that day",
+      "pro_class": "",
+      "ent": "Invoiced by contract",
+      "ent_class": ""
+    },
+    {
+      "topic": "Paywalls, experiments and charts",
+      "pro": "Yes",
+      "pro_class": "yes",
+      "ent": "Yes",
+      "ent_class": "yes"
+    },
+    {
+      "topic": "Integrations and webhooks",
+      "pro": "Yes",
+      "pro_class": "yes",
+      "ent": "Yes",
+      "ent_class": "yes"
+    },
+    {
+      "topic": "Apps, projects and teammates",
+      "pro": "Unlimited, with Admin, Developer and Viewer roles",
+      "pro_class": "",
+      "ent": "Unlimited, with Admin, Developer and Viewer roles",
+      "ent_class": ""
+    },
+    {
+      "topic": "Organizations and custom roles",
+      "pro": "Yes",
+      "pro_class": "yes",
+      "ent": "Yes",
+      "ent_class": "yes"
+    },
+    {
+      "topic": "Single sign-on (SAML, OpenID Connect)",
+      "pro": "Yes, and you can require it for your email domain",
+      "pro_class": "",
+      "ent": "Yes, and you can require it for your email domain",
+      "ent_class": ""
+    },
+    {
+      "topic": "SCIM provisioning",
+      "pro": "No",
+      "pro_class": "no",
+      "ent": "Yes",
+      "ent_class": "yes"
+    },
+    {
+      "topic": "Audit log",
+      "pro": "Kept 90 days",
+      "pro_class": "",
+      "ent": "Kept 30 days to 10 years, your choice",
+      "ent_class": ""
+    },
+    {
+      "topic": "Compliance exports",
+      "pro": "No",
+      "pro_class": "no",
+      "ent": "Signed exports of the audit log and access review",
+      "ent_class": ""
+    },
+    {
+      "topic": "Where your data lives",
+      "pro": "US",
+      "pro_class": "",
+      "ent": "US, or your own cloud",
+      "ent_class": ""
+    },
+    {
+      "topic": "Commercial license for your own servers",
+      "pro": "No",
+      "pro_class": "no",
+      "ent": "Yes, with every enterprise feature",
+      "ent_class": ""
+    },
+    {
+      "topic": "Uptime SLA",
+      "pro": "No",
+      "pro_class": "no",
+      "ent": "99.9% a month on the purchase path, with service credits",
+      "ent_class": ""
+    },
+    {
+      "topic": "Security review and DPA",
+      "pro": "Data processing summary; full DPA on request",
+      "pro_class": "",
+      "ent": "We sign your DPA and answer your security review",
+      "ent_class": ""
+    },
+    {
+      "topic": "Support",
+      "pro": "Email, first reply within 2 business days",
+      "pro_class": "",
+      "ent": "1 hour when purchases fail, at any hour; private Slack channel and a named engineer",
+      "ent_class": ""
+    }
+  ],
+  "clips": [
+    {
+      "src": "/_astro/fullrevenue-loop-roles-v1.P-Sc2vFz_Z28pYGP.webp",
+      "srcset": "/_astro/fullrevenue-loop-roles-v1.P-Sc2vFz_Z2wYOXk.webp 640w, /_astro/fullrevenue-loop-roles-v1.P-Sc2vFz_HHTDI.webp 960w, /_astro/fullrevenue-loop-roles-v1.P-Sc2vFz_Z28pYGP.webp 1280w, /_astro/fullrevenue-loop-roles-v1.P-Sc2vFz_Z28b5F0.webp 1440w",
+      "sizes": "(max-width: 900px) 100vw, 380px",
+      "alt": "The organization's Roles page: opening New custom role, typing a name and ticking the scopes it allows",
+      "width": "1440",
+      "height": "900",
+      "video": "/clips/fullrevenue-loop-roles-v1.mp4",
+      "caption": "Custom roles: pick exactly which scopes a role has."
+    },
+    {
+      "src": "/_astro/fullrevenue-loop-sso-v1.mxW_XKqR_Z1RI7xO.webp",
+      "srcset": "/_astro/fullrevenue-loop-sso-v1.mxW_XKqR_29QWoE.webp 640w, /_astro/fullrevenue-loop-sso-v1.mxW_XKqR_Z16Ke7q.webp 960w, /_astro/fullrevenue-loop-sso-v1.mxW_XKqR_Z1RI7xO.webp 1280w, /_astro/fullrevenue-loop-sso-v1.mxW_XKqR_19hdqD.webp 1440w",
+      "sizes": "(max-width: 900px) 100vw, 380px",
+      "alt": "Organization settings, Single sign-on: an OpenID Connect connection and its verified domain, then turning on Require single sign-on and confirming it",
+      "width": "1440",
+      "height": "900",
+      "video": "/clips/fullrevenue-loop-sso-v1.mp4",
+      "caption": "Single sign-on: connect your identity provider and require it for your domain."
+    },
+    {
+      "src": "/_astro/fullrevenue-loop-audit-v1.9x7idfoN_2lMbNY.webp",
+      "srcset": "/_astro/fullrevenue-loop-audit-v1.9x7idfoN_2c1HVD.webp 640w, /_astro/fullrevenue-loop-audit-v1.9x7idfoN_mxjJK.webp 960w, /_astro/fullrevenue-loop-audit-v1.9x7idfoN_2lMbNY.webp 1280w, /_astro/fullrevenue-loop-audit-v1.9x7idfoN_2m25PO.webp 1440w",
+      "sizes": "(max-width: 900px) 100vw, 380px",
+      "alt": "The Audit log listing who changed what and when, then the Compliance exports page with a signed audit log export",
+      "width": "1440",
+      "height": "900",
+      "video": "/clips/fullrevenue-loop-audit-v1.mp4",
+      "caption": "The audit log, and signed compliance exports for Enterprise."
+    }
+  ],
+  "faq": [
+    {
+      "q": "How much does FullRevenue cost?",
+      "a": "FullRevenue has two plans. Pro costs $0 until your apps make $10,000 a month, then 0.5% of revenue above $10,000, never more than $999 a month, with every feature included. Building and testing are free, no card needed. Add a card when you go live. Enterprise has custom pricing from $50,000 a year; contact sales at up.vocostar.com/contact-sales."
+    },
+    {
+      "q": "Do I need a card to use FullRevenue?",
+      "a": "Building and testing are free, no card needed. Add a card when you go live; Pro costs $0 until your apps make $10,000 a month. You add the card in Stripe Checkout when your app makes its first live sale, and it is charged $0 that day."
+    },
+    {
+      "q": "What counts as tracked revenue?",
+      "a": "Tracked revenue is the money your apps&#39; production purchases and renewals earn in a calendar month, before store fees and taxes. Sandbox and Test Store purchases, free trials and refunds do not count. Purchase history imported from RevenueCat or copied in when you move a project does not count either."
+    },
+    {
+      "q": "What happens at my first live sale?",
+      "a": "Your first live sale is the first production purchase that earns money in any of your apps. We email you, and the dashboard shows a banner with a date 14 days later. Start Pro on the Billing page before that date. Checkout asks for a card and charges $0 today."
+    },
+    {
+      "q": "What if I don&#39;t add a card?",
+      "a": "Your app keeps working. Purchases are always verified and every purchase unlocks what the customer paid for. 14 days after your first live sale, live charts, customer data, exports and webhooks pause until you start Pro. Webhooks are held, not dropped, and go out when Pro starts. Sandbox data keeps working the whole time."
+    },
+    {
+      "q": "What if my card fails?",
+      "a": "Pro stays on while Stripe retries the charge, so nothing changes for you or your customers. Update the card on the Billing page. If every retry fails, the account has no plan again: live data and webhooks pause until you start Pro, and your app keeps working and every purchase still unlocks."
+    },
+    {
+      "q": "Is there a free trial?",
+      "a": "There is no trial because you do not need one. Pro costs $0 until your apps make $10,000 a month, so building, testing and the first $10,000 of revenue every month cost nothing. Every feature is included from the first day."
+    },
+    {
+      "q": "Can I export my data?",
+      "a": "Yes. You can export everything a project owns at any time, with the same ids, SDK keys and webhook secrets, so you are never locked in. Exports when you move a project are never paused."
+    },
+    {
+      "q": "Can I run FullRevenue on my own servers?",
+      "a": "Yes. The server is open source under AGPL-3.0, and the self-host guide shows how to run it with Docker and Postgres. Enterprise features on your own servers, such as organizations, single sign-on and SCIM, need an Enterprise license."
+    },
+    {
+      "q": "What does Enterprise add?",
+      "a": "Enterprise has everything in Pro with no revenue limit and volume pricing. It adds SCIM provisioning, audit logs kept from 30 days to 10 years, signed compliance exports of the audit log and access review, and a commercial license to run FullRevenue on your own servers. It includes a 99.9% monthly uptime SLA on the purchase path with service credits (10% below 99.9%, 25% below 99.5%, 50% below 99%). Support answers within 1 hour at any hour when purchases fail, in a private Slack channel with a named engineer. We also sign your DPA and answer your security review. Pricing is custom, from $50,000 a year."
+    },
+    {
+      "q": "What is a cheaper alternative to RevenueCat&#39;s pricing?",
+      "a": "Once an app reaches $2,500 a month in tracked revenue, RevenueCat charges 1% of all of it, which is $500 a month for an app making $50,000 a month. FullRevenue Pro is free until your apps make $10,000 a month, then 0.5% of revenue above $10,000, never more than $999 a month. At $50,000 a month that is $200."
+    }
+  ]
+}

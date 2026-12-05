@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{#- Every page under /docs: the Docs layout frame from partials/docs-frame.html around the Markdown body. -#}
+{% block jsonld %}{% endblock %}
+
+{% block page_css %}{% include "partials/docs-css.html" %}{% endblock %}
+
+{% block head_extra %}<link rel="alternate" type="text/markdown" href="{{ section.extra.path }}.md" title="This page as Markdown">{% endblock %}
+
+{% block content %}{% include "partials/docs-frame.html" %}{% endblock %}
+
+{% block scripts %}{% include "partials/docs-page-script.html" %}{% endblock %}

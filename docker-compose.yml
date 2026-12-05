@@ -1,0 +1,84 @@
+# FullRevenue self-host: Rust API (`crates/fr-api-node`) on one SQLite file.
+#
+#   cp .env.example .env                    # or generate keys with scripts/rust/selfhost-keys.sh
+#   docker compose up -d --build
+#   curl -s http://localhost:8080/healthz   # {"ok":true}
+#
+# The database is /data/db/fullrevenue.db on the `fullrevenue-data` volume; the binary applies
+# `packages/db/migrations-sqlite/*.sql` on first start. On Cloudflare Workers, the Leptos dashboard
+# (`apps/dashboard-rust`) is served alongside the Worker via `ASSETS`.
+# Docs: https://github.com/fullappio/fullrevenue/blob/main/apps/site-rust/static/docs/guides/self-hosting.md
+
+name: fullrevenue
+
+services:
+  fullrevenue:
+    # `--build` builds this image from the repository root Dockerfile.
+    # Pin a published build with FULLREVENUE_IMAGE (e.g. ghcr.io/fullappio/fullrevenue:latest).
+    image: ${FULLREVENUE_IMAGE:-fullrevenue:latest}
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "${FULLREVENUE_PORT:-8080}:8080"
+    environment:
+      PORT: "8080"
+      FULLREVENUE_DATABASE_URL: /data/db/fullrevenue.db
+      # Self-hosted edition: open sign-up stays opt-in (only the first account is eligible) and no
+      # Cloud-only feature is enabled.
+      FULLREVENUE_EDITION: self-hosted
+      FULLREVENUE_ALLOW_SIGNUP: ${FULLREVENUE_ALLOW_SIGNUP:-false}
+      # Base64 of a 32-byte Ed25519 seed (SDK Trusted Entitlements). Generate with
+      # scripts/rust/selfhost-keys.sh; unset leaves response signing off.
+      FULLREVENUE_SIGNING_KEY: ${FULLREVENUE_SIGNING_KEY:-}
+      # Base64 of a 32-byte AES-256-GCM key (seals store credentials and integration secrets).
+      # Unset derives it from the signing key; neither stores sealed values in the clear.
+      FULLREVENUE_ENCRYPTION_KEY: ${FULLREVENUE_ENCRYPTION_KEY:-}
+      # Email through SMTP; unset prints emails (reset and invite links included) to the log.
+      FULLREVENUE_SMTP_URL: ${FULLREVENUE_SMTP_URL:-}
+      FULLREVENUE_MAIL_FROM: ${FULLREVENUE_MAIL_FROM:-}
+      FULLREVENUE_MAIL_REPLY_TO: ${FULLREVENUE_MAIL_REPLY_TO:-}
+      FULLREVENUE_PUBLIC_URL: ${FULLREVENUE_PUBLIC_URL:-http://localhost:8080}
+      FULLREVENUE_API_URL: ${FULLREVENUE_API_URL:-}
+      FULLREVENUE_PAY_URL: ${FULLREVENUE_PAY_URL:-}
+      FULLREVENUE_CUSTOM_DOMAIN_TARGET: ${FULLREVENUE_CUSTOM_DOMAIN_TARGET:-}
+      FULLREVENUE_CHART_ROLLUPS: ${FULLREVENUE_CHART_ROLLUPS:-}
+      FULLREVENUE_CHART_ROLLUP_BUDGET_MS: ${FULLREVENUE_CHART_ROLLUP_BUDGET_MS:-}
+      # "Generate with AI" on paywalls and the dashboard AI assistant: off without a key.
+      AI_GATEWAY_API_KEY: ${AI_GATEWAY_API_KEY:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_BASE_URL: ${OPENAI_BASE_URL:-}
+      FULLREVENUE_PAYWALL_MODEL: ${FULLREVENUE_PAYWALL_MODEL:-}
+      FULLREVENUE_AI_MODEL: ${FULLREVENUE_AI_MODEL:-}
+      FULLREVENUE_AI_REASONING: ${FULLREVENUE_AI_REASONING:-}
+      FULLREVENUE_PAYWALL_REASONING: ${FULLREVENUE_PAYWALL_REASONING:-}
+      FULLREVENUE_ASSISTANT_MODEL: ${FULLREVENUE_ASSISTANT_MODEL:-}
+      FULLREVENUE_ASSISTANT_CAPS: ${FULLREVENUE_ASSISTANT_CAPS:-}
+      FULLREVENUE_INSIGHTS_DIGEST: ${FULLREVENUE_INSIGHTS_DIGEST:-}
+      # Google OAuth client for "Connect AdMob"; unset lets each project enter its own.
+      FULLREVENUE_GOOGLE_OAUTH_CLIENT_ID: ${FULLREVENUE_GOOGLE_OAUTH_CLIENT_ID:-}
+      FULLREVENUE_GOOGLE_OAUTH_CLIENT_SECRET: ${FULLREVENUE_GOOGLE_OAUTH_CLIENT_SECRET:-}
+      # Full exports and moves: archives on the volume below, or an S3-compatible bucket.
+      FULLREVENUE_ARCHIVE_DIR: ${FULLREVENUE_ARCHIVE_DIR:-/data/archives}
+      FULLREVENUE_ARCHIVE_S3_BUCKET: ${FULLREVENUE_ARCHIVE_S3_BUCKET:-}
+      FULLREVENUE_ARCHIVE_S3_REGION: ${FULLREVENUE_ARCHIVE_S3_REGION:-}
+      FULLREVENUE_ARCHIVE_S3_ENDPOINT: ${FULLREVENUE_ARCHIVE_S3_ENDPOINT:-}
+      FULLREVENUE_ARCHIVE_S3_ACCESS_KEY_ID: ${FULLREVENUE_ARCHIVE_S3_ACCESS_KEY_ID:-}
+      FULLREVENUE_ARCHIVE_S3_SECRET_ACCESS_KEY: ${FULLREVENUE_ARCHIVE_S3_SECRET_ACCESS_KEY:-}
+      FULLREVENUE_ARCHIVE_S3_PREFIX: ${FULLREVENUE_ARCHIVE_S3_PREFIX:-}
+    volumes:
+      - fullrevenue-data:/data/db
+      - fullrevenue-archives:/data/archives
+    healthcheck:
+      # The distroless image carries BusyBox for this one probe (no shell in production).
+      test: ["CMD", "/busybox", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/healthz"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 5s
+    restart: unless-stopped
+
+volumes:
+  fullrevenue-data:
+  fullrevenue-archives:

@@ -1,0 +1,142 @@
+name: rust
+
+on:
+  pull_request:
+    paths:
+      - "Cargo.toml"
+      - "Cargo.lock"
+      - "rust-toolchain.toml"
+      - "crates/**"
+      - "apps/dashboard-rust/**"
+      - "apps/site-rust/**"
+      - "packages/db/migrations-sqlite/**"
+      - "scripts/rust/**"
+      - "package.json"
+      - "pnpm-lock.yaml"
+      - ".github/workflows/rust.yml"
+  push:
+    branches: [dev, main]
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  test:
+    name: fmt, clippy, test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: "1.95.0"
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo fmt --all --check
+      - run: cargo clippy --workspace --all-targets -- -D warnings
+      - run: cargo test --workspace
+
+  wasm:
+    name: wasm32 check (Workers)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: "1.95.0"
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo check -p fr-core -p fr-db -p fr-api -p fr-stores -p fr-charts --target wasm32-unknown-unknown
+      - run: cargo check -p fr-api-worker --target wasm32-unknown-unknown
+
+  site:
+    name: Zola site build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - name: install Zola
+        run: |
+          set -euo pipefail
+          curl -sL https://github.com/getzola/zola/releases/download/v0.23.6/zola-v0.23.6-x86_64-unknown-linux-gnu.tar.gz | tar xz -C /usr/local/bin
+          zola --version
+      - run: pnpm install --frozen-lockfile
+      - run: scripts/rust/build-site.sh
+
+  worker:
+    name: Workers wasm build and size budget
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: "1.95.0"
+          targets: wasm32-unknown-unknown
+      - name: worker-build needs OpenSSL headers on Linux
+        run: sudo apt-get update && sudo apt-get install -y libssl-dev pkg-config
+      - run: cargo install worker-build --version 0.9.0 --locked
+      - uses: Swatinem/rust-cache@v2
+      - working-directory: crates/fr-api-worker
+        run: worker-build --release
+      - name: wasm size budget (10 MiB gzip, the Workers paid-plan limit)
+        run: |
+          set -euo pipefail
+          wasm="$(find crates/fr-api-worker/build -name '*.wasm' | head -1)"
+          test -n "$wasm"
+          gz=$(gzip -9 -n -c "$wasm" | wc -c)
+          echo "worker wasm gzip: $gz bytes"
+          test "$gz" -le 10485760
+
+  dashboard:
+    name: dashboard (Leptos) build and size budget
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: exists
+        run: echo "ok=$([ -f apps/dashboard-rust/Trunk.toml ] && echo yes || echo no)" >> "$GITHUB_OUTPUT"
+      - if: steps.exists.outputs.ok == 'yes'
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: "1.95.0"
+          targets: wasm32-unknown-unknown
+      - if: steps.exists.outputs.ok == 'yes'
+        name: install binaryen (wasm-opt)
+        run: |
+          set -euo pipefail
+          curl -fsSL https://github.com/WebAssembly/binaryen/releases/download/version_123/binaryen-version_123-x86_64-linux.tar.gz | tar xz -C /tmp
+          sudo install -m 0755 /tmp/binaryen-version_123/bin/wasm-opt /usr/local/bin/wasm-opt
+          sudo cp -a /tmp/binaryen-version_123/lib/. /usr/local/lib/ 2>/dev/null || true
+          sudo ldconfig
+          wasm-opt --version
+      - if: steps.exists.outputs.ok == 'yes'
+        name: install Trunk
+        run: |
+          set -euo pipefail
+          curl -fsSL https://github.com/trunk-rs/trunk/releases/download/v0.22.1/trunk-x86_64-unknown-linux-gnu.tar.gz | tar xz -C /usr/local/bin
+          trunk --version
+      - if: steps.exists.outputs.ok == 'yes'
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: apps/dashboard-rust
+      - if: steps.exists.outputs.ok == 'yes'
+        working-directory: apps/dashboard-rust
+        run: cargo fmt --check && cargo clippy --all-targets -- -D warnings
+      - if: steps.exists.outputs.ok == 'yes'
+        run: scripts/rust/build-dashboard.sh
+      - if: steps.exists.outputs.ok == 'yes'
+        name: wasm size budget (4 MiB gzip)
+        run: |
+          set -euo pipefail
+          # Current Leptos dashboard wasm after wasm-opt -Oz is ~3.0 MiB gzip (~8.1 MiB raw),
+          # well under Cloudflare Workers' 25 MiB static asset limit.
+          wasm="$(find apps/dashboard-rust/dist -name '*.wasm' | head -1)"
+          test -n "$wasm"
+          gz=$(gzip -9 -c "$wasm" | wc -c)
+          echo "wasm gzip: $gz bytes"
+          test "$gz" -le 4194304

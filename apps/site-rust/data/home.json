@@ -1,0 +1,520 @@
+{
+  "numbers": [
+    {
+      "label": "Free until",
+      "stat": "$10K",
+      "text": "a month in tracked revenue. Above that, Pro never costs more than $999 a month."
+    },
+    {
+      "label": "Platforms",
+      "stat": "9",
+      "text": "iOS, Android, React Native, Flutter, the web and four more each have a FullRevenue SDK."
+    },
+    {
+      "label": "Charts",
+      "stat": "43",
+      "text": "MRR, churn, trial conversion, LTV, cohorts and refunds, from your first purchase."
+    },
+    {
+      "label": "Integrations",
+      "stat": "36",
+      "text": "Amplitude, Mixpanel, Meta, Slack and more get every purchase event."
+    }
+  ],
+  "paths": [
+    {
+      "href": "/add-in-app-purchases",
+      "label": "New app",
+      "title": "Adding in-app purchases for the first time",
+      "text": "Install the FullRevenue SDK, set up subscriptions, one-time purchases or credits, and buy with the Test Store before you have a store account.",
+      "go": "Add in-app purchases"
+    },
+    {
+      "href": "/solutions/existing-apps",
+      "label": "Already selling",
+      "title": "Selling with your own code or another tool",
+      "text": "Import your products from App Store Connect, Google Play or Stripe, and stop maintaining receipt checks and store notifications yourself.",
+      "go": "Move your purchases"
+    },
+    {
+      "href": "/migrate-from-revenuecat",
+      "label": "On RevenueCat",
+      "title": "Switching from RevenueCat",
+      "text": "Keep the SDK your app already ships and change one line. Import your customers and run both side by side until the numbers match.",
+      "go": "See the switch"
+    },
+    {
+      "href": "/solutions/ai-built-apps",
+      "label": "Built with AI",
+      "title": "Building with Claude Code or Cursor",
+      "text": "Connect your coding tool to FullRevenue and paste one prompt. It creates the products and writes the purchase code for you.",
+      "go": "Use your AI tool"
+    },
+    {
+      "href": "/features",
+      "label": "Growing",
+      "title": "Growing revenue with paywalls and tests",
+      "text": "Change paywalls and prices without an app release, sell on the web with Stripe, and read 43 revenue charts.",
+      "go": "See the features"
+    },
+    {
+      "href": "/pricing#compare-plans",
+      "label": "Larger teams",
+      "title": "Teams that need SSO, audits and data control",
+      "text": "Pro includes single sign-on and custom roles at the same capped price. Enterprise adds an uptime SLA, compliance exports and a license for your own cloud.",
+      "go": "Compare the plans"
+    }
+  ],
+  "steps_how": [
+    {
+      "num": "01",
+      "title": "Create a free project",
+      "text": "Add your app, a product such as <code data-astro-cid-lcdefpme>pro_monthly</code>, the access it unlocks (an entitlement such as <code data-astro-cid-lcdefpme>pro</code>) and the offering your paywall shows."
+    },
+    {
+      "num": "02",
+      "title": "Install the SDK",
+      "text": "Add the FullRevenue SDK for your platform and configure it with your app's key when the app starts."
+    },
+    {
+      "num": "03",
+      "title": "Sell and check access",
+      "text": "Show the offering on a paywall, buy a package, and unlock features while <code data-astro-cid-lcdefpme>pro</code> is active. Test it all with the Test Store first."
+    }
+  ],
+  "steps_switch": [
+    {
+      "num": "01",
+      "title": "Import your project",
+      "text": "One command copies your products, entitlements, offerings, SDK keys, customers and purchase history. Current access comes with it."
+    },
+    {
+      "num": "02",
+      "title": "Run both side by side",
+      "text": "Point App Store and Google Play notifications at FullRevenue. It forwards each one to RevenueCat, so both stay accurate while you compare."
+    },
+    {
+      "num": "03",
+      "title": "Switch with one line",
+      "text": "Ship an app update with the one line below. When most users have it, turn RevenueCat off. Your existing public API keys keep working."
+    }
+  ],
+  "proof": [
+    {
+      "label": "SDK calls",
+      "stat": "55 of 58",
+      "text": "The calls the RevenueCat SDKs make, answered in the same format."
+    },
+    {
+      "label": "In production",
+      "stat": "Since Oct 2",
+      "text": "A live app has run FullRevenue beside RevenueCat since October 2, 2026."
+    },
+    {
+      "label": "Integrations",
+      "stat": "Same events",
+      "text": "Integrations send RevenueCat's event names, so your dashboards keep working."
+    },
+    {
+      "label": "Leave any time",
+      "stat": "1 command",
+      "text": "<code data-astro-cid-lcdefpme>fullrevenue-cli export</code> saves everything a project owns, with the same ids, SDK keys and webhook secrets."
+    }
+  ],
+  "features": [
+    {
+      "href": "/features/paywalls",
+      "label": null,
+      "title": "Paywalls",
+      "text": "Ten templates, a visual editor and an AI generator. The SDK draws them natively, and you change them without a release."
+    },
+    {
+      "href": "/features/experiments",
+      "label": null,
+      "title": "Targeting and A/B tests",
+      "text": "Audiences, placements and price tests, with revenue per variant and the chance each one wins."
+    },
+    {
+      "href": "/features/web-billing",
+      "label": null,
+      "title": "Web checkout",
+      "text": "Sell subscriptions on the web with your own Stripe account and unlock them in the app."
+    },
+    {
+      "href": "/charts",
+      "label": null,
+      "title": "43 charts",
+      "text": "MRR, churn, trial conversion, LTV, cohorts and refunds, ready from your first purchase."
+    },
+    {
+      "href": "/features/refund-control",
+      "label": null,
+      "title": "Refund Control",
+      "text": "Answer Apple&#39;s refund requests with consumption data, automatically, within the deadline."
+    },
+    {
+      "href": "/features/win-back",
+      "label": null,
+      "title": "Win-back",
+      "text": "Email campaigns and App Store win-back offers that bring churned subscribers back."
+    },
+    {
+      "href": "/features/customer-center",
+      "label": null,
+      "title": "Customer Center",
+      "text": "Cancel and refund flows with retention offers, inside your app."
+    },
+    {
+      "href": "/stores",
+      "label": null,
+      "title": "Every store",
+      "text": "App Store, Google Play, Amazon Appstore and Stripe, plus a Test Store for building before launch."
+    }
+  ],
+  "resources": [
+    {
+      "href": "/in-app-purchases",
+      "label": "Guide",
+      "title": "How in-app purchases work",
+      "text": "Products, subscriptions, store fees and what needs a server, on iOS, Android and the web."
+    },
+    {
+      "href": "/blog/paywall-best-practices-2026",
+      "label": "Guide",
+      "title": "Paywall best practices for 2026",
+      "text": "Hard paywalls, trial timelines, annual first and exit offers, with the data behind each."
+    },
+    {
+      "href": "/blog/subscription-app-metrics",
+      "label": "Guide",
+      "title": "Subscription metrics that matter",
+      "text": "MRR, churn, trial conversion and LTV, defined, with a chart for each."
+    },
+    {
+      "href": "/tools/app-store-fee-calculator",
+      "label": "Free tool",
+      "title": "App Store and Google Play fee calculator",
+      "text": "What you keep from each subscription after Apple&#39;s or Google&#39;s commission."
+    },
+    {
+      "href": "/glossary",
+      "label": "Reference",
+      "title": "Subscription app glossary",
+      "text": "Grace periods, offer codes, store notifications and more, in plain English."
+    },
+    {
+      "href": "/errors",
+      "label": "Reference",
+      "title": "SDK error codes",
+      "text": "Every purchases SDK error with its causes and fixes, for iOS, Android, React Native and Flutter."
+    }
+  ],
+  "sdk_quick": [
+    {
+      "title": "iOS",
+      "label": "Swift",
+      "aria": "iOS code",
+      "code": "<code><span class=\"c\">// Swift Package Manager (Xcode: File &gt; Add Package Dependencies)</span>\n.package(url: \"https://github.com/RevenueCat/purchases-ios\", exact: \"5.91.0\")\n<span class=\"c\">// or CocoaPods</span>\npod \"RevenueCat\", \"5.91.0\"\n\nimport RevenueCat<span class=\"c\">   // the FullRevenue SDK keeps this module name</span>\n\nPurchases.configure(withAPIKey: \"appl_...\")</code>"
+    },
+    {
+      "title": "Android",
+      "label": "Kotlin",
+      "aria": "Android code",
+      "code": "<code><span class=\"c\">// build.gradle.kts</span>\nimplementation(\"com.revenuecat.purchases:purchases:10.23.3\")\n\n<span class=\"c\">// In Application.onCreate()</span>\nPurchases.configure(PurchasesConfiguration.Builder(this, \"goog_...\").build())</code>"
+    },
+    {
+      "title": "React Native and Expo",
+      "label": "TypeScript",
+      "aria": "React Native and Expo code",
+      "code": "<code>npm install react-native-purchases@npm:react-native-purchases@10.10.2\n\nimport { Platform } from \"react-native\";\nimport Purchases from \"react-native-purchases\";\n\nPurchases.configure({ apiKey: Platform.OS === \"ios\" ? \"appl_...\" : \"goog_...\" });\n<span class=\"c\">// Expo Go and the web take a test_ key; real store purchases need a development build.</span></code>"
+    },
+    {
+      "title": "Flutter",
+      "label": "Dart",
+      "aria": "Flutter code",
+      "code": "<code><span class=\"c\"># pubspec.yaml</span>\ndependencies:\n  purchases_flutter:\n    git:\n      url: \"https://github.com/fullappio/purchases-flutter.git\"\n      ref: 10.13.2-fullrevenue\n\nimport 'package:flutter/foundation.dart';\nimport 'package:purchases_flutter/purchases_flutter.dart';\n\nfinal key = kIsWeb ? \"test_...\" : defaultTargetPlatform == TargetPlatform.iOS ? \"appl_...\" : \"goog_...\";\nawait Purchases.configure(PurchasesConfiguration(key));</code>"
+    }
+  ],
+  "sdk_proxy": [
+    {
+      "title": "iOS: the one line",
+      "label": "Swift",
+      "aria": "iOS: the one line code",
+      "code": "<code><span class=\"c\">// Before Purchases.configure</span>\nPurchases.proxyURL = URL(string: \"https://up.vocostar.com\")!\nPurchases.configure(withAPIKey: \"appl_...\")</code>"
+    },
+    {
+      "title": "Android: the one line",
+      "label": "Kotlin",
+      "aria": "Android: the one line code",
+      "code": "<code><span class=\"c\">// Before Purchases.configure</span>\nPurchases.proxyURL = URL(\"https://up.vocostar.com\")</code>"
+    },
+    {
+      "title": "React Native and Expo: the one line",
+      "label": "TypeScript",
+      "aria": "React Native and Expo: the one line code",
+      "code": "<code>await Purchases.setProxyURL(\"https://up.vocostar.com\");</code>"
+    },
+    {
+      "title": "Flutter: the one line",
+      "label": "Dart",
+      "aria": "Flutter: the one line code",
+      "code": "<code>await Purchases.setProxyURL(\"https://up.vocostar.com\");</code>"
+    }
+  ],
+  "tiers": [
+    {
+      "revenue": "$10,000",
+      "pro": "$0",
+      "revenuecat": "$100"
+    },
+    {
+      "revenue": "$50,000",
+      "pro": "$200",
+      "revenuecat": "$500"
+    },
+    {
+      "revenue": "$250,000",
+      "pro": "$999",
+      "revenuecat": "$2,500"
+    },
+    {
+      "revenue": "$1,000,000",
+      "pro": "$999",
+      "revenuecat": "$10,000"
+    }
+  ],
+  "integrations": [
+    {
+      "href": "/integrations/amplitude",
+      "name": "Amplitude",
+      "title": "Amplitude",
+      "logo": "data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20256%20256'%3e%3cpath%20fill='%2310069f'%20d='M128%200c70.683%200%20128%2057.317%20128%20128s-57.317%20128-128%20128S0%20198.734%200%20128S57.317%200%20128%200m-16.912%2039.12c-15.782.051-30.073%2025.445-42.359%2075.412c-8.687-.103-16.655-.257-24.109-.36h-1.13c-.926-.052-1.851%200-2.777.103c-4.215.77-7.248%204.472-7.248%208.739c0%204.37%203.239%208.122%207.557%208.79l.102.103H64.72a578%20578%200%200%200-5.706%2029.404l-.72%204.164v.205a5.84%205.84%200%200%200%202.724%204.935c2.725%201.748%206.375.926%208.123-1.799l.154.154l11.566-37.063h55.724c4.266%2016.141%208.687%2032.745%2014.548%2048.373c3.135%208.379%2010.435%2027.913%2022.67%2028.016h.154c18.917%200%2026.32-30.587%2031.203-50.84c1.08-4.37%201.953-8.123%202.827-10.899l.36-1.13l.052-.167c.4-1.445-.416-2.988-1.851-3.483c-1.491-.514-3.187.257-3.701%201.799l-.412%201.13c-1.593%204.473-3.084%208.637-4.42%2012.39l-.103.308c-8.225%2023.184-11.926%2033.774-19.277%2033.774h-.463c-9.407%200-18.198-38.143-21.54-52.486c-.565-2.467-1.079-4.78-1.593-6.785h60.659c1.08%200%202.159-.257%203.136-.771l.047-.039a2%202%200%200%201%20.21-.115l.308-.206l.154-.103c.155-.103.309-.206.463-.36l.227-.188c1.114-.969%201.903-2.321%202.24-3.719c.772-3.65-1.644-7.248-5.294-7.967h-.309c-.36-.052-.668-.103-1.028-.103l-.925-.103c-21.436-1.542-43.49-2.16-64.206-2.57l-.051-.155c-10.024-37.783-22.62-76.388-39.582-76.388m-.669%2017.015c.874%200%201.697.514%202.416%201.44c1.748%202.775%204.832%208.995%209.408%2022.772c3.135%209.459%206.528%2021.23%2010.126%2034.904c-13.673-.205-27.45-.36-40.816-.514l-6.785-.051c7.66-29.918%2016.964-52.588%2023.8-57.934c.566-.36%201.183-.617%201.851-.617'/%3e%3c/svg%3e"
+    },
+    {
+      "href": "/integrations/mixpanel",
+      "name": "Mixpanel",
+      "title": "Mixpanel",
+      "logo": "data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20512%20168'%3e%3cg%20fill='%2333547d'%3e%3cg%20transform='translate(1.034%20123.087)'%3e%3ccircle%20cx='22.411'%20cy='22.264'%20r='22.238'/%3e%3ccircle%20cx='102.687'%20cy='22.507'%20r='15.729'/%3e%3ccircle%20cx='168.859'%20cy='22.507'%20r='7.141'/%3e%3c/g%3e%3cpath%20d='M99.484%2098.758c-3.91%200-6.806-3.04-6.806-6.806V62.99c0-9.991-4.778-17.666-15.494-17.666s-17.232%208.254-17.232%2017.812v28.816c0%203.766-2.607%206.806-6.806%206.806c-4.055%200-6.806-3.04-6.806-6.806V62.99c0-9.991-5.213-17.666-15.93-17.666c-11.005%200-16.797%208.254-16.797%2017.812v28.816c0%203.766-2.751%206.806-6.806%206.806c-3.91%200-6.807-3.04-6.807-6.806V40.545c0-4.054%202.607-6.95%206.806-6.95c4.634%200%206.806%203.185%206.806%206.95v4.634c3.91-7.675%2011.874-12.164%2020.418-12.164c10.426%200%2018.246%205.213%2022.156%2012.888c5.647-8.688%2013.901-12.888%2024.182-12.888c17.522%200%2025.921%2012.02%2025.921%2028.962V91.95c0%203.767-2.75%206.807-6.805%206.807m25.921-90.938c4.344%200%207.964%203.62%207.964%207.964s-3.62%207.964-7.964%207.964s-7.965-3.62-7.965-7.964s3.62-7.964%207.965-7.964m0%2090.94c-4.055%200-6.806-3.04-6.806-6.807V40.4c0-3.765%202.896-6.806%206.806-6.806s6.806%203.041%206.806%206.806v51.552c-.002%203.766-2.752%206.806-6.806%206.806m45.177-41.705l17.232-21.431c1.158-1.304%202.607-2.028%204.49-2.028c3.764%200%206.226%202.462%206.226%205.938c0%201.303-.435%202.606-1.593%203.91l-18.97%2022.59l19.26%2022.733c1.013%201.159%201.592%202.317%201.592%204.055c0%203.333-2.896%205.937-6.082%205.937q-3.04%200-4.778-2.174l-17.377-21.574l-17.377%2021.574q-1.738%202.172-4.779%202.174c-3.186%200-6.082-2.608-6.082-5.937c0-1.738.58-2.896%201.593-4.055l19.26-22.734l-18.97-22.589c-1.159-1.305-1.593-2.607-1.593-3.91c0-3.475%202.462-5.937%206.227-5.937c1.882%200%203.33.725%204.489%202.028zm74.286%2042.285c-9.702%200-17.666-5.066-22.3-12.452v32.147c0%203.766-2.751%206.804-6.806%206.804s-6.806-3.039-6.806-6.804V40.4c0-3.765%202.317-6.806%206.516-6.806c4.2%200%206.662%203.186%206.662%206.951v4.926c4.344-7.53%2013.032-12.454%2022.734-12.454c16.653%200%2030.265%2013.9%2030.265%2033.161c0%2019.982-13.612%2033.16-30.265%2033.16m-2.75-55.027c-11.73%200-19.549%2010.28-19.549%2021.866s7.82%2021.866%2019.55%2021.866c11.729%200%2019.402-8.832%2019.402-21.866c0-13.032-7.675-21.866-19.403-21.866m104.84%2047.641c0%203.766-2.606%206.806-6.806%206.806c-4.055%200-6.659-3.04-6.659-6.806v-3.186c-4.055%206.082-11.73%2010.572-21.14%2010.572c-20.277%200-32.004-14.769-32.004-33.162c0-18.1%2013.035-33.16%2033.451-33.16c20.853%200%2033.162%2013.611%2033.162%2033.16v25.776zM313.652%2044.6c-11.585%200-19.695%209.704-19.695%2021.576c0%2012.454%206.806%2021.577%2019.695%2021.577c12.018%200%2019.693-10.282%2019.693-21.577c0-13.322-8.108-21.576-19.693-21.576m74.288-11.583c17.52%200%2030.407%2013.323%2030.407%2030.265v28.671a6.796%206.796%200%200%201-6.806%206.806a6.797%206.797%200%200%201-6.806-6.806V61.688c0-9.123-7.24-16.218-16.795-16.218c-9.558%200-16.655%207.093-16.655%2016.218v30.265a6.796%206.796%200%200%201-6.806%206.806a6.797%206.797%200%200%201-6.806-6.806V63.281c0-16.942%2012.743-30.264%2030.267-30.264m101.218%2033.304c0%202.317-1.304%204.634-5.212%204.634h-43.297c.723%209.992%207.529%2017.52%2019.547%2017.52c7.531%200%2012.02-2.607%2016.798-7.095c1.16-1.158%202.751-2.174%204.489-2.174c3.04%200%205.648%202.174%205.648%205.648c0%201.446-.725%202.75-1.737%203.908c-5.503%206.372-15.352%2010.573-25.776%2010.573c-21.578%200-33.019-15.062-33.019-33.163c0-18.97%2013.758-33.16%2032.436-33.16c18.25.005%2030.123%2014.774%2030.123%2033.31m-30.12-22.443c-9.991%200-16.797%207.093-18.1%2016.074h35.621c-1.157-8.691-7.675-16.074-17.52-16.074m46.047%2054.879c-4.056%200-6.806-3.04-6.806-6.806V6.807c0-3.767%202.752-6.806%206.806-6.806s6.804%203.039%206.804%206.806v85.145c.002%203.766-2.749%206.806-6.804%206.806'/%3e%3c/g%3e%3c/svg%3e"
+    },
+    {
+      "href": "/integrations/posthog",
+      "name": "PostHog",
+      "title": "PostHog",
+      "logo": "data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20256%20142'%3e%3cpath%20fill='%23f9bd2b'%20d='M0%20112.012c0-4.753%205.746-7.133%209.107-3.772l24.452%2024.452c3.361%203.361.98%209.107-3.772%209.107H5.335A5.335%205.335%200%200%201%200%20136.464zm0-25.756c0%201.415.562%202.772%201.563%203.773l50.208%2050.208c1%201%202.357%201.562%203.772%201.562H83.12c4.753%200%207.134-5.746%203.773-9.107L9.107%2054.907C5.747%2051.546%200%2053.926%200%2058.679zm0-53.333c0%201.415.562%202.772%201.563%203.772l103.541%20103.542c1%201%202.358%201.562%203.772%201.562h27.578c4.753%200%207.133-5.746%203.772-9.107L9.107%201.573C5.747-1.787%200%20.593%200%205.346zm53.333%200c0%201.415.563%202.772%201.563%203.772l95.997%2095.997c3.36%203.361%209.107.98%209.107-3.772v-27.578a5.34%205.34%200%200%200-1.563-3.772L62.441%201.573c-3.361-3.36-9.108-.98-9.108%203.773zm62.44-31.35c-3.36-3.36-9.106-.98-9.106%203.773v27.577c0%201.415.562%202.772%201.562%203.772l42.664%2042.664c3.36%203.36%209.107.98%209.107-3.773V48.01a5.34%205.34%200%200%200-1.563-3.772z'/%3e%3cpath%20d='M226.867%20112.666L176.651%2062.45c-3.361-3.361-9.107-.98-9.107%203.772v70.242a5.335%205.335%200%200%200%205.335%205.335h77.786a5.335%205.335%200%200%200%205.335-5.335v-6.397c0-2.946-2.399-5.299-5.32-5.68a41.2%2041.2%200%200%201-23.813-11.72m-33.724%2012.066a8.537%208.537%200%200%201-8.533-8.533c0-4.71%203.823-8.534%208.533-8.534a8.537%208.537%200%200%201%208.534%208.534a8.537%208.537%200%200%201-8.534%208.533'/%3e%3cpath%20fill='%231d4aff'%20d='m8.656%20107.833l.451.406l24.452%2024.453c3.215%203.214%201.177%208.612-3.166%209.075l-.606.032H5.335a5.336%205.336%200%200%201-5.3-4.713L0%20136.464v-24.452c0-4.547%205.258-6.922%208.656-4.179m0-53.332l.451.406l44.226%2044.226V141.8L1.563%2090.03a5.34%205.34%200%200%201-1.517-3.072L0%2086.257V58.679c0-4.546%205.258-6.921%208.656-4.178M0%205.346C0%20.799%205.258-1.576%208.656%201.167l.451.406L53.333%2045.8v42.667l-51.77-51.77a5.34%205.34%200%200%201-1.517-3.072L0%2032.923z'/%3e%3cpath%20fill='%23f54e00'%20d='m53.333%2045.8l51.771%2051.77a5.33%205.33%200%200%201%201.516%203.072l.047.7V141.8L54.896%2090.03a5.34%205.34%200%200%201-1.516-3.072l-.047-.701zm0%2053.332l33.56%2033.56c3.215%203.214%201.176%208.612-3.166%209.075l-.607.032H53.333zM61.99%201.167l.452.406l42.663%2042.664a5.33%205.33%200%200%201%201.516%203.07l.047.702v40.457l-51.771-51.77a5.34%205.34%200%200%201-1.516-3.072l-.047-.701V5.346c0-4.547%205.258-6.922%208.656-4.179'/%3e%3c/svg%3e"
+    },
+    {
+      "href": "/integrations/segment",
+      "name": "Segment",
+      "title": "Segment",
+      "logo": "data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20256%20265'%3e%3cpath%20fill='%234fb58b'%20d='m233.56%20141.927l.17.013l17.892%201.87a4.93%204.93%200%200%201%203.225%201.707l.133.163l-.17.085a4.93%204.93%200%200%201%201.02%203.74a133.27%20133.27%200%200%201-41.604%2081.083a128.86%20128.86%200%200%201-87.629%2034.38a127.5%20127.5%200%200%201-46.156-8.57l-.802-.312a4.72%204.72%200%200%201-2.686-2.533l-.077-.187a4.9%204.9%200%200%201-.083-3.66l7.062-17.23a4.846%204.846%200%200%201%206.118-2.799l.163.06c36.097%2013.939%2076.98%206.089%20105.349-20.227a104.46%20104.46%200%200%200%2032.891-63.32a4.93%204.93%200%200%201%205.013-4.27zm-190.08%2064.31l.251-.002l.253.002c8.12.093%2014.658%206.659%2014.746%2014.749v.253l-.002.252c-.141%208.284-6.97%2014.886-15.254%2014.745s-14.885-6.97-14.745-15.254c.139-8.115%206.695-14.615%2014.75-14.745M4.93%20147.082h146.316a4.973%204.973%200%200%201%204.928%204.844l.002.171v18.316a4.974%204.974%200%200%201-4.76%205.01l-.17.005H4.93A4.975%204.975%200%200%201%200%20170.584v-18.659a4.975%204.975%200%200%201%204.755-4.838zM169.56%207.311a4.97%204.97%200%200%201%202.848%202.635a5.1%205.1%200%200%201%200%203.867l-6.375%2016.999a4.845%204.845%200%200%201-6.162%202.974A101.23%20101.23%200%200%200%2062.13%2051.252a105.27%20105.27%200%200%200-34.507%2054.99a4.93%204.93%200%200%201-4.76%203.698h-1.105L4.25%20105.733a4.9%204.9%200%200%201-3.103-2.295h-.085A4.93%204.93%200%200%201%20.51%2099.57a133.4%20133.4%200%200%201%2044.41-70.204C79.739.7%20127.019-7.666%20169.56%207.311m-64.807%2073.434H251.07a4.97%204.97%200%200%201%204.922%204.67l.008.174v18.317a4.973%204.973%200%200%201-4.76%205.01l-.17.005H104.754a4.97%204.97%200%200%201-4.886-4.842l-.002-.173V85.759a4.97%204.97%200%200%201%204.715-5.008zm101.572-55.883l.252-.002l.253.002c8.12.093%2014.658%206.659%2014.746%2014.748v.253q0%20.128-.002.253c-.14%208.284-6.97%2014.885-15.254%2014.744c-8.284-.14-14.885-6.97-14.744-15.253c.138-8.116%206.694-14.616%2014.749-14.745'/%3e%3c/svg%3e"
+    },
+    {
+      "href": "/integrations/firebase",
+      "name": "Firebase",
+      "title": "Firebase",
+      "logo": "data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20256%20322'%3e%3cpath%20fill='%23ff9100'%20d='M80.18%20312.295c13.455%205.414%2028.05%208.628%2043.376%209.163a127.5%20127.5%200%200%200%2058.098-11.71c-21.145-8.307-40.294-20.455-56.638-35.56c-10.594%2016.963-26.263%2030.36-44.835%2038.107'/%3e%3cpath%20fill='%23ffc400'%20d='M125.013%20274.193c-37.307-34.504-59.939-84.444-58.026-139.218c.062-1.78.156-3.557.266-5.334a96.63%2096.63%200%200%200-50.456.528C6.838%20147.614.828%20167.63.079%20189.069C-1.853%20244.403%2031.632%20292.75%2080.178%20312.3c18.572-7.747%2034.24-21.13%2044.835-38.107'/%3e%3cpath%20fill='%23ff9100'%20d='M125.015%20274.191c8.674-13.88%2013.933-30.154%2014.545-47.687c1.61-46.12-29.394-85.794-72.306-96.865c-.11%201.777-.203%203.555-.265%205.334c-1.913%2054.775%2020.719%20104.714%2058.026%20139.218'/%3e%3cpath%20fill='%23dd2c00'%20d='M134.761%200c-24.44%2019.58-43.738%2045.396-55.414%2075.136a180.5%20180.5%200%200%200-12.113%2054.515c42.912%2011.07%2073.917%2050.745%2072.306%2096.865c-.612%2017.532-5.887%2033.79-14.545%2047.687a180.7%20180.7%200%200%200%2056.637%2035.56c42.441-19.618%2072.553-61.833%2074.297-111.764c1.129-32.351-11.3-61.184-28.864-85.521C208.517%2086.738%20134.76%200%20134.76%200'/%3e%3c/svg%3e"
+    },
+    {
+      "href": "/integrations/bigquery",
+      "name": "BigQuery",
+      "title": "BigQuery",
+      "logo": "data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3e%3cg%20fill-rule='evenodd'%3e%3cpath%20fill='%23aecbfa'%20d='M6.73%2010.83v2.63a4.9%204.9%200%200%200%201.71%201.74v-4.37Z'/%3e%3cpath%20fill='%23669df6'%20d='M9.89%208.41v7.53A8%208%200%200%200%2011%2016a8%208%200%200%200%201%200V8.41Z'/%3e%3cpath%20fill='%23aecbfa'%20d='M13.64%2011.86v3.29a5%205%200%200%200%201.7-1.82v-1.47Z'/%3e%3cpath%20fill='%234285f4'%20d='m17.74%2016.32l-1.42%201.42a.42.42%200%200%200%200%20.6l3.54%203.54a.42.42%200%200%200%20.59%200l1.43-1.43a.42.42%200%200%200%200-.59l-3.54-3.54a.42.42%200%200%200-.6%200'/%3e%3cpath%20fill='%23669df6'%20d='M11%202a9%209%200%201%200%209%209a9%209%200%200%200-9-9m0%2015.69A6.68%206.68%200%201%201%2017.69%2011A6.68%206.68%200%200%201%2011%2017.69'/%3e%3c/g%3e%3c/svg%3e"
+    },
+    {
+      "href": "/integrations/appsflyer",
+      "name": "AppsFlyer",
+      "title": "AppsFlyer",
+      "logo": "data:image/png;base64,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"
+    },
+    {
+      "href": "/integrations/adjust",
+      "name": "Adjust",
+      "title": "Adjust",
+      "logo": "/_astro/adjust.C3sRGrxp.png"
+    },
+    {
+      "href": "/integrations/branch",
+      "name": "Branch",
+      "title": "Branch",
+      "logo": "data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20256%20256'%3e%3cpath%20fill='%23333e48'%20d='M256%20128.03C256%2057.414%20198.578%200%20128.004%200C57.429%200%200%2057.415%200%20128.03c0%2066.71%2051.273%20121.659%20116.471%20127.503h.314q1.605.139%203.217.24l.62.037q1.459.088%202.961.132h.78c1.212%200%202.422.058%203.648.058s2.312%200%203.465-.051h.489q1.524-.044%203.034-.124h.204a125%20125%200%200%200%206.77-.562C205.996%20248.317%20256%20193.908%20256%20128.03M141.535%20243.077l-1.233-35.41l30.914-18.97a23.3%2023.3%200%200%200%2024.339%201.236a23.31%2023.31%200%200%200%2012.134-21.14c-.496-12.28-10.336-22.123-22.613-22.619a23.17%2023.17%200%200%200-18.246%207.876a23.18%2023.18%200%200%200-5.432%2019.12l-21.818%2013.5l-1.583-44.617l30.425-18.613c10.689%207.984%2025.57%207.118%2035.26-2.053c9.691-9.17%2011.38-23.984%204.002-35.101c-7.377-11.117-21.682-15.312-33.893-9.94s-18.787%2018.753-15.58%2031.706l-20.943%2013.002l-1.24-35.606a24.95%2024.95%200%200%200%2015.923-24.305c-.518-12.449-10.144-22.605-22.545-23.787c-12.4-1.183-23.77%206.972-26.632%2019.099c-2.86%2012.127%203.666%2024.505%2015.287%2028.993L115.8%20159.22l-22.795-14.527a27.13%2027.13%200%200%200-2.05-18.503c-4.56-9.486-13.75-16.213-24.232-16.87c-12.964-.846-24.898%207.066-29.17%2019.338c-4.27%2012.272.172%2025.886%2010.858%2033.275a28.89%2028.89%200%200%200%2034.958-1.597l31.774%2020.11l-1.91%2062.493c-56.898-7.26-101.088-56.022-101.088-114.91C12.19%2064.156%2064.14%2012.177%20128.004%2012.177s115.814%2051.964%20115.814%20115.844c0%2059.305-44.78%20108.329-102.283%20115.056'/%3e%3cpath%20fill='%23009bde'%20d='M127.273%2047.176c8.323.008%2015.068%206.755%2015.076%2015.08c0%208.329-6.75%2015.08-15.076%2015.08s-15.077-6.751-15.077-15.08s6.75-15.08%2015.077-15.08m56.836%20108.668c7.55-.004%2013.681%206.102%2013.71%2013.654a13.69%2013.69%200%200%201-8.42%2012.672a13.685%2013.685%200%200%201-14.926-2.934a13.69%2013.69%200%200%201-2.997-14.917a13.69%2013.69%200%200%201%2012.633-8.475m8.436-39.72c-7.997%203.888-17.631.565-21.534-7.427a16.12%2016.12%200%200%201%202.42-17.74a16.106%2016.106%200%200%201%2028.14%209.705a16.11%2016.11%200%200%201-9.026%2015.462M64.36%20120.605c9.592.008%2017.367%207.785%2017.375%2017.38c-.004%209.592-7.78%2017.365-17.37%2017.364S47%20147.572%2047%20137.979s7.77-17.37%2017.36-17.374'/%3e%3c/svg%3e"
+    },
+    {
+      "href": "/integrations/meta-ads",
+      "name": "Meta Ads",
+      "title": "Meta Ads",
+      "logo": "data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20256%20171'%3e%3cdefs%3e%3clinearGradient%20id='SVGYeLhubCc'%20x1='13.878%25'%20x2='89.144%25'%20y1='55.934%25'%20y2='58.694%25'%3e%3cstop%20offset='0%25'%20stop-color='%230064e1'/%3e%3cstop%20offset='40%25'%20stop-color='%230064e1'/%3e%3cstop%20offset='83%25'%20stop-color='%230073ee'/%3e%3cstop%20offset='100%25'%20stop-color='%230082fb'/%3e%3c/linearGradient%3e%3clinearGradient%20id='SVGll66Sdsg'%20x1='54.315%25'%20x2='54.315%25'%20y1='82.782%25'%20y2='39.307%25'%3e%3cstop%20offset='0%25'%20stop-color='%230082fb'/%3e%3cstop%20offset='100%25'%20stop-color='%230064e0'/%3e%3c/linearGradient%3e%3c/defs%3e%3cpath%20fill='%230081fb'%20d='M27.651%20112.136c0%209.775%202.146%2017.28%204.95%2021.82c3.677%205.947%209.16%208.466%2014.751%208.466c7.211%200%2013.808-1.79%2026.52-19.372c10.185-14.092%2022.186-33.874%2030.26-46.275l13.675-21.01c9.499-14.591%2020.493-30.811%2033.1-41.806C161.196%204.985%20172.298%200%20183.47%200c18.758%200%2036.625%2010.87%2050.3%2031.257C248.735%2053.584%20256%2081.707%20256%20110.729c0%2017.253-3.4%2029.93-9.187%2039.946c-5.591%209.686-16.488%2019.363-34.818%2019.363v-27.616c15.695%200%2019.612-14.422%2019.612-30.927c0-23.52-5.484-49.623-17.564-68.273c-8.574-13.23-19.684-21.313-31.907-21.313c-13.22%200-23.859%209.97-35.815%2027.75c-6.356%209.445-12.882%2020.956-20.208%2033.944l-8.066%2014.289c-16.203%2028.728-20.307%2035.271-28.408%2046.07c-14.2%2018.91-26.324%2026.076-42.287%2026.076c-18.935%200-30.91-8.2-38.325-20.556C2.973%20139.413%200%20126.202%200%20111.148z'/%3e%3cpath%20fill='url(%23SVGYeLhubCc)'%20d='M21.802%2033.206C34.48%2013.666%2052.774%200%2073.757%200C85.91%200%2097.99%203.597%20110.605%2013.897c13.798%2011.261%2028.505%2029.805%2046.853%2060.368l6.58%2010.967c15.881%2026.459%2024.917%2040.07%2030.205%2046.49c6.802%208.243%2011.565%2010.7%2017.752%2010.7c15.695%200%2019.612-14.422%2019.612-30.927l24.393-.766c0%2017.253-3.4%2029.93-9.187%2039.946c-5.591%209.686-16.488%2019.363-34.818%2019.363c-11.395%200-21.49-2.475-32.654-13.007c-8.582-8.083-18.615-22.443-26.334-35.352l-22.96-38.352C118.528%2064.08%20107.96%2049.73%20101.845%2043.23c-6.578-6.988-15.036-15.428-28.532-15.428c-10.923%200-20.2%207.666-27.963%2019.39z'/%3e%3cpath%20fill='url(%23SVGll66Sdsg)'%20d='M73.312%2027.802c-10.923%200-20.2%207.666-27.963%2019.39c-10.976%2016.568-17.698%2041.245-17.698%2064.944c0%209.775%202.146%2017.28%204.95%2021.82L9.027%20149.482C2.973%20139.413%200%20126.202%200%20111.148C0%2083.772%207.514%2055.24%2021.802%2033.206C34.48%2013.666%2052.774%200%2073.757%200z'/%3e%3c/svg%3e"
+    },
+    {
+      "href": "/integrations/braze",
+      "name": "Braze",
+      "title": "Braze",
+      "logo": "data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20256%20256'%3e%3cpath%20fill='%23212124'%20d='M115.665%20146.618c2.095-20.014%2014.662-36.305%2029.324-36.305s22.575%2016.29%2020.48%2036.305s-14.196%2036.538-27.927%2036.538s-24.902-12.567-21.877-36.538M128%20237.382a109.15%20109.15%200%200%201-84.247-39.564c18.152%205.818%2038.4.698%2054.225-14.894a52%2052%200%200%200%204.655-5.353c7.214%2015.593%2021.178%2023.505%2035.142%2023.505c23.738%200%2043.752-24.436%2046.08-54.69c2.327-30.255-14.662-54.226-37.237-54.226a44%2044%200%200%200-23.273%206.284l6.982-40.728a11.4%2011.4%200%200%200-2.094-9.309c-2.095-3.258-3.957-4.654-6.75-4.654h-32.58a3.956%203.956%200%200%200-3.724%203.49a93%2093%200%200%200-1.862%2011.637c-.232%202.56%201.63%203.49%203.724%203.49h23.738c-3.723%2023.274-11.17%2068.423-13.265%2079.826a57.5%2057.5%200%200%201-15.128%2028.626c-13.032%2013.033-37.003%2016.058-51.2%201.862c-4.887-5.12-12.567-17.688-12.567-44.684C18.618%2067.59%2067.59%2018.618%20128%2018.618S237.382%2067.59%20237.382%20128S188.41%20237.382%20128%20237.382M128%200C57.308%200%200%2057.308%200%20128s57.308%20128%20128%20128s128-57.308%20128-128A128%20128%200%200%200%20128%200'/%3e%3c/svg%3e"
+    },
+    {
+      "href": "/integrations/onesignal",
+      "name": "OneSignal",
+      "title": "OneSignal",
+      "logo": "data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20256%20236'%3e%3cpath%20fill='%23e44a49'%20d='M128.344%200C57.58%200%200%2057.581%200%20128.344c0%2045.094%2023.588%2084.637%2058.275%20107.531l6.244-4.162c1.387-.694%203.469-2.082%204.856-2.775c2.081-.694%204.163-2.082%205.55-2.775c2.081-.694%204.163-1.388%206.244-2.775c1.387-.694%203.469-1.388%204.856-2.082c2.081-.693%204.856-1.387%206.938-2.081c2.08-.694%203.468-.694%205.55-1.387c2.08-.694%203.468-.694%205.55-1.388c2.08-.694%204.162-.694%206.243-.694s4.857-.693%206.938-.693V138.75h-6.938v-13.875h34.688v91.575c19.425%202.775%2036.769%209.713%2052.725%2019.425c35.381-22.894%2058.275-62.437%2058.275-107.531C256.688%2057.58%20199.106%200%20128.344%200M166.5%20128.344c0-20.813-17.344-38.156-38.156-38.156c-20.813%200-38.156%2017.343-38.156%2038.156c0%2014.569%208.325%2027.75%2020.812%2033.994v7.63c-15.956-6.937-27.75-22.893-27.75-41.624c0-24.975%2020.119-45.094%2045.094-45.094s45.094%2020.119%2045.094%2045.094c0%2015.956-8.325%2029.831-20.813%2038.156v-8.325c8.325-7.631%2013.875-18.037%2013.875-29.831m-13.875%2075.619v-7.632c28.444-9.712%2048.563-36.768%2048.563-68.681c0-39.544-32.607-72.15-72.844-72.15c-40.238%200-72.844%2032.606-72.844%2072.844c0%2033.994%2023.588%2063.131%2055.5%2070.762v6.938c-35.381-7.631-62.437-39.544-62.437-77.7c0-44.4%2035.38-79.781%2079.78-79.781s79.782%2035.38%2079.782%2079.78c0%2035.382-23.587%2065.907-55.5%2075.62'/%3e%3c/svg%3e"
+    },
+    {
+      "href": "/integrations/slack",
+      "name": "Slack",
+      "title": "Slack",
+      "logo": "data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20256%20256'%3e%3cpath%20fill='%23e01e5a'%20d='M53.841%20161.32c0%2014.832-11.987%2026.82-26.819%2026.82S.203%20176.152.203%20161.32c0-14.831%2011.987-26.818%2026.82-26.818H53.84zm13.41%200c0-14.831%2011.987-26.818%2026.819-26.818s26.819%2011.987%2026.819%2026.819v67.047c0%2014.832-11.987%2026.82-26.82%2026.82c-14.83%200-26.818-11.988-26.818-26.82z'/%3e%3cpath%20fill='%2336c5f0'%20d='M94.07%2053.638c-14.832%200-26.82-11.987-26.82-26.819S79.239%200%2094.07%200s26.819%2011.987%2026.819%2026.819v26.82zm0%2013.613c14.832%200%2026.819%2011.987%2026.819%2026.819s-11.987%2026.819-26.82%2026.819H26.82C11.987%20120.889%200%20108.902%200%2094.069c0-14.83%2011.987-26.818%2026.819-26.818z'/%3e%3cpath%20fill='%232eb67d'%20d='M201.55%2094.07c0-14.832%2011.987-26.82%2026.818-26.82s26.82%2011.988%2026.82%2026.82s-11.988%2026.819-26.82%2026.819H201.55zm-13.41%200c0%2014.832-11.988%2026.819-26.82%2026.819c-14.831%200-26.818-11.987-26.818-26.82V26.82C134.502%2011.987%20146.489%200%20161.32%200s26.819%2011.987%2026.819%2026.819z'/%3e%3cpath%20fill='%23ecb22e'%20d='M161.32%20201.55c14.832%200%2026.82%2011.987%2026.82%2026.818s-11.988%2026.82-26.82%2026.82c-14.831%200-26.818-11.988-26.818-26.82V201.55zm0-13.41c-14.831%200-26.818-11.988-26.818-26.82c0-14.831%2011.987-26.818%2026.819-26.818h67.25c14.832%200%2026.82%2011.987%2026.82%2026.819s-11.988%2026.819-26.82%2026.819z'/%3e%3c/svg%3e"
+    },
+    {
+      "href": "/integrations/intercom",
+      "name": "Intercom",
+      "title": "Intercom",
+      "logo": "data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20256%20263'%3e%3cpath%20d='M221.66%20144.561c0%202.342-.897%204.588-2.493%206.244c-1.597%201.656-3.763%202.586-6.021%202.586s-4.424-.93-6.021-2.586s-2.494-3.902-2.494-6.244V65.677c0-2.342.897-4.588%202.494-6.243s3.763-2.587%206.02-2.587c2.259%200%204.425.93%206.022%202.587c1.596%201.655%202.493%203.901%202.493%206.243zm-2.955%2054.657c-1.126%201.168-32.792%2028.533-90.846%2028.533s-89.508-27.22-90.845-28.387a8.6%208.6%200%200%201-2.043-2.654a9%209%200%200%201-.533-6.637a8.8%208.8%200%200%201%201.59-2.969c1.47-1.763%203.552-2.852%205.793-3.03a8.32%208.32%200%200%201%206.17%202.082c.493.365%2028.78%2024.154%2079.798%2024.154s79.516-23.935%2079.798-24.154a8.45%208.45%200%200%201%206.202-2.059c2.247.177%204.339%201.256%205.83%203.007a8.9%208.9%200%200%201%201.995%206.274c-.158%202.282-1.178%204.407-2.839%205.913zM33.988%2065.678c.127-2.35%201.146-4.551%202.834-6.124s3.907-2.388%206.173-2.269a8.38%208.38%200%200%201%205.564%202.6a9%209%200%200%201%202.458%205.792v78.738c0%202.342-.897%204.588-2.494%206.244c-1.596%201.656-3.762%202.586-6.02%202.586c-2.259%200-4.424-.93-6.021-2.586s-2.494-3.902-2.494-6.244zM76.7%2048.163c.128-2.35%201.146-4.551%202.834-6.124s3.908-2.388%206.174-2.268a8.38%208.38%200%200%201%205.564%202.599a9%209%200%200%201%202.458%205.793V164.92c0%202.341-.898%204.587-2.494%206.243s-3.763%202.586-6.02%202.586c-2.26%200-4.425-.93-6.022-2.586s-2.494-3.902-2.494-6.243zm42.925-4.379c0-2.342.897-4.587%202.494-6.243s3.763-2.587%206.02-2.587c2.259%200%204.425.93%206.021%202.587c1.597%201.656%202.494%203.901%202.494%206.243v126.973c0%202.342-.897%204.588-2.494%206.244c-1.596%201.656-3.762%202.586-6.02%202.586s-4.424-.93-6.021-2.586s-2.494-3.902-2.494-6.244zm42.221%204.379c0-2.342.897-4.588%202.494-6.244s3.763-2.586%206.02-2.586c2.259%200%204.425.93%206.021%202.586s2.494%203.902%202.494%206.244V164.92c0%202.341-.897%204.587-2.494%206.243c-1.596%201.656-3.762%202.586-6.02%202.586s-4.424-.93-6.021-2.586s-2.494-3.902-2.494-6.243zM223.982%200H32.018a30.8%2030.8%200%200%200-12.205%202.434A31.7%2031.7%200%200%200%209.44%209.533A33.1%2033.1%200%200%200%202.482%2020.21A34%2034%200%200%200%200%2032.839v197.028a34%2034%200%200%200%202.482%2012.628a33.1%2033.1%200%200%200%206.958%2010.678a31.7%2031.7%200%200%200%2010.373%207.098a30.8%2030.8%200%200%200%2012.205%202.434h191.964a30.8%2030.8%200%200%200%2012.188-2.427a31.7%2031.7%200%200%200%2010.365-7.08a33.1%2033.1%200%200%200%206.963-10.652A34%2034%200%200%200%20256%20229.94V32.84a34%2034%200%200%200-2.475-12.612a33.1%2033.1%200%200%200-6.94-10.67a31.75%2031.75%200%200%200-10.35-7.102A30.8%2030.8%200%200%200%20224.053.001'/%3e%3c/svg%3e"
+    },
+    {
+      "href": "/integrations/zendesk",
+      "name": "Zendesk",
+      "title": "Zendesk",
+      "logo": "data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20256%20195'%3e%3cpath%20fill='%2303363d'%20d='M118.25%2051.233v142.773H0zm0-51.233c0%2032.644-26.481%2059.125-59.125%2059.125S0%2032.645%200%200zm19.5%20194.006c0-32.677%2026.449-59.125%2059.125-59.125S256%20161.361%20256%20194.006zm0-51.266V0H256z'/%3e%3c/svg%3e"
+    },
+    {
+      "href": "/integrations/google-admob",
+      "name": "Google AdMob",
+      "title": "Google AdMob",
+      "logo": "data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20256%20256'%3e%3cpath%20fill='%23fbbc04'%20d='M122.163.41C125.85.102%20129.433%200%20133.12%200C199.782%202.458%20253.338%2055.91%20256%20122.573v100.659c-.102%2018.227-14.95%2032.87-33.075%2032.769c-16.589-2.561-29.287-16.078-30.823-32.769v-100.66c-2.764-35.122-33.484-61.44-68.608-58.674c-.41%200-.819.102-1.228.102'/%3e%3cpath%20fill='%234285f4'%20d='M256%20223.949c0%2017.613-14.336%2031.949-31.949%2031.949s-31.949-14.336-31.949-31.95c0-17.612%2014.336-31.948%2031.95-31.948C241.663%20192%20256%20206.336%20256%20223.949'/%3e%3cpath%20fill='%23ea4335'%20d='M124.006%20254.874c18.125.204%2032.973-14.234%2033.178-32.359v-.205c-.512-17.612-15.258-31.539-32.87-31.027h-.717c-34.919-2.662-61.235-32.973-58.778-67.993v-.512C67.38%2091.238%2092.467%2066.355%20124.006%2064c17.613.717%2032.461-13.005%2033.178-30.618v-.512C156.979%2014.746%20142.131.102%20124.006.305h-2.252C53.862%203.482.41%2059.187%200%20127.181v.512c0%2079.77%2069.94%20127.283%20122.06%20127.283h1.946z'/%3e%3c/svg%3e"
+    }
+  ],
+  "chapters": [
+    {
+      "t": "0",
+      "title": "The fee problem",
+      "time": "0:00",
+      "name": "The fee problem"
+    },
+    {
+      "t": "12.8",
+      "title": "Meet FullRevenue",
+      "time": "0:12",
+      "name": "Meet FullRevenue"
+    },
+    {
+      "t": "20.97",
+      "title": "Switch in one line",
+      "time": "0:20",
+      "name": "Switch in one line"
+    },
+    {
+      "t": "30.17",
+      "title": "Import and verify",
+      "time": "0:30",
+      "name": "Import and verify"
+    },
+    {
+      "t": "39.37",
+      "title": "Overview",
+      "time": "0:39",
+      "name": "Overview"
+    },
+    {
+      "t": "47.53",
+      "title": "Charts",
+      "time": "0:47",
+      "name": "Charts"
+    },
+    {
+      "t": "55.7",
+      "title": "Customers",
+      "time": "0:55",
+      "name": "Customers"
+    },
+    {
+      "t": "64.9",
+      "title": "Paywalls",
+      "time": "1:04",
+      "name": "Paywalls"
+    },
+    {
+      "t": "73.07",
+      "title": "Experiments",
+      "time": "1:13",
+      "name": "Experiments"
+    },
+    {
+      "t": "81.23",
+      "title": "Win money back",
+      "time": "1:21",
+      "name": "Win money back"
+    },
+    {
+      "t": "91.47",
+      "title": "Integrations",
+      "time": "1:31",
+      "name": "Integrations"
+    },
+    {
+      "t": "101.67",
+      "title": "AI assistant",
+      "time": "1:41",
+      "name": "AI assistant"
+    },
+    {
+      "t": "111.9",
+      "title": "Enterprise",
+      "time": "1:51",
+      "name": "Enterprise"
+    },
+    {
+      "t": "124.13",
+      "title": "Self-host",
+      "time": "2:04",
+      "name": "Self-host"
+    },
+    {
+      "t": "132.33",
+      "title": "Pricing",
+      "time": "2:12",
+      "name": "Pricing"
+    },
+    {
+      "t": "140.5",
+      "title": "Start for free",
+      "time": "2:20",
+      "name": "Start for free"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is FullRevenue?",
+      "a": "FullRevenue is an open-source backend for in-app purchases and subscriptions on the App Store, Google Play, Amazon, Stripe and the web. Your app installs the FullRevenue SDK. FullRevenue checks every purchase with the store, keeps each customer&#39;s access in sync, sends webhooks to your server, and gives you paywalls, experiments and revenue charts. FullRevenue Cloud is free until your apps make $10,000 a month, then 0.5% of revenue above that, never more than $999 a month."
+    },
+    {
+      "q": "Do I need a RevenueCat account to use FullRevenue?",
+      "a": "No. You install the FullRevenue SDK for your platform and use the keys FullRevenue gives each app. The SDK is built from RevenueCat&#39;s open-source SDK (MIT license), so your code imports RevenueCat and calls Purchases, but it sends every request to FullRevenue. FullRevenue is not affiliated with RevenueCat."
+    },
+    {
+      "q": "How much does FullRevenue cost?",
+      "a": "FullRevenue has two plans. Pro costs $0 until your apps make $10,000 a month, then 0.5% of revenue above $10,000, never more than $999 a month, with every feature included. Building and testing are free, no card needed. Add a card when you go live. Enterprise has custom pricing from $50,000 a year; contact sales at up.vocostar.com/contact-sales."
+    },
+    {
+      "q": "Which stores and platforms does FullRevenue support?",
+      "a": "The App Store (StoreKit 1 and 2, App Store Server API, Server Notifications v2), Google Play (Play Developer API, real-time notifications), the Amazon Appstore, Stripe and a Test Store. There is a FullRevenue SDK for iOS, Android, React Native and Expo, Flutter, the web, Capacitor, Cordova, Unity and Kotlin Multiplatform. Apps that already ship the RevenueCat SDK work too, after one line of setup. Web checkout with Stripe, purchase links and web funnels are built in."
+    },
+    {
+      "q": "Can I move an app that already sells in-app purchases with its own code?",
+      "a": "Yes. Import your products from App Store Connect, Google Play or Stripe, replace your purchase code with the FullRevenue SDK, and call syncPurchases() once on the first launch of the update. Each subscriber&#39;s purchases are checked with the store and their access carries over. FullRevenue can also forward store notifications to your old server while you move."
+    },
+    {
+      "q": "How do I migrate from RevenueCat without losing subscribers?",
+      "a": "Run the importer with a read-only RevenueCat secret key to copy your catalog, SDK keys, customers and purchase history. Point App Store and Google Play notifications at FullRevenue, which forwards each one to RevenueCat so both systems stay current. Then ship the one-line proxy change. Current access is imported, so no subscriber loses access on switch day."
+    },
+    {
+      "q": "Is there an open-source RevenueCat alternative?",
+      "a": "Yes. FullRevenue is an open-source (AGPL-3.0) backend for in-app purchases and subscriptions that implements the API the RevenueCat SDKs call. You keep the RevenueCat SDK in your app, point it at FullRevenue with one line (the SDK&#39;s proxy URL), and keep your purchase code, offerings and customers. FullRevenue Cloud Pro is free until your apps make $10,000 a month, then 0.5% of revenue above that, never more than $999 a month."
+    },
+    {
+      "q": "How is FullRevenue tested?",
+      "a": "A real App Store sandbox purchase has run end to end on an iPhone, from Apple&#39;s purchase sheet to the webhook. The FullRevenue web, Flutter web and React Native web SDKs, installed from their registries, bought Test Store subscriptions against FullRevenue, and the unmodified RevenueCat iOS and Android SDKs pass a Test Store purchase on a simulator and an emulator. Webhooks are delivered live to 23 example backends. Moving from RevenueCat, you can run both side by side, because FullRevenue forwards every store notification to RevenueCat."
+    },
+    {
+      "q": "Is FullRevenue affiliated with RevenueCat?",
+      "a": "No. FullRevenue is an independent project. It is not affiliated with, endorsed by or sponsored by RevenueCat, Inc. The name RevenueCat is used only to describe compatibility with RevenueCat&#39;s MIT-licensed SDKs."
+    }
+  ]
+}

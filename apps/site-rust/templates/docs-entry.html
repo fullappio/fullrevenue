@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+
+{#- /docs: the docs hub. Its section list is authored in content/docs/_index.md; the frame is the native Docs layout. -#}
+{% block jsonld %}{% set cp = load_data(path="data/content_pages.json") %}{% set page = cp.pages | get(key="docs") %}<script type="application/ld+json">{{ page.jsonld | safe }}</script>{% endblock %}
+
+{% block page_css %}{% include "partials/docs-css.html" %}{% endblock %}
+
+{% block head_extra %}<link rel="alternate" type="text/markdown" href="/docs.md" title="This page as Markdown">{% endblock %}
+
+{% block content %}{% include "partials/docs-frame.html" %}{% endblock %}

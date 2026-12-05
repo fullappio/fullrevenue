@@ -1,0 +1,102 @@
+{#
+  The docs/blog frame from apps/site/src/layouts/Docs.astro: section nav (drawer on phones), breadcrumbs, the page,
+  the on-page table of contents for headings 2 and 3, previous/next, the Cloud card and the search dialog.
+  Content comes from Markdown (section.content); the sidebar and prev/next from data/docs_nav.json.
+#}
+{% set nav = load_data(path="data/docs_nav.json") %}
+{% set is_blog = section.extra.active_nav == "/blog" %}
+{% if not is_blog %}
+{% set here = nav.pages | get(key=section.extra.path) %}
+{% set pn = nav.prev_next | get(key=section.extra.path) %}
+{% endif %}
+{% set blog = load_data(path="data/blog_meta.json") %}
+{% if is_blog %}
+{% set post = blog.posts | get(key=section.extra.slug) %}
+{% endif %}
+<div class="docs{% if is_blog %} no-nav{% endif %}">
+  {% if not is_blog %}
+  <aside class="dnav" id="docs-nav" aria-label="Docs">
+    <div class="dnav-in">
+      <button type="button" class="search-btn" data-search-open aria-label="Search the docs"><span>Search docs</span><kbd>⌘K</kbd></button>
+      <a class="dnav-home" href="/docs"{% if section.extra.path == "/docs" %} aria-current="page"{% endif %}>Docs home</a>
+      {% for s in nav.sections %}
+      {% set_global open = false %}
+      {% if section.extra.path == s.href %}{% set_global open = true %}{% endif %}
+      {% for i in s.items %}{% if i.href == section.extra.path %}{% set_global open = true %}{% endif %}{% endfor %}
+      {% if section.extra.path == "/docs" %}{% set_global open = true %}{% endif %}
+      <details class="dsec"{% if open %} open{% endif %}>
+        <summary><span>{{ s.title }}</span></summary>
+        <ul>
+          {% for i in s.items %}<li><a href="{{ i.href }}"{% if i.href == section.extra.path %} aria-current="page"{% endif %}>{{ i.label }}</a></li>{% endfor %}
+        </ul>
+      </details>
+      {% endfor %}
+      <div class="dnav-foot">
+        <a href="/blog">Blog</a>
+        <a href="/llms.txt">llms.txt</a>
+        <a href="https://github.com/fullappio/fullrevenue" rel="noopener">Docs on GitHub</a>
+      </div>
+    </div>
+  </aside>
+  {% endif %}
+  <div class="dmain">
+    <div class="dbar">
+      {% if not is_blog %}<button type="button" class="dbar-btn" data-nav-toggle aria-controls="docs-nav" aria-expanded="false">Menu</button>{% endif %}
+      <button type="button" class="dbar-btn dbar-search" data-search-open aria-label="Search the docs">Search</button>
+    </div>
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span aria-hidden="true">/</span>
+      {% if is_blog %}
+      <a href="/blog">Blog</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{{ post.title }}</span>
+      {% elif section.extra.path == "/docs" %}
+      <span aria-current="page">Docs</span>
+      {% else %}
+      <a href="/docs">Docs</a>
+      <span aria-hidden="true">/</span>
+      {% if not here.is_index %}<a href="{{ here.section_href }}">{{ here.section }}</a>
+      <span aria-hidden="true">/</span>{% endif %}
+      <span aria-current="page">{{ here.label }}</span>
+      {% endif %}
+    </nav>
+    <article class="dbody" data-pagefind-body data-pagefind-meta="section:{% if is_blog %}Blog{% else %}{{ here.section }}{% endif %}">
+      {{ section.content | safe }}
+    </article>
+    <div class="dmeta" data-pagefind-ignore>
+      {% if is_blog %}
+      <a href="https://github.com/fullappio/fullrevenue{{ section.extra.slug }}.md" rel="noopener">Edit this post on GitHub <span class="arrow">↗</span></a>
+      <a href="{{ section.extra.path }}.md">View as Markdown</a>
+      <span class="tiny">Published <time datetime="{{ post.published }}">{{ post.published_text }}</time></span>
+      {% elif section.extra.path == "/docs" %}
+      <a href="/docs.md">View as Markdown</a>
+      {% else %}
+      <a href="{{ here.edit }}" rel="noopener">{% if here.section_key == "api" %}Edit the OpenAPI source on GitHub{% else %}Edit this page on GitHub{% endif %} <span class="arrow">↗</span></a>
+      <a href="{{ section.extra.path }}.md">View as Markdown</a>
+      {% if section.extra.modified %}<span class="tiny">Last updated <time datetime="{{ section.extra.modified }}">{{ section.extra.modified | date(format="%B %-d, %Y") }}</time></span>{% endif %}
+      {% endif %}
+    </div>
+    {% if is_blog %}
+    {% if post.newer or post.older %}
+    <nav class="pn" aria-label="Previous and next pages" data-pagefind-ignore>
+      {% if post.newer %}<a class="pn-l" href="{{ post.newer.href }}" rel="prev"><span class="label">Newer post</span><span class="pn-t">{{ post.newer.label }}</span></a>{% else %}<span></span>{% endif %}
+      {% if post.older %}<a class="pn-r" href="{{ post.older.href }}" rel="next"><span class="label">Older post</span><span class="pn-t">{{ post.older.label }}</span></a>{% else %}<span></span>{% endif %}
+    </nav>
+    {% endif %}
+    {% elif pn.prev or pn.next %}
+    <nav class="pn" aria-label="Previous and next pages" data-pagefind-ignore>
+      {% if pn.prev %}<a class="pn-l" href="{{ pn.prev.href }}" rel="prev"><span class="label">Previous</span><span class="pn-t">{{ pn.prev.label }}</span></a>{% else %}<span></span>{% endif %}
+      {% if pn.next %}<a class="pn-r" href="{{ pn.next.href }}" rel="next"><span class="label">Next</span><span class="pn-t">{{ pn.next.label }}</span></a>{% else %}<span></span>{% endif %}
+    </nav>
+    {% endif %}
+    <aside class="dcloud" aria-label="FullRevenue Cloud" data-pagefind-ignore>
+      <p class="small"><strong>Run this on FullRevenue Cloud.</strong> <span class="muted">Free until your apps make $10,000 a month.</span></p>
+      <a class="btn sm" href="https://up.vocostar.com/signup">Start for free</a>
+    </aside>
+  </div>
+  <nav class="dtoc" aria-label="On this page">
+    {% include "partials/docs-toc.html" %}
+  </nav>
+</div>
+{% include "partials/docs-search.html" %}

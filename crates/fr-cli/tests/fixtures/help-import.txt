@@ -1,0 +1,31 @@
+Verify an export archive (and, later, load it into a server)
+
+Usage: fullrevenue-cli import [OPTIONS] [COMMAND]
+
+Commands:
+  verify  Compare access per customer between RevenueCat and FullRevenue (needs HTTP; not ported)
+  plan    Print the cutover steps for a project (needs HTTP; not ported)
+  help    Print this message or the help of the given subcommand(s)
+
+Options:
+      --from <ARCHIVE>             An archive written by `fullrevenue-cli export`, as .tar or .tar.gz
+      --from-revenuecat            Import from RevenueCat's API (needs the HTTP clients; not ported)
+      --passphrase [<PASSPHRASE>]  The export passphrase, for an archive with encrypted secrets (or FULLREVENUE_EXPORT_PASSPHRASE)
+      --dry-run                    Read and verify the archive, then print the plan; write nothing to a database
+      --state <FILE>               State file for resuming (default: ./fullrevenue-import-<project id>.json)
+      --restart                    Ignore the state file and start over
+      --json                       Print the report as JSON
+      --ids <FILE>                 Import only these customers: the report from `import verify --json`, a JSON id array, or one id per line
+      --rc-key <KEY>               RevenueCat secret API key (v2, sk_... or atk_...)
+      --rc-project <ID>            RevenueCat project id (proj...)
+      --rc-url <URL>               Another RevenueCat API host (tests, proxies)
+      --to <URL>                   The FullRevenue server to import into
+      --to-key <KEY>               A FullRevenue secret key for the target project
+      --to-project <ID>            The FullRevenue project id (default: the key's project)
+      --concurrency <N>            Customers fetched in parallel (default 4; RevenueCat allows 480 requests a minute)
+      --limit <N>                  Import only the first N customers (a trial run)
+      --page-size <N>              Customers per page and per import call (default 50, at most 100)
+      --google-tokens <CSV>        Google purchase tokens: a CSV with purchase_token and order_id, or app_user_id and product_id
+      --no-public-keys             Keep FullRevenue's own SDK keys instead of RevenueCat's
+      --emit-events                Record lifecycle events and send webhooks for imported purchases (default: none)
+  -h, --help                       Print help

@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block jsonld %}<script type="application/ld+json">{% include "partials/jsonld-open-source-revenuecat.html" %}</script>{% endblock %}
+
+{% block page_css %}{% include "partials/open-source-css.html" %}{% endblock %}
+
+{% block content %}
+{% set page = load_data(path="data/open-source.json") %}
+{% set crumb_name = "Open-source RevenueCat alternatives" %}{% include "partials/breadcrumbs.html" %}
+
+  <div class="wrap" data-astro-cid-6stuict2>
+    <header class="page-head">{{ page.head | safe }}</header>
+  </div>
+
+{% for s in page.sections %}  <section class="section" id="{{ s.id }}" data-astro-cid-d2k72spg>{{ s.html | safe }}</section>
+{% endfor %}
+  <section class="section" id="faq" data-astro-cid-6stuict2>
+    <div class="wrap" data-astro-cid-6stuict2>
+      <div class="head" data-astro-cid-6stuict2>
+        <p class="label" data-astro-cid-6stuict2>FAQ</p>
+        <h2 class="h2 sm" data-astro-cid-6stuict2>Open-source RevenueCat alternatives: questions people ask</h2>
+      </div>
+      <div class="faq">
+{% for f in page.faq %}        <details{% if loop.index0 == 0 %} open{% endif %}>
+          <summary>{{ f.q | safe }}</summary>
+          <p class="answer">{{ f.a | safe }}</p>
+        </details>
+{% endfor %}      </div>
+    </div>
+  </section>
+
+  <section class="section" id="related" data-astro-cid-45ssvnq2>
+    <div class="wrap" data-astro-cid-45ssvnq2>
+      <div class="head" data-astro-cid-45ssvnq2>
+        <p class="label" data-astro-cid-45ssvnq2>Keep reading</p>
+        <h2 class="h2 sm" data-astro-cid-45ssvnq2>Related</h2>
+      </div>
+      <div class="grid" data-astro-cid-45ssvnq2>
+        <div class="gi cols-3" data-astro-cid-45ssvnq2>
+{% for c in page.related %}          <a class="cell card" href="{{ c.href }}" data-astro-cid-45ssvnq2>{{ c.inner | safe }}</a>
+{% endfor %}        </div>
+      </div>
+    </div>
+  </section>
+
+  {% include "partials/cta-band.html" %}
+{% endblock %}

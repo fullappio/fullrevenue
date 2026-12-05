@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block jsonld %}{% set comparedata = load_data(path="data/compare_pages.json") %}{% set page = comparedata.pages | get(key=section.extra.slug) %}<script type="application/ld+json">{{ page.jsonld | safe }}</script>{% endblock %}
+
+{% block page_css %}{% include "partials/feature-css.html" %}{% include "partials/compare-detail-css.html" %}{% endblock %}
+
+{% block content %}
+{% set comparedata = load_data(path="data/compare_pages.json") %}
+{% set page = comparedata.pages | get(key=section.extra.slug) %}
+{% set crumb_parent = "Compare" %}
+{% set crumb_parent_href = "/compare" %}
+{% set crumb_name = page.name %}
+{% include "partials/breadcrumbs-2.html" %}
+
+{{ page.head | safe }}
+{% for s in page.sections %}{{ s | safe }}
+{% endfor %}
+{{ page.cta | safe }}
+{% endblock %}

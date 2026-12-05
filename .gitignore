@@ -1,0 +1,25 @@
+node_modules/
+.env*.local
+.env
+.dev.vars
+.DS_Store
+.wrangler/
+.cloudflare/
+.data/
+
+# Importer state files (fullrevenue-cli import)
+fullrevenue-import-*.json
+
+# Rust build outputs
+/target/
+/apps/dashboard-rust/target/
+/apps/dashboard-rust/dist/
+/apps/site-rust/public/
+/crates/fr-api-worker/build/
+/crates/fr-email-spike/build/
+/crates/fr-api-worker/wrangler.local.toml
+
+# Generated for the Cloudflare deploy (real ids)
+crates/fr-api-worker/wrangler.deploy*.toml
+
+.claude/

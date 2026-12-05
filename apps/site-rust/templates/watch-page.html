@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block jsonld %}{% set watch = load_data(path="data/watch_pages.json") %}{% set page = watch.pages | get(key=section.extra.slug) %}<script type="application/ld+json">{{ page.jsonld | safe }}</script>{% endblock %}
+
+{% block page_css %}{% include "partials/feature-css.html" %}{% include "partials/watch-css.html" %}{% endblock %}
+
+{% block content %}
+{% set watch = load_data(path="data/watch_pages.json") %}
+{% set page = watch.pages | get(key=section.extra.slug) %}
+{{ page.main | safe }}
+{% endblock %}
+
+{% block scripts %}{% set watch = load_data(path="data/watch_pages.json") %}{% set page = watch.pages | get(key=section.extra.slug) %}{% for s in page.scripts %}{{ s | safe }}
+{% endfor %}{% endblock %}

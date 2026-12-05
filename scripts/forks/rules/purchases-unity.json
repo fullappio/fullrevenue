@@ -1,0 +1,110 @@
+{
+  "repo": "purchases-unity",
+  "upstream": "https://github.com/RevenueCat/purchases-unity",
+  "publishes": ["OpenUPM com.fullrevenue.purchases-unity (C# namespaces and assembly names unchanged); OpenUPM builds tags upm/<version>, so each release also gets that tag on the <version>-fullrevenue commit. The UI package depends on the core through file:../RevenueCat and is installed from git, as upstream", "Purchases.unitypackage on GitHub releases"],
+  "rules": [
+    { "type": "delete", "files": [".github/workflows/lock.yml"], "note": "RevenueCat housekeeping: dessant/lock-threads v2 rejects GitHub's current 100+ character tokens, so the daily run failed in every fork" },
+    {
+      "type": "context7",
+      "file": "context7.json",
+      "title": "FullRevenue Unity SDK",
+      "description": "FullRevenue's MIT fork of RevenueCat's Unity SDK, pointed at FullRevenue, the open-source RevenueCat alternative for in-app purchases and subscriptions.",
+      "excludeFolders": [
+        ".circleci",
+        ".github",
+        "fastlane",
+        ".fullrevenue",
+        "scripts",
+        "IntegrationTests",
+        "Subtester",
+        "e2e-tests"
+      ],
+      "excludeFiles": [
+        "CHANGELOG.md",
+        "CHANGELOG.latest.md",
+        "CHANGELOG-LATEST.md"
+      ],
+      "rules": [
+        "Install with `openupm add com.fullrevenue.purchases-unity`, or from the git URL https://github.com/fullrevenue/purchases-unity.git?path=RevenueCat in the Unity Package Manager.",
+        "C# namespaces and assembly names are unchanged, so `using RevenueCat;` keeps working.",
+        "FullRevenue ({{apiHost}}) is the default API host. For a self-hosted server, fill the Purchases component's Proxy URL field.",
+        "Pass the app's public key from the FullRevenue dashboard to `Purchases.PurchasesConfiguration.Builder.Init`: appl_ for iOS and goog_ for Android."
+      ]
+    },
+    { "type": "replace", "files": ["RevenueCat/Plugins/Editor/*.xml", "RevenueCatUI/Plugins/Editor/*.xml"], "find": "spec=\"com.revenuecat.purchases:purchases-hybrid-common", "replace": "spec=\"{{mavenGroup}}:purchases-hybrid-common" },
+    { "type": "replace", "files": ["RevenueCat/Plugins/Editor/*.xml", "RevenueCatUI/Plugins/Editor/*.xml"], "regex": true, "find": "<remoteSwiftPackage url=\"https://github\\.com/RevenueCat/purchases-hybrid-common\\.git\" version=\"([0-9][^\"-]*)\">", "replace": "<remoteSwiftPackage url=\"https://github.com/{{org}}/purchases-hybrid-common.git\" version=\"$1{{gitTagSuffix}}\">", "done": "https://github.com/{{org}}/purchases-hybrid-common.git" },
+    { "type": "replace", "files": ["RevenueCat/Plugins/Editor/*.xml", "RevenueCatUI/Plugins/Editor/*.xml"], "find": "replacesPod=\"PurchasesHybridCommon", "replace": "replacesPod=\"FullRevenuePurchasesHybridCommon" },
+    { "type": "replace", "files": ["RevenueCat/Plugins/Editor/*.xml", "RevenueCatUI/Plugins/Editor/*.xml"], "find": "<iosPod name=\"PurchasesHybridCommon", "replace": "<iosPod name=\"FullRevenuePurchasesHybridCommon" },
+    { "type": "replace", "files": ["RevenueCatUI/Plugins/Android/RevenueCatUI.androidlib/build.gradle"], "find": "'com.revenuecat.purchases:purchases-hybrid-common", "replace": "'{{mavenGroup}}:purchases-hybrid-common" },
+
+    { "type": "json", "file": "RevenueCat/package.json", "set": {
+      "/name": "com.fullrevenue.purchases-unity",
+      "/displayName": "Purchases SDK for Unity (FullRevenue fork of RevenueCat's MIT SDK)",
+      "/documentationUrl": "{{homepage}}/docs",
+      "/changelogUrl": "https://github.com/{{org}}/purchases-unity/blob/main/CHANGELOG.md",
+      "/licensesUrl": "https://github.com/{{org}}/purchases-unity/blob/main/LICENSE",
+      "/repoUrl": "https://github.com/{{org}}/purchases-unity",
+      "/author": { "name": "FullRevenue", "url": "{{homepage}}" }
+    } },
+    { "type": "json", "file": "RevenueCatUI/package.json", "set": {
+      "/name": "com.fullrevenue.purchases-ui-unity",
+      "/displayName": "Purchases UI SDK for Unity (FullRevenue fork of RevenueCat's MIT SDK)",
+      "/description": "Unity UI components for paywalls and customer center. Supports iOS and Android. {{disclaimer}}",
+      "/documentationUrl": "{{homepage}}/docs",
+      "/changelogUrl": "https://github.com/{{org}}/purchases-unity/blob/main/CHANGELOG.md",
+      "/licensesUrl": "https://github.com/{{org}}/purchases-unity/blob/main/LICENSE",
+      "/repoUrl": "https://github.com/{{org}}/purchases-unity",
+      "/author": { "name": "FullRevenue", "url": "{{homepage}}" },
+      "/dependencies": { "com.fullrevenue.purchases-unity": "file:../RevenueCat" }
+    } },
+    { "type": "replace", "files": ["RevenueCat/package.json"], "find": "\"description\": \"Unity in-app purchases and subscriptions made easy. Supports iOS and Android.\"", "replace": "\"description\": \"Unity in-app purchases and subscriptions made easy. Supports iOS and Android. {{disclaimer}}\"" },
+
+    { "type": "license", "files": ["LICENSE", "RevenueCat/LICENSE.md"] },
+    {
+      "type": "readme",
+      "file": "README.md",
+      "title": "FullRevenue Unity SDK",
+      "upstreamPackage": "purchases-unity",
+      "docs": "{{docsUrl}}",
+      "badges": [
+        {
+          "alt": "OpenUPM",
+          "image": "https://img.shields.io/npm/v/com.fullrevenue.purchases-unity?registry_uri=https://package.openupm.com&label=OpenUPM",
+          "link": "https://openupm.com/packages/com.fullrevenue.purchases-unity/"
+        }
+      ],
+      "install": [
+        "```sh",
+        "openupm add com.fullrevenue.purchases-unity",
+        "```",
+        "Or **Window > Package Manager > + > Add package from git URL**:",
+        "```",
+        "https://github.com/{{org}}/{{repo}}.git?path=RevenueCat#{{version}}{{gitTagSuffix}}",
+        "```",
+        "C# namespaces and assembly names are unchanged, so `using RevenueCat;` keeps working. The External Dependency Manager pulls the native side: the `FullRevenuePurchasesHybridCommon` pod and `{{mavenGroup}}:purchases-hybrid-common`."
+      ],
+      "configure": {
+        "lang": "csharp",
+        "code": [
+          "// On the Purchases component tick \"Use Runtime Setup\". Self-hosted server only: FullRevenue ({{apiHost}}) is the default.",
+          "// For a self-hosted server, fill the component's Proxy URL field. Then, in a script that runs after Purchases.Start():",
+          "var purchases = GetComponent<Purchases>();",
+          "purchases.Configure(Purchases.PurchasesConfiguration.Builder.Init(\"appl_...\").Build());   // the app's public key from the FullRevenue dashboard"
+        ]
+      }
+    }
+  ],
+  "version": {"file": "RevenueCat/package.json", "regex": "^  \"version\": \"([^\"]+)\""},
+  "pins": [
+    {"dep": "purchases-hybrid-common", "follow": "fork", "files": ["RevenueCat/Plugins/Editor/*.xml", "RevenueCatUI/Plugins/Editor/*.xml"], "find": "spec=\"{{mavenGroup}}:purchases-hybrid-common(?:-ui)?:\\[([^\\]]+)\\]\""},
+    {"dep": "purchases-hybrid-common", "follow": "fork", "files": ["RevenueCat/Plugins/Editor/*.xml", "RevenueCatUI/Plugins/Editor/*.xml"], "find": "github\\.com/{{org}}/purchases-hybrid-common\\.git\" version=\"([^\"]+?){{gitTagSuffix}}\""},
+    {"dep": "purchases-hybrid-common", "follow": "fork", "files": ["RevenueCat/Plugins/Editor/*.xml", "RevenueCatUI/Plugins/Editor/*.xml"], "find": "<iosPod name=\"FullRevenuePurchasesHybridCommon(?:UI)?\" version=\"(?:~> )?([^\"]+)\""},
+    {"dep": "purchases-hybrid-common", "follow": "fork", "files": ["RevenueCatUI/Plugins/Android/RevenueCatUI.androidlib/build.gradle"], "find": "'{{mavenGroup}}:purchases-hybrid-common(?:-ui)?:([^']+)'"}
+  ],
+  "scanExclude": ["Subtester/**", "IntegrationTests/**", "e2e-tests/**"],
+  "checks": [
+    { "name": "EDM4U XML well-formed", "run": "for f in RevenueCat/Plugins/Editor/RevenueCatDependencies.xml RevenueCatUI/Plugins/Editor/RevenueCatUIDependencies.xml; do xmllint --noout \"$f\" && echo \"$f ok\" || exit 1; done" },
+    { "name": "UPM package.json valid", "run": "node -e 'for (const f of [\"RevenueCat/package.json\",\"RevenueCatUI/package.json\"]) { const p=JSON.parse(require(\"fs\").readFileSync(f)); console.log(f,p.name,p.version,JSON.stringify(p.dependencies)) }'" },
+    { "name": "Unity build", "run": "echo 'SKIPPED: needs the Unity editor.'" }
+  ]
+}

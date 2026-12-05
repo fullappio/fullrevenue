@@ -1,0 +1,1662 @@
+{
+  "production_all": {
+    "object": "experiment_results",
+    "experiment_id": "exp_results",
+    "environment": "production",
+    "currency": "USD",
+    "computed_at": 1788264000000,
+    "primary_metric": "initial_conversion_rate",
+    "secondary_metrics": [
+      "conversion_to_paying"
+    ],
+    "control_variant_id": "a",
+    "filters": {
+      "platform": null,
+      "country": null,
+      "paywall": "all"
+    },
+    "filter_options": {
+      "platforms": [
+        "android",
+        "iOS"
+      ],
+      "countries": [
+        "DE",
+        "US"
+      ]
+    },
+    "sample": null,
+    "metrics": [
+      {
+        "id": "initial_conversion_rate",
+        "display_name": "Initial conversion rate",
+        "kind": "rate",
+        "unit": "%",
+        "better": "higher",
+        "description": "Customers who started a trial, a subscription or bought anything, divided by customers."
+      },
+      {
+        "id": "initial_conversions",
+        "display_name": "Initial conversions",
+        "kind": "count",
+        "unit": "#",
+        "better": "higher",
+        "description": "Customers who started a trial, a subscription or bought anything after joining."
+      },
+      {
+        "id": "trials_started",
+        "display_name": "Trials started",
+        "kind": "count",
+        "unit": "#",
+        "better": "higher",
+        "description": "Free trials started after joining."
+      },
+      {
+        "id": "trials_completed",
+        "display_name": "Trials completed",
+        "kind": "count",
+        "unit": "#",
+        "better": "higher",
+        "description": "Trials that ended or turned into a paid subscription."
+      },
+      {
+        "id": "trials_converted",
+        "display_name": "Trials converted",
+        "kind": "count",
+        "unit": "#",
+        "better": "higher",
+        "description": "Trials followed by a paid period, also through a product change."
+      },
+      {
+        "id": "trial_conversion_rate",
+        "display_name": "Trial conversion rate",
+        "kind": "rate",
+        "unit": "%",
+        "better": "higher",
+        "description": "Trials converted divided by trials completed."
+      },
+      {
+        "id": "paid_customers",
+        "display_name": "Paid customers",
+        "kind": "count",
+        "unit": "#",
+        "better": "higher",
+        "description": "Customers who paid at least once (trials excluded)."
+      },
+      {
+        "id": "conversion_to_paying",
+        "display_name": "Conversion to paying",
+        "kind": "rate",
+        "unit": "%",
+        "better": "higher",
+        "description": "Paid customers divided by customers."
+      },
+      {
+        "id": "active_subscribers",
+        "display_name": "Active subscribers",
+        "kind": "count",
+        "unit": "#",
+        "better": "higher",
+        "description": "Customers with a paid subscription active now."
+      },
+      {
+        "id": "churned_subscribers",
+        "display_name": "Churned subscribers",
+        "kind": "count",
+        "unit": "#",
+        "better": "lower",
+        "description": "Customers who had a paid subscription and have none active now."
+      },
+      {
+        "id": "refunded_customers",
+        "display_name": "Refunded customers",
+        "kind": "count",
+        "unit": "#",
+        "better": "lower",
+        "description": "Customers with at least one refund."
+      },
+      {
+        "id": "refund_rate",
+        "display_name": "Refund rate",
+        "kind": "rate",
+        "unit": "%",
+        "better": "lower",
+        "description": "Refunded customers divided by paid customers."
+      },
+      {
+        "id": "realized_ltv",
+        "display_name": "Realized LTV",
+        "kind": "total",
+        "unit": "$",
+        "better": "higher",
+        "description": "Revenue so far, net of refunds, in USD."
+      },
+      {
+        "id": "realized_ltv_per_customer",
+        "display_name": "Realized LTV per customer",
+        "kind": "mean",
+        "unit": "$",
+        "better": "higher",
+        "description": "Revenue so far divided by customers."
+      },
+      {
+        "id": "realized_ltv_per_paying_customer",
+        "display_name": "Realized LTV per paying customer",
+        "kind": "mean",
+        "unit": "$",
+        "better": "higher",
+        "description": "Revenue so far divided by paid customers."
+      },
+      {
+        "id": "mrr",
+        "display_name": "MRR",
+        "kind": "total",
+        "unit": "$",
+        "better": "higher",
+        "description": "Monthly value of the paid subscriptions active now."
+      },
+      {
+        "id": "mrr_per_customer",
+        "display_name": "MRR per customer",
+        "kind": "mean",
+        "unit": "$",
+        "better": "higher",
+        "description": "MRR divided by customers."
+      },
+      {
+        "id": "mrr_per_paying_customer",
+        "display_name": "MRR per paying customer",
+        "kind": "mean",
+        "unit": "$",
+        "better": "higher",
+        "description": "MRR divided by paid customers."
+      }
+    ],
+    "variants": {
+      "object": "list",
+      "items": [
+        {
+          "id": "a",
+          "name": "Control",
+          "offering_id": "ofr_exp_default",
+          "customers": 2,
+          "paywall_viewers": 0,
+          "metrics": {
+            "initial_conversion_rate": {
+              "value": 1,
+              "numerator": 2,
+              "denominator": 2,
+              "lower": 0.34238,
+              "upper": 1
+            },
+            "initial_conversions": {
+              "value": 2
+            },
+            "trials_started": {
+              "value": 0
+            },
+            "trials_completed": {
+              "value": 0
+            },
+            "trials_converted": {
+              "value": 0
+            },
+            "trial_conversion_rate": {
+              "value": null,
+              "numerator": 0,
+              "denominator": 0,
+              "lower": null,
+              "upper": null
+            },
+            "paid_customers": {
+              "value": 2
+            },
+            "conversion_to_paying": {
+              "value": 1,
+              "numerator": 2,
+              "denominator": 2,
+              "lower": 0.34238,
+              "upper": 1
+            },
+            "active_subscribers": {
+              "value": 1
+            },
+            "churned_subscribers": {
+              "value": 0
+            },
+            "refunded_customers": {
+              "value": 1
+            },
+            "refund_rate": {
+              "value": 0.5,
+              "numerator": 1,
+              "denominator": 2,
+              "lower": 0.094531,
+              "upper": 0.905469
+            },
+            "realized_ltv": {
+              "value": 4.99
+            },
+            "realized_ltv_per_customer": {
+              "value": 2.495,
+              "denominator": 2,
+              "lower": 0,
+              "upper": 7.3851
+            },
+            "realized_ltv_per_paying_customer": {
+              "value": 2.495,
+              "denominator": 2,
+              "lower": 0,
+              "upper": 7.3851
+            },
+            "mrr": {
+              "value": 4.99
+            },
+            "mrr_per_customer": {
+              "value": 2.495,
+              "denominator": 2,
+              "lower": 0,
+              "upper": 7.3851
+            },
+            "mrr_per_paying_customer": {
+              "value": 2.495,
+              "denominator": 2,
+              "lower": 0,
+              "upper": 7.3851
+            }
+          },
+          "conversions": 2,
+          "conversion_rate": 1,
+          "trials": 0,
+          "paying_customers": 2,
+          "revenue": 4.99,
+          "revenue_per_customer": 2.5
+        },
+        {
+          "id": "b",
+          "name": "Treatment",
+          "offering_id": "ofr_exp_premium",
+          "customers": 2,
+          "paywall_viewers": 2,
+          "metrics": {
+            "initial_conversion_rate": {
+              "value": 1,
+              "numerator": 2,
+              "denominator": 2,
+              "lower": 0.34238,
+              "upper": 1,
+              "lift": 0,
+              "lift_lower": -0.511139,
+              "lift_upper": 1.045572,
+              "chance_to_beat_control": 0.5
+            },
+            "initial_conversions": {
+              "value": 2
+            },
+            "trials_started": {
+              "value": 0
+            },
+            "trials_completed": {
+              "value": 0
+            },
+            "trials_converted": {
+              "value": 0
+            },
+            "trial_conversion_rate": {
+              "value": null,
+              "numerator": 0,
+              "denominator": 0,
+              "lower": null,
+              "upper": null,
+              "lift": null,
+              "lift_lower": null,
+              "lift_upper": null,
+              "chance_to_beat_control": null
+            },
+            "paid_customers": {
+              "value": 2
+            },
+            "conversion_to_paying": {
+              "value": 1,
+              "numerator": 2,
+              "denominator": 2,
+              "lower": 0.34238,
+              "upper": 1,
+              "lift": 0,
+              "lift_lower": -0.511139,
+              "lift_upper": 1.045572,
+              "chance_to_beat_control": 0.5
+            },
+            "active_subscribers": {
+              "value": 0
+            },
+            "churned_subscribers": {
+              "value": 1
+            },
+            "refunded_customers": {
+              "value": 0
+            },
+            "refund_rate": {
+              "value": 0,
+              "numerator": 0,
+              "denominator": 2,
+              "lower": 0,
+              "upper": 0.65762,
+              "lift": -1,
+              "lift_lower": -1,
+              "lift_upper": 4.329169,
+              "chance_to_beat_control": 0.8
+            },
+            "realized_ltv": {
+              "value": 9.98
+            },
+            "realized_ltv_per_customer": {
+              "value": 4.99,
+              "denominator": 2,
+              "lower": 4.99,
+              "upper": 4.99,
+              "lift": 1,
+              "lift_lower": -0.718273,
+              "lift_upper": 13.198143,
+              "chance_to_beat_control": 0.8413
+            },
+            "realized_ltv_per_paying_customer": {
+              "value": 4.99,
+              "denominator": 2,
+              "lower": 4.99,
+              "upper": 4.99,
+              "lift": 1,
+              "lift_lower": -0.718273,
+              "lift_upper": 13.198143,
+              "chance_to_beat_control": 0.8413
+            },
+            "mrr": {
+              "value": 0
+            },
+            "mrr_per_customer": {
+              "value": 0,
+              "denominator": 2,
+              "lower": 0,
+              "upper": 0,
+              "lift": -1,
+              "lift_lower": null,
+              "lift_upper": null,
+              "chance_to_beat_control": 0.1587
+            },
+            "mrr_per_paying_customer": {
+              "value": 0,
+              "denominator": 2,
+              "lower": 0,
+              "upper": 0,
+              "lift": -1,
+              "lift_lower": null,
+              "lift_upper": null,
+              "chance_to_beat_control": 0.1587
+            }
+          },
+          "conversions": 2,
+          "conversion_rate": 1,
+          "trials": 0,
+          "paying_customers": 2,
+          "revenue": 9.98,
+          "revenue_per_customer": 4.99
+        }
+      ],
+      "next_page": null,
+      "url": "/v2/projects/proj_exp/experiments/exp_results/results"
+    },
+    "guidance": {
+      "enough_data": false,
+      "min_customers": 100,
+      "min_events": 10,
+      "customers_needed_per_variant": null,
+      "leader": {
+        "variant_id": "b",
+        "chance_to_beat_control": 0.5
+      },
+      "message": "Too early to call: each variant needs at least 100 customers and 10 conversions for Initial conversion rate."
+    },
+    "series": {
+      "days": [
+        1787616000000,
+        1787702400000,
+        1787788800000,
+        1787875200000,
+        1787961600000,
+        1788048000000,
+        1788134400000,
+        1788220800000
+      ],
+      "values": {
+        "initial_conversion_rate": {
+          "a": [
+            null,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "b": [
+            null,
+            null,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "initial_conversions": {
+          "a": [
+            0,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "b": [
+            0,
+            0,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        },
+        "trials_started": {
+          "a": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "b": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "trials_completed": {
+          "a": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "b": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "trials_converted": {
+          "a": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "b": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "trial_conversion_rate": {
+          "a": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "b": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "paid_customers": {
+          "a": [
+            0,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "b": [
+            0,
+            0,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        },
+        "conversion_to_paying": {
+          "a": [
+            null,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "b": [
+            null,
+            null,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "active_subscribers": {
+          "a": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "b": [
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        "churned_subscribers": {
+          "a": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "b": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        "refunded_customers": {
+          "a": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ],
+          "b": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "refund_rate": {
+          "a": [
+            null,
+            0,
+            0,
+            0,
+            0,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "b": [
+            null,
+            null,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "realized_ltv": {
+          "a": [
+            0,
+            14.98,
+            14.98,
+            14.98,
+            14.98,
+            4.99,
+            4.99,
+            4.99
+          ],
+          "b": [
+            0,
+            0,
+            9.98,
+            9.98,
+            9.98,
+            9.98,
+            9.98,
+            9.98
+          ]
+        },
+        "realized_ltv_per_customer": {
+          "a": [
+            null,
+            7.49,
+            7.49,
+            7.49,
+            7.49,
+            2.495,
+            2.495,
+            2.495
+          ],
+          "b": [
+            null,
+            null,
+            4.99,
+            4.99,
+            4.99,
+            4.99,
+            4.99,
+            4.99
+          ]
+        },
+        "realized_ltv_per_paying_customer": {
+          "a": [
+            null,
+            7.49,
+            7.49,
+            7.49,
+            7.49,
+            2.495,
+            2.495,
+            2.495
+          ],
+          "b": [
+            null,
+            null,
+            4.99,
+            4.99,
+            4.99,
+            4.99,
+            4.99,
+            4.99
+          ]
+        },
+        "mrr": {
+          "a": [
+            0,
+            4.99,
+            4.99,
+            4.99,
+            4.99,
+            4.99,
+            4.99,
+            4.99
+          ],
+          "b": [
+            0,
+            0,
+            4.99,
+            4.99,
+            4.99,
+            0,
+            0,
+            0
+          ]
+        },
+        "mrr_per_customer": {
+          "a": [
+            null,
+            2.495,
+            2.495,
+            2.495,
+            2.495,
+            2.495,
+            2.495,
+            2.495
+          ],
+          "b": [
+            null,
+            null,
+            2.495,
+            2.495,
+            2.495,
+            0,
+            0,
+            0
+          ]
+        },
+        "mrr_per_paying_customer": {
+          "a": [
+            null,
+            2.495,
+            2.495,
+            2.495,
+            2.495,
+            2.495,
+            2.495,
+            2.495
+          ],
+          "b": [
+            null,
+            null,
+            2.495,
+            2.495,
+            2.495,
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "chance_b_beats_a": 0.5,
+    "enough_data": false
+  },
+  "sandbox_all": {
+    "object": "experiment_results",
+    "experiment_id": "exp_results",
+    "environment": "sandbox",
+    "currency": "USD",
+    "computed_at": 1788264000000,
+    "primary_metric": "initial_conversion_rate",
+    "secondary_metrics": [
+      "conversion_to_paying"
+    ],
+    "control_variant_id": "a",
+    "filters": {
+      "platform": null,
+      "country": null,
+      "paywall": "all"
+    },
+    "filter_options": {
+      "platforms": [
+        "android",
+        "iOS"
+      ],
+      "countries": [
+        "DE",
+        "US"
+      ]
+    },
+    "sample": null,
+    "metrics": [
+      {
+        "id": "initial_conversion_rate",
+        "display_name": "Initial conversion rate",
+        "kind": "rate",
+        "unit": "%",
+        "better": "higher",
+        "description": "Customers who started a trial, a subscription or bought anything, divided by customers."
+      },
+      {
+        "id": "initial_conversions",
+        "display_name": "Initial conversions",
+        "kind": "count",
+        "unit": "#",
+        "better": "higher",
+        "description": "Customers who started a trial, a subscription or bought anything after joining."
+      },
+      {
+        "id": "trials_started",
+        "display_name": "Trials started",
+        "kind": "count",
+        "unit": "#",
+        "better": "higher",
+        "description": "Free trials started after joining."
+      },
+      {
+        "id": "trials_completed",
+        "display_name": "Trials completed",
+        "kind": "count",
+        "unit": "#",
+        "better": "higher",
+        "description": "Trials that ended or turned into a paid subscription."
+      },
+      {
+        "id": "trials_converted",
+        "display_name": "Trials converted",
+        "kind": "count",
+        "unit": "#",
+        "better": "higher",
+        "description": "Trials followed by a paid period, also through a product change."
+      },
+      {
+        "id": "trial_conversion_rate",
+        "display_name": "Trial conversion rate",
+        "kind": "rate",
+        "unit": "%",
+        "better": "higher",
+        "description": "Trials converted divided by trials completed."
+      },
+      {
+        "id": "paid_customers",
+        "display_name": "Paid customers",
+        "kind": "count",
+        "unit": "#",
+        "better": "higher",
+        "description": "Customers who paid at least once (trials excluded)."
+      },
+      {
+        "id": "conversion_to_paying",
+        "display_name": "Conversion to paying",
+        "kind": "rate",
+        "unit": "%",
+        "better": "higher",
+        "description": "Paid customers divided by customers."
+      },
+      {
+        "id": "active_subscribers",
+        "display_name": "Active subscribers",
+        "kind": "count",
+        "unit": "#",
+        "better": "higher",
+        "description": "Customers with a paid subscription active now."
+      },
+      {
+        "id": "churned_subscribers",
+        "display_name": "Churned subscribers",
+        "kind": "count",
+        "unit": "#",
+        "better": "lower",
+        "description": "Customers who had a paid subscription and have none active now."
+      },
+      {
+        "id": "refunded_customers",
+        "display_name": "Refunded customers",
+        "kind": "count",
+        "unit": "#",
+        "better": "lower",
+        "description": "Customers with at least one refund."
+      },
+      {
+        "id": "refund_rate",
+        "display_name": "Refund rate",
+        "kind": "rate",
+        "unit": "%",
+        "better": "lower",
+        "description": "Refunded customers divided by paid customers."
+      },
+      {
+        "id": "realized_ltv",
+        "display_name": "Realized LTV",
+        "kind": "total",
+        "unit": "$",
+        "better": "higher",
+        "description": "Revenue so far, net of refunds, in USD."
+      },
+      {
+        "id": "realized_ltv_per_customer",
+        "display_name": "Realized LTV per customer",
+        "kind": "mean",
+        "unit": "$",
+        "better": "higher",
+        "description": "Revenue so far divided by customers."
+      },
+      {
+        "id": "realized_ltv_per_paying_customer",
+        "display_name": "Realized LTV per paying customer",
+        "kind": "mean",
+        "unit": "$",
+        "better": "higher",
+        "description": "Revenue so far divided by paid customers."
+      },
+      {
+        "id": "mrr",
+        "display_name": "MRR",
+        "kind": "total",
+        "unit": "$",
+        "better": "higher",
+        "description": "Monthly value of the paid subscriptions active now."
+      },
+      {
+        "id": "mrr_per_customer",
+        "display_name": "MRR per customer",
+        "kind": "mean",
+        "unit": "$",
+        "better": "higher",
+        "description": "MRR divided by customers."
+      },
+      {
+        "id": "mrr_per_paying_customer",
+        "display_name": "MRR per paying customer",
+        "kind": "mean",
+        "unit": "$",
+        "better": "higher",
+        "description": "MRR divided by paid customers."
+      }
+    ],
+    "variants": {
+      "object": "list",
+      "items": [
+        {
+          "id": "a",
+          "name": "Control",
+          "offering_id": "ofr_exp_default",
+          "customers": 3,
+          "paywall_viewers": 0,
+          "metrics": {
+            "initial_conversion_rate": {
+              "value": 0.333333,
+              "numerator": 1,
+              "denominator": 3,
+              "lower": 0.061492,
+              "upper": 0.79234
+            },
+            "initial_conversions": {
+              "value": 1
+            },
+            "trials_started": {
+              "value": 0
+            },
+            "trials_completed": {
+              "value": 0
+            },
+            "trials_converted": {
+              "value": 0
+            },
+            "trial_conversion_rate": {
+              "value": null,
+              "numerator": 0,
+              "denominator": 0,
+              "lower": null,
+              "upper": null
+            },
+            "paid_customers": {
+              "value": 1
+            },
+            "conversion_to_paying": {
+              "value": 0.333333,
+              "numerator": 1,
+              "denominator": 3,
+              "lower": 0.061492,
+              "upper": 0.79234
+            },
+            "active_subscribers": {
+              "value": 0
+            },
+            "churned_subscribers": {
+              "value": 0
+            },
+            "refunded_customers": {
+              "value": 0
+            },
+            "refund_rate": {
+              "value": 0,
+              "numerator": 0,
+              "denominator": 1,
+              "lower": 0,
+              "upper": 0.793451
+            },
+            "realized_ltv": {
+              "value": 2.99
+            },
+            "realized_ltv_per_customer": {
+              "value": 0.9967,
+              "denominator": 3,
+              "lower": 0,
+              "upper": 2.9501
+            },
+            "realized_ltv_per_paying_customer": {
+              "value": 2.99,
+              "denominator": 1,
+              "lower": null,
+              "upper": null
+            },
+            "mrr": {
+              "value": 0
+            },
+            "mrr_per_customer": {
+              "value": 0,
+              "denominator": 3,
+              "lower": 0,
+              "upper": 0
+            },
+            "mrr_per_paying_customer": {
+              "value": 0,
+              "denominator": 1,
+              "lower": null,
+              "upper": null
+            }
+          },
+          "conversions": 1,
+          "conversion_rate": 0.3333,
+          "trials": 0,
+          "paying_customers": 1,
+          "revenue": 2.99,
+          "revenue_per_customer": 1
+        },
+        {
+          "id": "b",
+          "name": "Treatment",
+          "offering_id": "ofr_exp_premium",
+          "customers": 3,
+          "paywall_viewers": 1,
+          "metrics": {
+            "initial_conversion_rate": {
+              "value": 0.333333,
+              "numerator": 1,
+              "denominator": 3,
+              "lower": 0.061492,
+              "upper": 0.79234,
+              "lift": 0,
+              "lift_lower": -0.89598,
+              "lift_upper": 8.61353,
+              "chance_to_beat_control": 0.5
+            },
+            "initial_conversions": {
+              "value": 1
+            },
+            "trials_started": {
+              "value": 0
+            },
+            "trials_completed": {
+              "value": 0
+            },
+            "trials_converted": {
+              "value": 0
+            },
+            "trial_conversion_rate": {
+              "value": null,
+              "numerator": 0,
+              "denominator": 0,
+              "lower": null,
+              "upper": null,
+              "lift": null,
+              "lift_lower": null,
+              "lift_upper": null,
+              "chance_to_beat_control": null
+            },
+            "paid_customers": {
+              "value": 1
+            },
+            "conversion_to_paying": {
+              "value": 0.333333,
+              "numerator": 1,
+              "denominator": 3,
+              "lower": 0.061492,
+              "upper": 0.79234,
+              "lift": 0,
+              "lift_lower": -0.89598,
+              "lift_upper": 8.61353,
+              "chance_to_beat_control": 0.5
+            },
+            "active_subscribers": {
+              "value": 0
+            },
+            "churned_subscribers": {
+              "value": 0
+            },
+            "refunded_customers": {
+              "value": 0
+            },
+            "refund_rate": {
+              "value": 0,
+              "numerator": 0,
+              "denominator": 1,
+              "lower": 0,
+              "upper": 0.793451,
+              "lift": null,
+              "lift_lower": null,
+              "lift_upper": null,
+              "chance_to_beat_control": 0.5
+            },
+            "realized_ltv": {
+              "value": 1.99
+            },
+            "realized_ltv_per_customer": {
+              "value": 0.6633,
+              "denominator": 3,
+              "lower": 0,
+              "upper": 1.9634,
+              "lift": -0.334448,
+              "lift_lower": -0.958371,
+              "lift_upper": 9.640515,
+              "chance_to_beat_control": 0.3903
+            },
+            "realized_ltv_per_paying_customer": {
+              "value": 1.99,
+              "denominator": 1,
+              "lower": null,
+              "upper": null,
+              "lift": -0.334448,
+              "lift_lower": null,
+              "lift_upper": null,
+              "chance_to_beat_control": null
+            },
+            "mrr": {
+              "value": 0
+            },
+            "mrr_per_customer": {
+              "value": 0,
+              "denominator": 3,
+              "lower": 0,
+              "upper": 0,
+              "lift": null,
+              "lift_lower": null,
+              "lift_upper": null,
+              "chance_to_beat_control": 0.5
+            },
+            "mrr_per_paying_customer": {
+              "value": 0,
+              "denominator": 1,
+              "lower": null,
+              "upper": null,
+              "lift": null,
+              "lift_lower": null,
+              "lift_upper": null,
+              "chance_to_beat_control": null
+            }
+          },
+          "conversions": 1,
+          "conversion_rate": 0.3333,
+          "trials": 0,
+          "paying_customers": 1,
+          "revenue": 1.99,
+          "revenue_per_customer": 0.66
+        }
+      ],
+      "next_page": null,
+      "url": "/v2/projects/proj_exp/experiments/exp_results/results"
+    },
+    "guidance": {
+      "enough_data": false,
+      "min_customers": 100,
+      "min_events": 10,
+      "customers_needed_per_variant": 817,
+      "leader": {
+        "variant_id": "b",
+        "chance_to_beat_control": 0.5
+      },
+      "message": "Too early to call: each variant needs at least 100 customers and 10 conversions for Initial conversion rate. To detect a 20% lift, plan for about 817 customers per variant (the smallest has 3)."
+    },
+    "series": {
+      "days": [
+        1787616000000,
+        1787702400000,
+        1787788800000,
+        1787875200000,
+        1787961600000,
+        1788048000000,
+        1788134400000,
+        1788220800000
+      ],
+      "values": {
+        "initial_conversion_rate": {
+          "a": [
+            null,
+            0,
+            0,
+            0.333333,
+            0.333333,
+            0.333333,
+            0.333333,
+            0.333333
+          ],
+          "b": [
+            null,
+            null,
+            0,
+            0.333333,
+            0.333333,
+            0.333333,
+            0.333333,
+            0.333333
+          ]
+        },
+        "initial_conversions": {
+          "a": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "b": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "trials_started": {
+          "a": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "b": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "trials_completed": {
+          "a": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "b": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "trials_converted": {
+          "a": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "b": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "trial_conversion_rate": {
+          "a": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "b": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "paid_customers": {
+          "a": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "b": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "conversion_to_paying": {
+          "a": [
+            null,
+            0,
+            0,
+            0.333333,
+            0.333333,
+            0.333333,
+            0.333333,
+            0.333333
+          ],
+          "b": [
+            null,
+            null,
+            0,
+            0.333333,
+            0.333333,
+            0.333333,
+            0.333333,
+            0.333333
+          ]
+        },
+        "active_subscribers": {
+          "a": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "b": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "churned_subscribers": {
+          "a": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "b": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "refunded_customers": {
+          "a": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "b": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "refund_rate": {
+          "a": [
+            null,
+            null,
+            null,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "b": [
+            null,
+            null,
+            null,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "realized_ltv": {
+          "a": [
+            0,
+            0,
+            0,
+            2.99,
+            2.99,
+            2.99,
+            2.99,
+            2.99
+          ],
+          "b": [
+            0,
+            0,
+            0,
+            1.99,
+            1.99,
+            1.99,
+            1.99,
+            1.99
+          ]
+        },
+        "realized_ltv_per_customer": {
+          "a": [
+            null,
+            0,
+            0,
+            0.9967,
+            0.9967,
+            0.9967,
+            0.9967,
+            0.9967
+          ],
+          "b": [
+            null,
+            null,
+            0,
+            0.6633,
+            0.6633,
+            0.6633,
+            0.6633,
+            0.6633
+          ]
+        },
+        "realized_ltv_per_paying_customer": {
+          "a": [
+            null,
+            null,
+            null,
+            2.99,
+            2.99,
+            2.99,
+            2.99,
+            2.99
+          ],
+          "b": [
+            null,
+            null,
+            null,
+            1.99,
+            1.99,
+            1.99,
+            1.99,
+            1.99
+          ]
+        },
+        "mrr": {
+          "a": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "b": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "mrr_per_customer": {
+          "a": [
+            null,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "b": [
+            null,
+            null,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "mrr_per_paying_customer": {
+          "a": [
+            null,
+            null,
+            null,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "b": [
+            null,
+            null,
+            null,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "chance_b_beats_a": 0.5,
+    "enough_data": false
+  }
+}

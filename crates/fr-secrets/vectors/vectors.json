@@ -1,0 +1,60 @@
+{
+  "generated_by": "Node v24.22.2 WebCrypto via apps/server/src/services/secrets.ts",
+  "key_a_b64": "AwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwM=",
+  "key_a_id": "648aa5c5",
+  "key_b_b64": "BQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQU=",
+  "key_b_id": "f849d673",
+  "signing_key_b64": "BwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwc=",
+  "signing_key_id": "94737f0c",
+  "ring_key_b_id": "f849d673",
+  "ring_previous_ids": [
+    "94737f0c"
+  ],
+  "map": {
+    "api_key": "sk_live_51NxyzAbCdEfGhIjK",
+    "unicode": "héllo 👋 — 日本語",
+    "service_account": "{\"client_email\":\"bot@proj.iam.gserviceaccount.com\",\"private_key\":\"-----BEGIN PRIVATE KEY-----\\nMIIEvQIBADANBg\\n-----END PRIVATE KEY-----\\n\"}",
+    "webhook_secret": "whsec_abcdefghijklmnop"
+  },
+  "sealed_map_key_a": "v1:648aa5c5:AGpHmf8C+pSOgy/H:0QwlntXiUi7IOSrY3GbE2iL1F/3CYFVz9NYzX3sz/HwBrn8u3+rGZh51nUBFl24jOOZnow55pxnYhefRVDGhNq5BbOYlauWbvKkDGZQ3VROHb4pnrdvbUguzTyV+/FhoGJA+TD+D4tHrTgS7xk0gGkJ+phVPW+K4rCLdoO+3hMFk0QPY4W82hgSIS8XgAaZZ0N7mvqwDA6IMPXJ4ORxAz01+s8vMo2EDXJMYVh1lcm2xJ4ij+hKnUGEdGLLYdUpWpWGb+6j+zAiniN9jbP6LSFkxKtiX2Jr01Ts54w3FF/c4W5ZYyvXz9TQwZZhAMm5QvB89n0/nGcYqqJCDqKMIE42fcvA8TI/L7cy4Ypy5/mEZ/K2CcbXcTcXzQJMtTKoQGcsl6lBIDSh0uYHEQ8yD16sgBw==",
+  "plain_map": "plain:eyJhcGlfa2V5Ijoic2tfbGl2ZV81MU54eXpBYkNkRWZHaElqSyIsInVuaWNvZGUiOiJow6lsbG8g8J+RiyDigJQg5pel5pys6KqeIiwic2VydmljZV9hY2NvdW50Ijoie1wiY2xpZW50X2VtYWlsXCI6XCJib3RAcHJvai5pYW0uZ3NlcnZpY2VhY2NvdW50LmNvbVwiLFwicHJpdmF0ZV9rZXlcIjpcIi0tLS0tQkVHSU4gUFJJVkFURSBLRVktLS0tLVxcbk1JSUV2UUlCQURBTkJnXFxuLS0tLS1FTkQgUFJJVkFURSBLRVktLS0tLVxcblwifSIsIndlYmhvb2tfc2VjcmV0Ijoid2hzZWNfYWJjZGVmZ2hpamtsbW5vcCJ9",
+  "fixed_iv_b64": "AAECAwQFBgcICQoL",
+  "fixed_plaintext": "{\"api_key\":\"k-123\",\"unicode\":\"é\"}",
+  "fixed_plaintext_b64": "eyJhcGlfa2V5Ijoiay0xMjMiLCJ1bmljb2RlIjoiw6kifQ==",
+  "fixed_seal_key_a": "v1:648aa5c5:AAECAwQFBgcICQoL:PJMXPKa/NmtI51yEjMS2x4zyUhxMsct7cflsSL5/2IpHAtCjNuowivnuTXYJhUJWZq4=",
+  "fixed_seal_signing_key": "v1:94737f0c:AAECAwQFBgcICQoL:p5rKQ9oIg5tz4Dpyeavcgi71pFZWRnnpTzJhkgGxZ+jFea2reNd71SVBMHmhb1aUUZI=",
+  "derived_raw_b64": "xUsY5XhnMltzWoWCO+deZR1lJgbkcsOKO1inPDIyId8=",
+  "unseal_map": {
+    "api_key": "sk_live_51NxyzAbCdEfGhIjK",
+    "unicode": "héllo 👋 — 日本語",
+    "service_account": "{\"client_email\":\"bot@proj.iam.gserviceaccount.com\",\"private_key\":\"-----BEGIN PRIVATE KEY-----\\nMIIEvQIBADANBg\\n-----END PRIVATE KEY-----\\n\"}",
+    "webhook_secret": "whsec_abcdefghijklmnop"
+  },
+  "hints": {
+    "last_four": "••••",
+    "last_four_long": "••••1234",
+    "short": "••••",
+    "url": "example.com:8443/…?x=1",
+    "url_default_port": "example.com/…cdef",
+    "url_localhost": "localhost:3000/…/abc",
+    "client_email": "bot@example.com",
+    "not_json": "••••json",
+    "unicode": "••••hé👋",
+    "stripe_key": "rk_live_…hIjK",
+    "stripe_account": "acct_…5678",
+    "service_account": "sa@p.iam.gserviceaccount.com",
+    "paddle_key": "pdl_sdbx_apikey_…1234",
+    "other": "set"
+  },
+  "stripe_hint": {
+    "configured": true,
+    "mode": "test",
+    "kind": "restricted",
+    "last4": "abcd"
+  },
+  "paddle_hint": {
+    "configured": true,
+    "environment": "live",
+    "last4": "wxyz"
+  }
+}

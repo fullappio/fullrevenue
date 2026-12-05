@@ -1,0 +1,206 @@
+{% extends "base.html" %}
+
+{% block jsonld %}<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://up.vocostar.com/#organization","name":"FullRevenue","url":"https://up.vocostar.com","logo":{"@type":"ImageObject","url":"https://up.vocostar.com/android-chrome-512.png","width":512,"height":512},"sameAs":["https://github.com/fullappio","https://github.com/fullappio/fullrevenue"],"contactPoint":[{"@type":"ContactPoint","contactType":"customer support","url":"https://github.com/fullappio/fullrevenue/issues"},{"@type":"ContactPoint","contactType":"security","url":"https://github.com/fullappio/fullrevenue/security/advisories/new"}]},{"@type":"SoftwareApplication","@id":"https://up.vocostar.com/#software","name":"FullRevenue","url":"https://up.vocostar.com","description":"FullRevenue is an open-source backend for in-app purchases and subscriptions on the App Store, Google Play, Amazon, Stripe and the web. It checks every purchase, keeps each customer's access in sync and runs your paywalls and revenue charts. FullRevenue Cloud is free until your apps make $10,000 a month. Apps on RevenueCat switch by changing one line.","applicationCategory":"DeveloperApplication","operatingSystem":"Web (FullRevenue Cloud)","license":"https://www.gnu.org/licenses/agpl-3.0.html","isAccessibleForFree":true,"publisher":{"@id":"https://up.vocostar.com/#organization"},"sameAs":["https://github.com/fullappio/fullrevenue"],"offers":[{"@type":"Offer","name":"FullRevenue Pro","price":"0","priceCurrency":"USD","description":"$0 until your apps make $10,000 a month, then 0.5% of revenue above $10,000, never more than $999 a month. Building and testing are free, no card needed. Add a card when you go live; Pro costs $0 until your apps make $10,000 a month.","url":"https://up.vocostar.com/signup"},{"@type":"Offer","name":"FullRevenue Enterprise","price":"50000","priceCurrency":"USD","priceSpecification":{"@type":"UnitPriceSpecification","minPrice":50000,"priceCurrency":"USD","unitText":"YEAR"},"description":"Custom pricing from $50,000 a year. For apps above $1M a month and companies with security and compliance rules: volume pricing, an uptime SLA, fast help and the paperwork your security team asks for.","url":"https://up.vocostar.com/contact-sales"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://up.vocostar.com/"},{"@type":"ListItem","position":2,"name":"Pricing","item":"https://up.vocostar.com/pricing"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much does FullRevenue cost?","acceptedAnswer":{"@type":"Answer","text":"FullRevenue has two plans. Pro costs $0 until your apps make $10,000 a month, then 0.5% of revenue above $10,000, never more than $999 a month, with every feature included. Building and testing are free, no card needed. Add a card when you go live. Enterprise has custom pricing from $50,000 a year; contact sales at up.vocostar.com/contact-sales."}},{"@type":"Question","name":"Do I need a card to use FullRevenue?","acceptedAnswer":{"@type":"Answer","text":"Building and testing are free, no card needed. Add a card when you go live; Pro costs $0 until your apps make $10,000 a month. You add the card in Stripe Checkout when your app makes its first live sale, and it is charged $0 that day."}},{"@type":"Question","name":"What counts as tracked revenue?","acceptedAnswer":{"@type":"Answer","text":"Tracked revenue is the money your apps' production purchases and renewals earn in a calendar month, before store fees and taxes. Sandbox and Test Store purchases, free trials and refunds do not count. Purchase history imported from RevenueCat or copied in when you move a project does not count either."}},{"@type":"Question","name":"What happens at my first live sale?","acceptedAnswer":{"@type":"Answer","text":"Your first live sale is the first production purchase that earns money in any of your apps. We email you, and the dashboard shows a banner with a date 14 days later. Start Pro on the Billing page before that date. Checkout asks for a card and charges $0 today."}},{"@type":"Question","name":"What if I don't add a card?","acceptedAnswer":{"@type":"Answer","text":"Your app keeps working. Purchases are always verified and every purchase unlocks what the customer paid for. 14 days after your first live sale, live charts, customer data, exports and webhooks pause until you start Pro. Webhooks are held, not dropped, and go out when Pro starts. Sandbox data keeps working the whole time."}},{"@type":"Question","name":"What if my card fails?","acceptedAnswer":{"@type":"Answer","text":"Pro stays on while Stripe retries the charge, so nothing changes for you or your customers. Update the card on the Billing page. If every retry fails, the account has no plan again: live data and webhooks pause until you start Pro, and your app keeps working and every purchase still unlocks."}},{"@type":"Question","name":"Is there a free trial?","acceptedAnswer":{"@type":"Answer","text":"There is no trial because you do not need one. Pro costs $0 until your apps make $10,000 a month, so building, testing and the first $10,000 of revenue every month cost nothing. Every feature is included from the first day."}},{"@type":"Question","name":"Can I export my data?","acceptedAnswer":{"@type":"Answer","text":"Yes. You can export everything a project owns at any time, with the same ids, SDK keys and webhook secrets, so you are never locked in. Exports when you move a project are never paused."}},{"@type":"Question","name":"Can I run FullRevenue on my own servers?","acceptedAnswer":{"@type":"Answer","text":"Yes. The server is open source under AGPL-3.0, and the self-host guide shows how to run it with Docker and Postgres. Enterprise features on your own servers, such as organizations, single sign-on and SCIM, need an Enterprise license."}},{"@type":"Question","name":"What does Enterprise add?","acceptedAnswer":{"@type":"Answer","text":"Enterprise has everything in Pro with no revenue limit and volume pricing. It adds SCIM provisioning, audit logs kept from 30 days to 10 years, signed compliance exports of the audit log and access review, and a commercial license to run FullRevenue on your own servers. It includes a 99.9% monthly uptime SLA on the purchase path with service credits (10% below 99.9%, 25% below 99.5%, 50% below 99%). Support answers within 1 hour at any hour when purchases fail, in a private Slack channel with a named engineer. We also sign your DPA and answer your security review. Pricing is custom, from $50,000 a year."}},{"@type":"Question","name":"What is a cheaper alternative to RevenueCat's pricing?","acceptedAnswer":{"@type":"Answer","text":"Once an app reaches $2,500 a month in tracked revenue, RevenueCat charges 1% of all of it, which is $500 a month for an app making $50,000 a month. FullRevenue Pro is free until your apps make $10,000 a month, then 0.5% of revenue above $10,000, never more than $999 a month. At $50,000 a month that is $200."}}]}]}</script>{% endblock %}
+
+{% block page_css %}
+.plans-section[data-astro-cid-u3mqw4ek]{padding-top:0}.plans[data-astro-cid-u3mqw4ek]{gap:32px;display:grid}.plan-card[data-astro-cid-u3mqw4ek] .gi[data-astro-cid-u3mqw4ek]{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}.plan-main[data-astro-cid-u3mqw4ek]{gap:14px;padding:36px}.plan-side[data-astro-cid-u3mqw4ek]{background:var(--sidebar);gap:14px;padding:36px}.plan-title[data-astro-cid-u3mqw4ek]{font:600 clamp(32px, 4vw, 44px)/1.05 var(--font);letter-spacing:var(--tracking-title);color:var(--fg)}.plan-price[data-astro-cid-u3mqw4ek]{flex-wrap:wrap;align-items:baseline;gap:6px 10px;margin-top:4px;display:flex}.plan-price[data-astro-cid-u3mqw4ek] .big[data-astro-cid-u3mqw4ek]{font:600 44px/1 var(--font);letter-spacing:var(--tracking-title);font-variant-numeric:tabular-nums;color:var(--fg)}.plan-price[data-astro-cid-u3mqw4ek] .big[data-astro-cid-u3mqw4ek].sm{font-size:34px}.plan-price[data-astro-cid-u3mqw4ek] .unit[data-astro-cid-u3mqw4ek]{color:var(--fg-2);font-size:15px}.cell[data-astro-cid-u3mqw4ek] .plan-copy[data-astro-cid-u3mqw4ek]{color:var(--fg-2);max-width:46ch;font-size:16px}.plan-copy[data-astro-cid-u3mqw4ek] strong[data-astro-cid-u3mqw4ek]{color:var(--fg);font-weight:600}.plan-cta[data-astro-cid-u3mqw4ek]{justify-items:start;gap:12px;margin-top:8px;display:grid}.plan-cta[data-astro-cid-u3mqw4ek] .tiny[data-astro-cid-u3mqw4ek]{max-width:44ch}.side-lede[data-astro-cid-u3mqw4ek]{margin-bottom:4px}.checks[data-astro-cid-u3mqw4ek]{color:var(--fg);gap:10px;margin:0;padding:0;font-size:14px;list-style:none;display:grid}.checks[data-astro-cid-u3mqw4ek] li[data-astro-cid-u3mqw4ek]{padding-left:24px;line-height:1.45;position:relative}.checks[data-astro-cid-u3mqw4ek] li[data-astro-cid-u3mqw4ek]:before{content:"";border-left:1.5px solid var(--up);border-bottom:1.5px solid var(--up);width:10px;height:5px;position:absolute;top:.35em;left:2px;transform:rotate(-45deg)}.step[data-astro-cid-u3mqw4ek]{gap:8px}.step[data-astro-cid-u3mqw4ek] .num[data-astro-cid-u3mqw4ek]{color:var(--accent-ink)}.keeps[data-astro-cid-u3mqw4ek]{max-width:820px;color:var(--fg-2);margin-top:20px}.film[data-astro-cid-u3mqw4ek]{max-width:1040px}.controls[data-astro-cid-u3mqw4ek]{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;display:grid}@media (width<=900px){.controls[data-astro-cid-u3mqw4ek]{grid-template-columns:minmax(0,1fr);gap:32px}}.rc-ev[data-astro-cid-u3mqw4ek]{gap:16px;margin-top:32px;display:grid}.calc[data-astro-cid-u3mqw4ek] .span[data-astro-cid-u3mqw4ek]{grid-column:1/-1}.calc[data-astro-cid-u3mqw4ek] input[data-astro-cid-u3mqw4ek][type=range]{width:100%;accent-color:var(--fg);height:32px;margin:4px 0}.examples[data-astro-cid-u3mqw4ek]{margin-top:32px}.plan-table[data-astro-cid-u3mqw4ek] table[data-astro-cid-u3mqw4ek]{min-width:640px}.plan-table[data-astro-cid-u3mqw4ek] td[data-astro-cid-u3mqw4ek]{color:var(--fg-2);min-width:200px}.plan-table[data-astro-cid-u3mqw4ek] td[data-astro-cid-u3mqw4ek].yes{color:var(--up)}.plan-table[data-astro-cid-u3mqw4ek] td[data-astro-cid-u3mqw4ek].no{color:var(--fg-3)}.plan-table[data-astro-cid-u3mqw4ek] tbody[data-astro-cid-u3mqw4ek] th[data-astro-cid-u3mqw4ek]{background:var(--panel);z-index:1;min-width:160px;box-shadow:inset -1px 0 0 var(--border-2);position:sticky;left:0}.plan-table[data-astro-cid-u3mqw4ek] thead[data-astro-cid-u3mqw4ek] th[data-astro-cid-u3mqw4ek]:first-child{z-index:2;box-shadow:inset -1px 0 0 var(--border);position:sticky;left:0}@media (width<=900px){.plan-card[data-astro-cid-u3mqw4ek] .gi[data-astro-cid-u3mqw4ek],.calc[data-astro-cid-u3mqw4ek] .gi[data-astro-cid-u3mqw4ek]{grid-template-columns:minmax(0,1fr)}}@media (width<=640px){.plan-main[data-astro-cid-u3mqw4ek],.plan-side[data-astro-cid-u3mqw4ek]{padding:24px 20px}.plan-price[data-astro-cid-u3mqw4ek] .big[data-astro-cid-u3mqw4ek]{font-size:38px}.plan-table[data-astro-cid-u3mqw4ek] table[data-astro-cid-u3mqw4ek]{min-width:520px}.plan-table[data-astro-cid-u3mqw4ek] td[data-astro-cid-u3mqw4ek]{min-width:150px}.plan-table[data-astro-cid-u3mqw4ek] tbody[data-astro-cid-u3mqw4ek] th[data-astro-cid-u3mqw4ek]{min-width:120px}}
+.ev[data-astro-cid-aih3mhrt]{gap:16px;min-width:0;display:flex}.ev[data-astro-cid-aih3mhrt].grid{flex-wrap:wrap}.ev[data-astro-cid-aih3mhrt].strip{scrollbar-width:thin;flex-wrap:nowrap;padding-bottom:4px;overflow-x:auto}.evf[data-astro-cid-aih3mhrt]{flex:0 0 var(--w);align-content:start;gap:8px;min-width:0;max-width:100%;margin:0;display:grid}.ev[data-astro-cid-aih3mhrt].grid .evf[data-astro-cid-aih3mhrt]{flex:1 1 var(--w);max-width:calc(var(--w) * 1.35)}.evi[data-astro-cid-aih3mhrt]{display:block}.evi[data-astro-cid-aih3mhrt] img[data-astro-cid-aih3mhrt]{object-fit:cover;object-position:top;width:100%;height:auto;max-height:240px;display:block}.ev[data-astro-cid-aih3mhrt].grid .evi[data-astro-cid-aih3mhrt] img[data-astro-cid-aih3mhrt]{max-height:280px}figcaption[data-astro-cid-aih3mhrt]{color:var(--fg-3)}figcaption[data-astro-cid-aih3mhrt] strong[data-astro-cid-aih3mhrt]{color:var(--fg-2);font-weight:600}.links[data-astro-cid-aih3mhrt]{margin-top:4px;display:block}.links[data-astro-cid-aih3mhrt] a[data-astro-cid-aih3mhrt]{color:var(--fg-2);white-space:nowrap}@media (width<=640px){.evf[data-astro-cid-aih3mhrt]{flex-basis:calc(100vw - 64px)}.ev[data-astro-cid-aih3mhrt].grid .evf[data-astro-cid-aih3mhrt]{max-width:none}}
+{% endblock %}
+
+{% block content %}
+{% set pricing = load_data(path="data/pricing.json") %}
+{% set crumb_name = "Pricing" %}{% include "partials/breadcrumbs.html" %}
+
+  <div class="wrap" data-astro-cid-u3mqw4ek>
+    <header class="page-head">
+      <p class="label">Pricing</p>
+      <h1>Start for free</h1>
+      <p class="lede">FullRevenue Pro costs $0 until your apps make $10,000 a month, then 0.5% of revenue above that, and never more than $999 a month.</p>
+      <div class="btns" data-astro-cid-u3mqw4ek>
+        <a class="btn" href="https://up.vocostar.com/signup" data-astro-cid-u3mqw4ek>Start for free</a>
+        <a class="btn secondary" href="/contact-sales" data-astro-cid-u3mqw4ek>Contact sales</a>
+      </div>
+    </header>
+  </div>
+
+  <section class="section first plans-section" aria-label="Plans" data-fast-scroll="viewed_pricing_plans" data-astro-cid-u3mqw4ek>
+    <div class="wrap plans" data-astro-cid-u3mqw4ek>
+{% for plan in pricing.plans %}      <div class="grid plan-card" data-astro-cid-u3mqw4ek>
+        <div class="gi cols-2" data-astro-cid-u3mqw4ek>
+          <div class="cell plan-main" data-astro-cid-u3mqw4ek>
+            <p class="label" data-astro-cid-u3mqw4ek>{{ plan.label | safe }}</p>
+            <h2 class="plan-title" data-astro-cid-u3mqw4ek>{{ plan.title | safe }}</h2>
+            <p class="plan-price" data-astro-cid-u3mqw4ek>{{ plan.price | safe }}</p>
+            <p class="plan-copy" data-astro-cid-u3mqw4ek>{{ plan.copy | safe }}</p>
+            <div class="plan-cta" data-astro-cid-u3mqw4ek>
+              <a class="{{ plan.cta_class }}" href="{{ plan.cta_href }}"{% if plan.cta_rel %} rel="noopener"{% endif %} data-astro-cid-u3mqw4ek>{{ plan.cta | safe }}{% if plan.cta_arrow %} <span class="arrow" data-astro-cid-u3mqw4ek>→</span>{% endif %}</a>
+{% if plan.tiny %}              <p class="tiny" data-astro-cid-u3mqw4ek>{{ plan.tiny | safe }}</p>
+{% endif %}            </div>
+          </div>
+          <div class="cell plan-side" data-astro-cid-u3mqw4ek>
+            <p class="label" data-astro-cid-u3mqw4ek>{{ plan.side_label | safe }}</p>
+{% if plan.side_lede %}            <p class="side-lede" data-astro-cid-u3mqw4ek>{{ plan.side_lede | safe }}</p>
+{% endif %}            <ul class="checks" data-astro-cid-u3mqw4ek>
+{% for f in plan.features %}              <li data-astro-cid-u3mqw4ek>{{ f | safe }}</li>
+{% endfor %}            </ul>
+          </div>
+        </div>
+      </div>
+{% endfor %}    </div>
+  </section>
+
+  <section class="section" id="how-billing-works" data-fast-scroll="viewed_pricing_billing" data-astro-cid-u3mqw4ek>
+    <div class="wrap" data-astro-cid-u3mqw4ek>
+      <div class="head" data-astro-cid-u3mqw4ek>
+        <p class="label" data-astro-cid-u3mqw4ek>How billing works</p>
+        <h2 class="h2" data-astro-cid-u3mqw4ek>You add a card when you go live</h2>
+        <p class="lede" data-astro-cid-u3mqw4ek>Building and testing are free, no card needed. Add a card when you go live; Pro costs $0 until your apps make $10,000 a month.</p>
+      </div>
+      <div class="grid" data-astro-cid-u3mqw4ek>
+        <div class="gi cols-4" data-astro-cid-u3mqw4ek>
+{% for s in pricing.steps %}          <div class="cell step" data-astro-cid-u3mqw4ek>
+            <p class="num" data-astro-cid-u3mqw4ek>{{ s.num }}</p>
+            <h3 class="h3" data-astro-cid-u3mqw4ek>{{ s.title | safe }}</h3>
+            <p data-astro-cid-u3mqw4ek>{{ s.text | safe }}</p>
+          </div>
+{% endfor %}        </div>
+      </div>
+      <p class="small keeps" data-astro-cid-u3mqw4ek>Your app keeps working in every case. Purchases are always verified and every purchase unlocks. Without Pro, 14 days after your first live sale, live charts, customer data, exports and webhooks pause until you start it. Tracked revenue counts production purchases and renewals only: sandbox, Test Store, trials and refunds never count.</p>
+    </div>
+  </section>
+
+  <section class="section" id="calculator" data-fast-scroll="viewed_pricing_calculator" data-astro-cid-u3mqw4ek>
+    <div class="wrap" data-astro-cid-u3mqw4ek>
+      <div class="head" data-astro-cid-u3mqw4ek>
+        <p class="label" data-astro-cid-u3mqw4ek>Your bill</p>
+        <h2 class="h2" data-astro-cid-u3mqw4ek>Your bill stops at $999 a month</h2>
+        <p class="lede" data-astro-cid-u3mqw4ek>Pro charges 0.5% of the revenue above $10,000 a month, capped at $999. For comparison, RevenueCat charges 1% of all tracked revenue once it reaches $2,500 a month.</p>
+      </div>
+      <div class="grid calc" data-astro-cid-u3mqw4ek>
+        <div class="gi cols-3" data-astro-cid-u3mqw4ek>
+          <div class="cell span" data-astro-cid-u3mqw4ek>
+            <label for="mtr" class="label" data-astro-cid-u3mqw4ek>Monthly tracked revenue</label>
+            <output id="mtr-out" for="mtr" class="stat" data-astro-cid-u3mqw4ek>{{ pricing.initial.mtr }}</output>
+            <input id="mtr" type="range" min="0" max="1000000" step="5000" value="50000" aria-describedby="mtr-help" data-astro-cid-u3mqw4ek>
+            <p id="mtr-help" class="tiny" data-astro-cid-u3mqw4ek>Drag to set your apps' monthly revenue from the stores, before fees.</p>
+          </div>
+          <div class="cell" data-astro-cid-u3mqw4ek>
+            <p class="label" data-astro-cid-u3mqw4ek>FullRevenue Pro</p>
+            <p class="stat" id="cloud" data-astro-cid-u3mqw4ek>{{ pricing.initial.cloud }}</p>
+            <p data-astro-cid-u3mqw4ek>a month</p>
+          </div>
+          <div class="cell" data-astro-cid-u3mqw4ek>
+            <p class="label" data-astro-cid-u3mqw4ek>RevenueCat, for comparison</p>
+            <p class="stat" id="rc" data-astro-cid-u3mqw4ek>{{ pricing.initial.rc }}</p>
+            <p data-astro-cid-u3mqw4ek>a month, from its public pricing</p>
+          </div>
+          <div class="cell" data-astro-cid-u3mqw4ek>
+            <p class="label" data-astro-cid-u3mqw4ek>You keep</p>
+            <p class="stat" id="save" data-astro-cid-u3mqw4ek>{{ pricing.initial.save }}</p>
+            <p data-astro-cid-u3mqw4ek>a month with FullRevenue</p>
+          </div>
+        </div>
+      </div>
+      <div class="table-wrap examples" data-astro-cid-u3mqw4ek>
+        <table data-astro-cid-u3mqw4ek>
+          <caption class="sr-only" data-astro-cid-u3mqw4ek>Monthly price at common revenue levels</caption>
+          <thead data-astro-cid-u3mqw4ek>
+            <tr data-astro-cid-u3mqw4ek>
+              <th scope="col" data-astro-cid-u3mqw4ek>Monthly tracked revenue</th>
+              <th scope="col" data-astro-cid-u3mqw4ek>FullRevenue Pro</th>
+              <th scope="col" data-astro-cid-u3mqw4ek>RevenueCat</th>
+              <th scope="col" data-astro-cid-u3mqw4ek>You keep with FullRevenue</th>
+            </tr>
+          </thead>
+          <tbody data-astro-cid-u3mqw4ek>
+{% for row in pricing.examples %}            <tr data-astro-cid-u3mqw4ek> <th scope="row" class="num-cell" data-astro-cid-u3mqw4ek>{{ row.revenue }}</th> <td class="num-cell" data-astro-cid-u3mqw4ek>{{ row.pro }}</td> <td class="num-cell" data-astro-cid-u3mqw4ek>{{ row.rc }}</td> <td class="num-cell" data-astro-cid-u3mqw4ek>{{ row.keep }}</td> </tr>
+{% endfor %}          </tbody>
+        </table>
+      </div>
+      <p class="tiny caption" data-astro-cid-u3mqw4ek>RevenueCat price from <a href="https://www.revenuecat.com/pricing" rel="noopener" data-astro-cid-u3mqw4ek>revenuecat.com/pricing</a>, checked November 2026; RevenueCat's paywall and funnel tools are priced separately. Adapty, Qonversion, Superwall and Apphud at the same levels: <a href="/cheaper-revenuecat-alternatives" data-astro-cid-u3mqw4ek>cheaper RevenueCat alternatives</a>.</p>
+      <div class="rc-ev" data-astro-cid-u3mqw4ek>
+        <p class="label" data-astro-cid-u3mqw4ek>RevenueCat's pricing page, as captured</p>
+        {{ pricing.evidence | safe }}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="compare-plans" data-fast-scroll="viewed_pricing_compare" data-astro-cid-u3mqw4ek>
+    <div class="wrap" data-astro-cid-u3mqw4ek>
+      <div class="head" data-astro-cid-u3mqw4ek>
+        <p class="label" data-astro-cid-u3mqw4ek>Compare plans</p>
+        <h2 class="h2" data-astro-cid-u3mqw4ek>Pro includes every product feature</h2>
+        <p class="lede" data-astro-cid-u3mqw4ek>Enterprise adds volume pricing, compliance controls, an uptime SLA and faster help.</p>
+      </div>
+      <div class="table-wrap plan-table" data-astro-cid-u3mqw4ek>
+        <table data-astro-cid-u3mqw4ek>
+          <caption class="sr-only" data-astro-cid-u3mqw4ek>What each FullRevenue plan includes</caption>
+          <thead data-astro-cid-u3mqw4ek>
+            <tr data-astro-cid-u3mqw4ek>
+              <th scope="col" data-astro-cid-u3mqw4ek>Feature</th>
+              <th scope="col" data-astro-cid-u3mqw4ek>Pro</th>
+              <th scope="col" data-astro-cid-u3mqw4ek>Enterprise</th>
+            </tr>
+          </thead>
+          <tbody data-astro-cid-u3mqw4ek>
+{% for row in pricing.plan_rows %}            <tr data-astro-cid-u3mqw4ek> <th scope="row" data-astro-cid-u3mqw4ek>{{ row.topic | safe }}</th> <td{% if row.pro_class %} class="{{ row.pro_class }}"{% endif %} data-astro-cid-u3mqw4ek>{{ row.pro | safe }}</td>
+<td{% if row.ent_class %} class="{{ row.ent_class }}"{% endif %} data-astro-cid-u3mqw4ek>{{ row.ent | safe }}</td> </tr>
+{% endfor %}          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="team-controls" data-astro-cid-u3mqw4ek>
+    <div class="wrap" data-astro-cid-u3mqw4ek>
+      <div class="head" data-astro-cid-u3mqw4ek>
+        <p class="label" data-astro-cid-u3mqw4ek>Team controls</p>
+        <h2 class="h2" data-astro-cid-u3mqw4ek>Single sign-on comes with Pro</h2>
+        <p class="lede" data-astro-cid-u3mqw4ek>Pro includes custom roles and single sign-on at the same capped price. Signed compliance exports come with Enterprise. These clips are the real dashboard with example data.</p>
+      </div>
+      <div class="controls" data-astro-cid-u3mqw4ek>
+{% for clip in pricing.clips %}        <figure class="clip" data-astro-cid-zsudem6h>
+          <div class="shot frame" style="aspect-ratio: 1440 / 900" data-astro-cid-zsudem6h>
+            <img src="{{ clip.src }}" srcset="{{ clip.srcset }}" sizes="{{ clip.sizes }}" alt="{{ clip.alt }}" width="{{ clip.width }}" height="{{ clip.height }}" loading="lazy" decoding="async" data-astro-cid-zsudem6h>
+            <video data-clip data-src="{{ clip.video }}" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1" width="{{ clip.width }}" height="{{ clip.height }}" data-astro-cid-zsudem6h>
+</video>
+          </div>
+          <figcaption class="caption tiny" data-astro-cid-zsudem6h>{{ clip.caption | safe }}</figcaption>
+        </figure>
+{% endfor %}      </div>
+    </div>
+  </section>
+  {% include "partials/clip-script.html" %}
+
+  <section class="section" id="film" data-astro-cid-u3mqw4ek>
+    <div class="wrap" data-astro-cid-u3mqw4ek>
+      <div class="head" data-astro-cid-u3mqw4ek>
+        <p class="label" data-astro-cid-u3mqw4ek>The price in 43 seconds</p>
+        <h2 class="h2" data-astro-cid-u3mqw4ek>See the dashboard and the price</h2>
+        <p class="lede" data-astro-cid-u3mqw4ek>The teaser shows the dashboard an app runs from, a switch from RevenueCat in one line, and the price curve from free to $999 a month.</p>
+      </div>
+      <div class="film" data-astro-cid-u3mqw4ek>
+<div class="tour" data-tour data-name="fullrevenue-platform-teaser" data-src="https://customer-fmxk2rh71xv35llp.cloudflarestream.com/40f7c65df9139dc6285edd5b7e0e1081/iframe?poster=https%3A%2F%2Fup.vocostar.com%2Fvideos%2Ffullrevenue-platform-teaser.webp&amp;preload=metadata" data-origin="https://customer-fmxk2rh71xv35llp.cloudflarestream.com" data-title="43-second teaser of the FullRevenue platform: switch from RevenueCat in one line, one dashboard for everything, enterprise roles and audit log, and a bill capped at $999 a month" data-location="pricing" data-astro-cid-5glk5vgm> <div class="shot stream stage" data-astro-cid-5glk5vgm> <button type="button" class="play" aria-label="Watch the teaser · 0:43: 43-second teaser of the FullRevenue platform: switch from RevenueCat in one line, one dashboard for everything, enterprise roles and audit log, and a bill capped at $999 a month" data-astro-cid-5glk5vgm> <picture data-astro-cid-5glk5vgm> <source type="image/avif" data-srcset="/_astro/fullrevenue-platform-teaser.BDCWE_Mr_1eKo39.avif 480w, /_astro/fullrevenue-platform-teaser.BDCWE_Mr_ho6Ks.avif 640w, /_astro/fullrevenue-platform-teaser.BDCWE_Mr_Z2kKby9.avif 960w, /_astro/fullrevenue-platform-teaser.BDCWE_Mr_oLiti.avif 1280w" sizes="(max-width: 1264px) calc(100vw - 32px), 1200px" data-astro-cid-5glk5vgm> <img sizes="(max-width: 1264px) calc(100vw - 32px), 1200px" data-src="/_astro/fullrevenue-platform-teaser.BDCWE_Mr_kB5Ne.webp" data-srcset="/_astro/fullrevenue-platform-teaser.BDCWE_Mr_Z1a4sop.webp 480w, /_astro/fullrevenue-platform-teaser.BDCWE_Mr_Z27qJG6.webp 640w, /_astro/fullrevenue-platform-teaser.BDCWE_Mr_kB5Ne.webp 960w, /_astro/fullrevenue-platform-teaser.BDCWE_Mr_23TNK2.webp 1280w" alt="" width="1280" height="720" decoding="async" data-astro-cid-5glk5vgm> </picture> <span class="badge" data-astro-cid-5glk5vgm><span class="tri" aria-hidden="true" data-astro-cid-5glk5vgm></span>Watch the teaser · 0:43</span> </button> </div> <noscript><p class="tiny" data-astro-cid-5glk5vgm><a href="/videos/fullrevenue-platform-teaser.mp4" data-astro-cid-5glk5vgm>Watch the 0:43 video (MP4)</a></p></noscript>  </div>
+      </div>
+    </div>
+  </section>
+  {% include "partials/tour-script.html" %}
+
+  <section class="section" id="faq" data-astro-cid-u3mqw4ek>
+    <div class="wrap" data-astro-cid-u3mqw4ek>
+      <div class="head" data-astro-cid-u3mqw4ek>
+        <p class="label" data-astro-cid-u3mqw4ek>FAQ</p>
+        <h2 class="h2" data-astro-cid-u3mqw4ek>Pricing questions</h2>
+      </div>
+      <div class="faq">
+{% for f in pricing.faq %}        <details{% if loop.index0 == 0 %} open{% endif %}>
+          <summary>{{ f.q | safe }}</summary>
+          <p class="answer">{{ f.a | safe }}</p>
+        </details>
+{% endfor %}      </div>
+    </div>
+  </section>
+
+  {% include "partials/cta-band.html" %}
+  {% include "partials/pricing-script.html" %}
+{% endblock %}

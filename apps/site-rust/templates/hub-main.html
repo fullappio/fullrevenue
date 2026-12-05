@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block jsonld %}{% set hubs = load_data(path="data/hub_main_pages.json") %}{% set page = hubs.pages | get(key=section.extra.hub) %}<script type="application/ld+json">{{ page.jsonld | safe }}</script>{% endblock %}
+
+{% block page_css %}{% include "partials/hub-css.html" %}{% include "partials/chart-css.html" %}{% include "partials/glossary-css.html" %}{% endblock %}
+
+{% block content %}
+{% set hubs = load_data(path="data/hub_main_pages.json") %}
+{% set page = hubs.pages | get(key=section.extra.hub) %}
+{{ page.main | safe }}
+{% endblock %}

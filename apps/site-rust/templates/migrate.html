@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block jsonld %}<script type="application/ld+json">{% include "partials/jsonld-migrate-from-revenuecat.html" %}</script>{% endblock %}
+
+{% block page_css %}{% include "partials/migrate-css.html" %}{% include "partials/visual-css.html" %}{% endblock %}
+
+{% block content %}
+{% set page = load_data(path="data/migrate.json") %}
+{% set crumb_name = "Migrate from RevenueCat" %}{% include "partials/breadcrumbs.html" %}
+
+  <div class="wrap" data-astro-cid-uabqixgh>
+    <header class="page-head">{{ page.head | safe }}</header>
+  </div>
+
+  <section class="section first tight" data-astro-cid-uabqixgh>{{ page.steps | safe }}</section>
+
+  <section class="section" id="import" data-astro-cid-uabqixgh>{{ page.sections.import | safe }}</section>
+  <section class="section" id="dual-run" data-astro-cid-uabqixgh>{{ page.sections.dual_run | safe }}</section>
+  <section class="section" id="switch" data-astro-cid-uabqixgh>{{ page.sections.switch | safe }}</section>
+  <section class="section" id="forks" data-astro-cid-uabqixgh>{{ page.sections.forks | safe }}</section>
+
+  <section class="section" id="faq" data-astro-cid-uabqixgh>
+    <div class="wrap" data-astro-cid-uabqixgh>
+      <div class="head" data-astro-cid-uabqixgh>
+        <p class="label" data-astro-cid-uabqixgh>FAQ</p>
+        <h2 class="h2" data-astro-cid-uabqixgh>Migration questions</h2>
+      </div>
+      <div class="faq">
+{% for f in page.faq %}        <details{% if loop.index0 == 0 %} open{% endif %}>
+          <summary>{{ f.q | safe }}</summary>
+          <p class="answer">{{ f.a | safe }}</p>
+        </details>
+{% endfor %}      </div>
+    </div>
+  </section>
+
+  {% include "partials/cta-band-switching.html" %}
+{% endblock %}

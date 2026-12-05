@@ -1,0 +1,108 @@
+{
+  "repo": "purchases-ios",
+  "upstream": "https://github.com/RevenueCat/purchases-ios",
+  "publishes": [
+    "CocoaPods FullRevenuePurchases (module RevenueCat)",
+    "CocoaPods FullRevenuePurchasesUI (module RevenueCatUI)",
+    "SPM https://github.com/fullrevenue/purchases-ios (products RevenueCat, RevenueCatUI), tags <version>-fullrevenue"
+  ],
+  "rules": [
+    { "type": "delete", "files": [".github/workflows/lock.yml"], "note": "RevenueCat housekeeping: dessant/lock-threads v2 rejects GitHub's current 100+ character tokens, so the daily run failed in every fork" },
+    {
+      "type": "context7",
+      "file": "context7.json",
+      "title": "FullRevenue iOS SDK",
+      "description": "FullRevenue's MIT fork of RevenueCat's iOS SDK, pointed at FullRevenue, the open-source RevenueCat alternative for in-app purchases and subscriptions.",
+      "excludeFolders": [
+        ".circleci",
+        ".github",
+        "fastlane",
+        ".fullrevenue",
+        "scripts",
+        "Tests",
+        "BackendIntegrationTests",
+        "Projects",
+        "Examples",
+        "emerge",
+        "ci_scripts"
+      ],
+      "excludeFiles": [
+        "CHANGELOG.md",
+        "CHANGELOG.latest.md",
+        "CHANGELOG-LATEST.md"
+      ],
+      "rules": [
+        "Install with CocoaPods (pod 'FullRevenuePurchases', plus 'FullRevenuePurchasesUI' for paywalls) or Swift Package Manager from https://github.com/fullrevenue/purchases-ios.",
+        "Swift Package Manager tags are the upstream version followed by -fullrevenue, and the products are named RevenueCat and RevenueCatUI.",
+        "Keep `import RevenueCat` and `import RevenueCatUI`: the module names and every class and method name match the RevenueCat iOS SDK.",
+        "FullRevenue ({{apiHost}}) is the default API host. For a self-hosted server, set `Purchases.proxyURL = URL(string: \"https://fullrevenue.example.com\")!` before `Purchases.configure(withAPIKey:)`.",
+        "Pass the app's public key from the FullRevenue dashboard (it starts with appl_) to `Purchases.configure(withAPIKey:)`."
+      ]
+    },
+    { "type": "replace", "files": ["Sources/**/*.swift"], "find": "https://api.revenuecat.com", "replace": "{{apiHost}}", "note": "main API, web billing, remote config source, test-only force-failure URL" },
+    { "type": "replace", "files": ["Sources/**/*.swift"], "find": "https://api-diagnostics.revenuecat.com", "replace": "{{apiHost}}", "note": "diagnostics" },
+    { "type": "replace", "files": ["Sources/**/*.swift"], "find": "https://api-paywalls.revenuecat.com", "replace": "{{apiHost}}", "note": "paywall and customer-center events" },
+    { "type": "replace", "files": ["Sources/**/*.swift"], "find": "https://a.revenue.cat", "replace": "{{apiHost}}", "note": "ad events" },
+    { "type": "replace", "files": ["Sources/**/*.swift"], "find": "https://api-production.8-lives-cat.io", "replace": "{{apiHost}}", "note": "fallback host; our API serves /v1/offerings too" },
+    { "type": "replace", "files": ["Sources/**/*.swift"], "find": "https://api.rc-backup.com", "replace": "{{apiHost}}", "note": "second built-in API source" },
+    { "type": "replace", "files": ["Sources/Security/Signing.swift"], "regex": true, "find": "private static let publicKey = \"[A-Za-z0-9+/=]+\"", "replace": "private static let publicKey = \"{{signingPublicKey}}\"", "note": "Trusted Entitlements root key" },
+
+    { "type": "rename", "from": "RevenueCat.podspec", "to": "FullRevenuePurchases.podspec" },
+    { "type": "rename", "from": "RevenueCatUI.podspec", "to": "FullRevenuePurchasesUI.podspec" },
+    { "type": "replace", "files": ["FullRevenuePurchases.podspec"], "find": "s.name             = \"RevenueCat\"", "replace": "s.name             = \"FullRevenuePurchases\"\n  s.module_name      = \"RevenueCat\"", "done": "s.module_name      = \"RevenueCat\"" },
+    { "type": "replace", "files": ["FullRevenuePurchasesUI.podspec"], "find": "s.name             = \"RevenueCatUI\"", "replace": "s.name             = \"FullRevenuePurchasesUI\"\n  s.module_name      = \"RevenueCatUI\"", "done": "s.module_name      = \"RevenueCatUI\"" },
+    { "type": "replace", "files": ["FullRevenuePurchasesUI.podspec"], "find": "s.dependency 'RevenueCat', ", "replace": "s.dependency 'FullRevenuePurchases', " },
+    { "type": "include", "group": "podspec", "files": ["FullRevenuePurchases.podspec", "FullRevenuePurchasesUI.podspec"] },
+
+    { "type": "license", "files": ["LICENSE"] },
+    {
+      "type": "readme",
+      "file": "README.md",
+      "title": "FullRevenue iOS SDK",
+      "upstreamPackage": "purchases-ios",
+      "docs": "{{docsUrl}}",
+      "badges": [
+        {
+          "alt": "CocoaPods",
+          "image": "https://img.shields.io/cocoapods/v/FullRevenuePurchases?label=CocoaPods",
+          "link": "https://cocoapods.org/pods/FullRevenuePurchases"
+        },
+        {
+          "alt": "Swift Package",
+          "image": "https://img.shields.io/github/v/tag/{{org}}/{{repo}}?filter=*{{gitTagSuffix}}&label=Swift%20Package",
+          "link": "https://github.com/{{org}}/{{repo}}/releases"
+        }
+      ],
+      "install": [
+        "```ruby",
+        "# Podfile",
+        "pod 'FullRevenuePurchases', '{{version}}'",
+        "pod 'FullRevenuePurchasesUI', '{{version}}'   # only if you use RevenueCatUI",
+        "```",
+        "```swift",
+        "// Package.swift, or Xcode > Add Package Dependencies",
+        ".package(url: \"https://github.com/{{org}}/{{repo}}\", exact: \"{{version}}{{gitTagSuffix}}\")",
+        "// Products: \"RevenueCat\" and \"RevenueCatUI\"",
+        "```",
+        "The modules stay `RevenueCat` and `RevenueCatUI`, so `import RevenueCat` does not change."
+      ],
+      "configure": {
+        "lang": "swift",
+        "code": [
+          "import RevenueCat",
+          "",
+          "// Self-hosted server only: FullRevenue ({{apiHost}}) is the default.",
+          "Purchases.proxyURL = URL(string: \"https://fullrevenue.example.com\")!",
+          "Purchases.configure(withAPIKey: \"appl_...\")   // the app's public key from the FullRevenue dashboard"
+        ]
+      },
+      "example": "mobile/ios-swiftui"
+    }
+  ],
+  "version": {"file": ".version"},
+  "scanExclude": ["Tests/**", "Projects/**", "Examples/**", "Sources/**/*.docc/**", "BackendIntegrationTests/**", "Local.xcconfig.SAMPLE", "**/*.xcconfig"],
+  "checks": [
+    { "name": "podspec parse", "run": "for f in FullRevenuePurchases.podspec FullRevenuePurchasesUI.podspec; do LANG=en_US.UTF-8 pod ipc spec \"$f\" 2>/dev/null | node -e 'const s=JSON.parse(require(\"fs\").readFileSync(0,\"utf8\"));console.log(s.name,\"module\",s.module_name,\"tag\",s.source.tag,\"deps\",JSON.stringify(s.dependencies||{}))' || exit 1; done" },
+    { "name": "swift build (macOS, RevenueCat target)", "run": "free=$(df -k . | awk 'NR==2{print $4}'); if [ \"$free\" -lt 8000000 ]; then echo \"SKIPPED: swift build needs ~8 GB free disk, $((free/1024)) MB free\"; exit 0; fi; swift build --target RevenueCat 2>&1 | tail -5; exit ${PIPESTATUS[0]}", "timeoutSec": 1800 }
+  ]
+}

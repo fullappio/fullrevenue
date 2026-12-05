@@ -1,0 +1,882 @@
+{
+  "posts": {
+    "family-sharing-in-app-subscriptions": {
+      "title": "Family Sharing for in-app subscriptions: iOS setup and Android",
+      "published": "2026-11-23",
+      "published_text": "November 23, 2026",
+      "newer": null,
+      "older": {
+        "href": "/blog/google-play-acknowledge-purchases",
+        "label": "Google Play refunds after 3 days: how to acknowledge purchases"
+      }
+    },
+    "google-play-acknowledge-purchases": {
+      "title": "Google Play refunds after 3 days: how to acknowledge purchases",
+      "published": "2026-11-23",
+      "published_text": "November 23, 2026",
+      "newer": {
+        "href": "/blog/family-sharing-in-app-subscriptions",
+        "label": "Family Sharing for in-app subscriptions: iOS setup and Android"
+      },
+      "older": {
+        "href": "/blog/flutter-paywall",
+        "label": "How to build a paywall in Flutter that passes App Review"
+      }
+    },
+    "flutter-paywall": {
+      "title": "How to build a paywall in Flutter that passes App Review",
+      "published": "2026-11-23",
+      "published_text": "November 23, 2026",
+      "newer": {
+        "href": "/blog/google-play-acknowledge-purchases",
+        "label": "Google Play refunds after 3 days: how to acknowledge purchases"
+      },
+      "older": {
+        "href": "/blog/storekit-2-check-subscription-status",
+        "label": "How to check subscription status in StoreKit 2"
+      }
+    },
+    "storekit-2-check-subscription-status": {
+      "title": "How to check subscription status in StoreKit 2",
+      "published": "2026-11-16",
+      "published_text": "November 16, 2026",
+      "newer": {
+        "href": "/blog/flutter-paywall",
+        "label": "How to build a paywall in Flutter that passes App Review"
+      },
+      "older": {
+        "href": "/blog/submit-first-in-app-purchase-for-review",
+        "label": "How to submit your first in-app purchase for App Review"
+      }
+    },
+    "submit-first-in-app-purchase-for-review": {
+      "title": "How to submit your first in-app purchase for App Review",
+      "published": "2026-11-16",
+      "published_text": "November 16, 2026",
+      "newer": {
+        "href": "/blog/storekit-2-check-subscription-status",
+        "label": "How to check subscription status in StoreKit 2"
+      },
+      "older": {
+        "href": "/blog/sync-subscription-status-to-your-backend",
+        "label": "How to sync subscription status to your own backend"
+      }
+    },
+    "sync-subscription-status-to-your-backend": {
+      "title": "How to sync subscription status to your own backend",
+      "published": "2026-11-16",
+      "published_text": "November 16, 2026",
+      "newer": {
+        "href": "/blog/submit-first-in-app-purchase-for-review",
+        "label": "How to submit your first in-app purchase for App Review"
+      },
+      "older": {
+        "href": "/blog/google-play-pending-purchases",
+        "label": "Google Play pending purchases: how to handle them"
+      }
+    },
+    "google-play-pending-purchases": {
+      "title": "Google Play pending purchases: how to handle them",
+      "published": "2026-11-09",
+      "published_text": "November 9, 2026",
+      "newer": {
+        "href": "/blog/sync-subscription-status-to-your-backend",
+        "label": "How to sync subscription status to your own backend"
+      },
+      "older": {
+        "href": "/blog/app-store-transaction-history-nodejs",
+        "label": "How to get App Store transaction history in Node.js"
+      }
+    },
+    "app-store-transaction-history-nodejs": {
+      "title": "How to get App Store transaction history in Node.js",
+      "published": "2026-11-09",
+      "published_text": "November 9, 2026",
+      "newer": {
+        "href": "/blog/google-play-pending-purchases",
+        "label": "Google Play pending purchases: how to handle them"
+      },
+      "older": {
+        "href": "/blog/leave-revenuecat-flutter-react-native",
+        "label": "Leave RevenueCat with a Flutter or React Native app"
+      }
+    },
+    "leave-revenuecat-flutter-react-native": {
+      "title": "Leave RevenueCat with a Flutter or React Native app",
+      "published": "2026-11-09",
+      "published_text": "November 9, 2026",
+      "newer": {
+        "href": "/blog/app-store-transaction-history-nodejs",
+        "label": "How to get App Store transaction history in Node.js"
+      },
+      "older": {
+        "href": "/blog/apple-win-back-offers",
+        "label": "Apple win-back offers: setup, eligibility and StoreKit code"
+      }
+    },
+    "apple-win-back-offers": {
+      "title": "Apple win-back offers: setup, eligibility and StoreKit code",
+      "published": "2026-11-02",
+      "published_text": "November 2, 2026",
+      "newer": {
+        "href": "/blog/leave-revenuecat-flutter-react-native",
+        "label": "Leave RevenueCat with a Flutter or React Native app"
+      },
+      "older": {
+        "href": "/blog/sell-credits-in-app-purchases",
+        "label": "How to sell credits in an AI app with in-app purchases"
+      }
+    },
+    "sell-credits-in-app-purchases": {
+      "title": "How to sell credits in an AI app with in-app purchases",
+      "published": "2026-11-02",
+      "published_text": "November 2, 2026",
+      "newer": {
+        "href": "/blog/apple-win-back-offers",
+        "label": "Apple win-back offers: setup, eligibility and StoreKit code"
+      },
+      "older": {
+        "href": "/blog/in-app-products-not-loading",
+        "label": "Why in-app products fail to load on iOS and Android"
+      }
+    },
+    "in-app-products-not-loading": {
+      "title": "Why in-app products fail to load on iOS and Android",
+      "published": "2026-11-02",
+      "published_text": "November 2, 2026",
+      "newer": {
+        "href": "/blog/sell-credits-in-app-purchases",
+        "label": "How to sell credits in an AI app with in-app purchases"
+      },
+      "older": {
+        "href": "/blog/google-play-billing-library-8-migration",
+        "label": "Google Play Billing Library 8: deadline and migration"
+      }
+    },
+    "google-play-billing-library-8-migration": {
+      "title": "Google Play Billing Library 8: deadline and migration",
+      "published": "2026-10-26",
+      "published_text": "October 26, 2026",
+      "newer": {
+        "href": "/blog/in-app-products-not-loading",
+        "label": "Why in-app products fail to load on iOS and Android"
+      },
+      "older": {
+        "href": "/blog/look-up-purchase-by-order-id",
+        "label": "How to look up an in-app purchase by order ID"
+      }
+    },
+    "look-up-purchase-by-order-id": {
+      "title": "How to look up an in-app purchase by order ID",
+      "published": "2026-10-26",
+      "published_text": "October 26, 2026",
+      "newer": {
+        "href": "/blog/google-play-billing-library-8-migration",
+        "label": "Google Play Billing Library 8: deadline and migration"
+      },
+      "older": {
+        "href": "/blog/in-app-purchase-vendor-shutdown",
+        "label": "What happens if your in-app purchase vendor shuts down"
+      }
+    },
+    "in-app-purchase-vendor-shutdown": {
+      "title": "What happens if your in-app purchase vendor shuts down",
+      "published": "2026-10-26",
+      "published_text": "October 26, 2026",
+      "newer": {
+        "href": "/blog/look-up-purchase-by-order-id",
+        "label": "How to look up an in-app purchase by order ID"
+      },
+      "older": {
+        "href": "/blog/export-data-from-revenuecat",
+        "label": "How to export your data from RevenueCat"
+      }
+    },
+    "export-data-from-revenuecat": {
+      "title": "How to export your data from RevenueCat",
+      "published": "2026-10-19",
+      "published_text": "October 19, 2026",
+      "newer": {
+        "href": "/blog/in-app-purchase-vendor-shutdown",
+        "label": "What happens if your in-app purchase vendor shuts down"
+      },
+      "older": {
+        "href": "/blog/google-play-refunds-and-chargebacks",
+        "label": "How to handle Google Play refunds and chargebacks"
+      }
+    },
+    "google-play-refunds-and-chargebacks": {
+      "title": "How to handle Google Play refunds and chargebacks",
+      "published": "2026-10-19",
+      "published_text": "October 19, 2026",
+      "newer": {
+        "href": "/blog/export-data-from-revenuecat",
+        "label": "How to export your data from RevenueCat"
+      },
+      "older": {
+        "href": "/blog/storekit-2-transaction-updates",
+        "label": "How to handle StoreKit 2 Transaction.updates"
+      }
+    },
+    "storekit-2-transaction-updates": {
+      "title": "How to handle StoreKit 2 Transaction.updates",
+      "published": "2026-10-19",
+      "published_text": "October 19, 2026",
+      "newer": {
+        "href": "/blog/google-play-refunds-and-chargebacks",
+        "label": "How to handle Google Play refunds and chargebacks"
+      },
+      "older": {
+        "href": "/blog/apple-retention-messaging-api",
+        "label": "Apple's Retention Messaging API: setup, approval and offers"
+      }
+    },
+    "apple-retention-messaging-api": {
+      "title": "Apple's Retention Messaging API: setup, approval and offers",
+      "published": "2026-10-02",
+      "published_text": "October 2, 2026",
+      "newer": {
+        "href": "/blog/storekit-2-transaction-updates",
+        "label": "How to handle StoreKit 2 Transaction.updates"
+      },
+      "older": {
+        "href": "/blog/billing-grace-period-and-retry",
+        "label": "Billing grace period and account hold: recover failed renewals"
+      }
+    },
+    "billing-grace-period-and-retry": {
+      "title": "Billing grace period and account hold: recover failed renewals",
+      "published": "2026-10-02",
+      "published_text": "October 2, 2026",
+      "newer": {
+        "href": "/blog/apple-retention-messaging-api",
+        "label": "Apple's Retention Messaging API: setup, approval and offers"
+      },
+      "older": {
+        "href": "/blog/storekit-2-vs-revenuecat",
+        "label": "Do you still need RevenueCat with StoreKit 2?"
+      }
+    },
+    "storekit-2-vs-revenuecat": {
+      "title": "Do you still need RevenueCat with StoreKit 2?",
+      "published": "2026-10-02",
+      "published_text": "October 2, 2026",
+      "newer": {
+        "href": "/blog/billing-grace-period-and-retry",
+        "label": "Billing grace period and account hold: recover failed renewals"
+      },
+      "older": {
+        "href": "/blog/flutter-in-app-purchase-vs-purchases-flutter",
+        "label": "Flutter in_app_purchase vs purchases_flutter: which to use"
+      }
+    },
+    "flutter-in-app-purchase-vs-purchases-flutter": {
+      "title": "Flutter in_app_purchase vs purchases_flutter: which to use",
+      "published": "2026-10-02",
+      "published_text": "October 2, 2026",
+      "newer": {
+        "href": "/blog/storekit-2-vs-revenuecat",
+        "label": "Do you still need RevenueCat with StoreKit 2?"
+      },
+      "older": {
+        "href": "/blog/google-play-base-plans-and-offers",
+        "label": "Google Play base plans and offers explained for iOS developers"
+      }
+    },
+    "google-play-base-plans-and-offers": {
+      "title": "Google Play base plans and offers explained for iOS developers",
+      "published": "2026-10-02",
+      "published_text": "October 2, 2026",
+      "newer": {
+        "href": "/blog/flutter-in-app-purchase-vs-purchases-flutter",
+        "label": "Flutter in_app_purchase vs purchases_flutter: which to use"
+      },
+      "older": {
+        "href": "/blog/free-trial-eligibility-ios-android",
+        "label": "How to check free trial eligibility on iOS and Android"
+      }
+    },
+    "free-trial-eligibility-ios-android": {
+      "title": "How to check free trial eligibility on iOS and Android",
+      "published": "2026-10-02",
+      "published_text": "October 2, 2026",
+      "newer": {
+        "href": "/blog/google-play-base-plans-and-offers",
+        "label": "Google Play base plans and offers explained for iOS developers"
+      },
+      "older": {
+        "href": "/blog/subscription-app-pricing-guide",
+        "label": "How to price a subscription app in 2026: plans, trials, regions"
+      }
+    },
+    "subscription-app-pricing-guide": {
+      "title": "How to price a subscription app in 2026: plans, trials, regions",
+      "published": "2026-10-02",
+      "published_text": "October 2, 2026",
+      "newer": {
+        "href": "/blog/free-trial-eligibility-ios-android",
+        "label": "How to check free trial eligibility on iOS and Android"
+      },
+      "older": {
+        "href": "/blog/reduce-subscription-churn",
+        "label": "How to reduce subscription churn: voluntary and involuntary"
+      }
+    },
+    "reduce-subscription-churn": {
+      "title": "How to reduce subscription churn: voluntary and involuntary",
+      "published": "2026-10-02",
+      "published_text": "October 2, 2026",
+      "newer": {
+        "href": "/blog/subscription-app-pricing-guide",
+        "label": "How to price a subscription app in 2026: plans, trials, regions"
+      },
+      "older": {
+        "href": "/blog/lifetime-purchase-and-subscriptions",
+        "label": "How to sell a lifetime purchase next to a subscription"
+      }
+    },
+    "lifetime-purchase-and-subscriptions": {
+      "title": "How to sell a lifetime purchase next to a subscription",
+      "published": "2026-10-02",
+      "published_text": "October 2, 2026",
+      "newer": {
+        "href": "/blog/reduce-subscription-churn",
+        "label": "How to reduce subscription churn: voluntary and involuntary"
+      },
+      "older": {
+        "href": "/blog/share-subscription-across-ios-android-web",
+        "label": "How to share one subscription across iOS, Android and the web"
+      }
+    },
+    "share-subscription-across-ios-android-web": {
+      "title": "How to share one subscription across iOS, Android and the web",
+      "published": "2026-10-02",
+      "published_text": "October 2, 2026",
+      "newer": {
+        "href": "/blog/lifetime-purchase-and-subscriptions",
+        "label": "How to sell a lifetime purchase next to a subscription"
+      },
+      "older": {
+        "href": "/blog/ios-promotional-offers-signature",
+        "label": "iOS promotional offers: how the signature works and how to sign"
+      }
+    },
+    "ios-promotional-offers-signature": {
+      "title": "iOS promotional offers: how the signature works and how to sign",
+      "published": "2026-10-02",
+      "published_text": "October 2, 2026",
+      "newer": {
+        "href": "/blog/share-subscription-across-ios-android-web",
+        "label": "How to share one subscription across iOS, Android and the web"
+      },
+      "older": {
+        "href": "/blog/ios-subscription-offer-codes",
+        "label": "iOS subscription offer codes: create, redeem and track"
+      }
+    },
+    "ios-subscription-offer-codes": {
+      "title": "iOS subscription offer codes: create, redeem and track",
+      "published": "2026-10-02",
+      "published_text": "October 2, 2026",
+      "newer": {
+        "href": "/blog/ios-promotional-offers-signature",
+        "label": "iOS promotional offers: how the signature works and how to sign"
+      },
+      "older": {
+        "href": "/blog/migrate-from-adapty",
+        "label": "Migrate from Adapty to an open-source backend (FullRevenue)"
+      }
+    },
+    "migrate-from-adapty": {
+      "title": "Migrate from Adapty to an open-source backend (FullRevenue)",
+      "published": "2026-10-02",
+      "published_text": "October 2, 2026",
+      "newer": {
+        "href": "/blog/ios-subscription-offer-codes",
+        "label": "iOS subscription offer codes: create, redeem and track"
+      },
+      "older": {
+        "href": "/blog/migrate-from-qonversion",
+        "label": "Migrate from Qonversion to an open-source backend (FullRevenue)"
+      }
+    },
+    "migrate-from-qonversion": {
+      "title": "Migrate from Qonversion to an open-source backend (FullRevenue)",
+      "published": "2026-10-02",
+      "published_text": "October 2, 2026",
+      "newer": {
+        "href": "/blog/migrate-from-adapty",
+        "label": "Migrate from Adapty to an open-source backend (FullRevenue)"
+      },
+      "older": {
+        "href": "/blog/migrate-from-superwall",
+        "label": "Move off Superwall: keep its paywalls or replace them"
+      }
+    },
+    "migrate-from-superwall": {
+      "title": "Move off Superwall: keep its paywalls or replace them",
+      "published": "2026-10-02",
+      "published_text": "October 2, 2026",
+      "newer": {
+        "href": "/blog/migrate-from-qonversion",
+        "label": "Migrate from Qonversion to an open-source backend (FullRevenue)"
+      },
+      "older": {
+        "href": "/blog/paywall-ab-testing-guide",
+        "label": "Paywall A/B testing: what to test, sample size, results"
+      }
+    },
+    "paywall-ab-testing-guide": {
+      "title": "Paywall A/B testing: what to test, sample size, results",
+      "published": "2026-10-02",
+      "published_text": "October 2, 2026",
+      "newer": {
+        "href": "/blog/migrate-from-superwall",
+        "label": "Move off Superwall: keep its paywalls or replace them"
+      },
+      "older": {
+        "href": "/blog/react-native-iap-vs-expo-iap-vs-react-native-purchases",
+        "label": "react-native-iap vs expo-iap vs react-native-purchases: which to use"
+      }
+    },
+    "react-native-iap-vs-expo-iap-vs-react-native-purchases": {
+      "title": "react-native-iap vs expo-iap vs react-native-purchases: which to use",
+      "published": "2026-10-02",
+      "published_text": "October 2, 2026",
+      "newer": {
+        "href": "/blog/paywall-ab-testing-guide",
+        "label": "Paywall A/B testing: what to test, sample size, results"
+      },
+      "older": {
+        "href": "/blog/restore-purchases-ios-android",
+        "label": "Restore purchases on iOS and Android: what App Review wants"
+      }
+    },
+    "restore-purchases-ios-android": {
+      "title": "Restore purchases on iOS and Android: what App Review wants",
+      "published": "2026-10-02",
+      "published_text": "October 2, 2026",
+      "newer": {
+        "href": "/blog/react-native-iap-vs-expo-iap-vs-react-native-purchases",
+        "label": "react-native-iap vs expo-iap vs react-native-purchases: which to use"
+      },
+      "older": {
+        "href": "/blog/subscription-app-metrics",
+        "label": "Subscription app metrics that matter: MRR, churn, LTV and more"
+      }
+    },
+    "subscription-app-metrics": {
+      "title": "Subscription app metrics that matter: MRR, churn, LTV and more",
+      "published": "2026-10-02",
+      "published_text": "October 2, 2026",
+      "newer": {
+        "href": "/blog/restore-purchases-ios-android",
+        "label": "Restore purchases on iOS and Android: what App Review wants"
+      },
+      "older": {
+        "href": "/blog/subscription-upgrades-downgrades",
+        "label": "Subscription upgrades and downgrades: iOS levels, Play proration"
+      }
+    },
+    "subscription-upgrades-downgrades": {
+      "title": "Subscription upgrades and downgrades: iOS levels, Play proration",
+      "published": "2026-10-02",
+      "published_text": "October 2, 2026",
+      "newer": {
+        "href": "/blog/subscription-app-metrics",
+        "label": "Subscription app metrics that matter: MRR, churn, LTV and more"
+      },
+      "older": {
+        "href": "/blog/sandbox-testing-in-app-purchases",
+        "label": "Test in-app purchases: StoreKit, sandbox, TestFlight and Play"
+      }
+    },
+    "sandbox-testing-in-app-purchases": {
+      "title": "Test in-app purchases: StoreKit, sandbox, TestFlight and Play",
+      "published": "2026-10-02",
+      "published_text": "October 2, 2026",
+      "newer": {
+        "href": "/blog/subscription-upgrades-downgrades",
+        "label": "Subscription upgrades and downgrades: iOS levels, Play proration"
+      },
+      "older": {
+        "href": "/blog/web-to-app-funnels",
+        "label": "Web-to-app funnels: quiz, checkout and app access"
+      }
+    },
+    "web-to-app-funnels": {
+      "title": "Web-to-app funnels: quiz, checkout and app access",
+      "published": "2026-10-02",
+      "published_text": "October 2, 2026",
+      "newer": {
+        "href": "/blog/sandbox-testing-in-app-purchases",
+        "label": "Test in-app purchases: StoreKit, sandbox, TestFlight and Play"
+      },
+      "older": {
+        "href": "/blog/swiftui-subscriptions-tutorial",
+        "label": "Add subscriptions to a SwiftUI app: StoreKit 2 and FullRevenue"
+      }
+    },
+    "swiftui-subscriptions-tutorial": {
+      "title": "Add subscriptions to a SwiftUI app: StoreKit 2 and FullRevenue",
+      "published": "2026-10-01",
+      "published_text": "October 1, 2026",
+      "newer": {
+        "href": "/blog/web-to-app-funnels",
+        "label": "Web-to-app funnels: quiz, checkout and app access"
+      },
+      "older": {
+        "href": "/blog/android-google-play-billing-subscriptions",
+        "label": "Android subscriptions with Google Play Billing, Kotlin and RTDN"
+      }
+    },
+    "android-google-play-billing-subscriptions": {
+      "title": "Android subscriptions with Google Play Billing, Kotlin and RTDN",
+      "published": "2026-10-01",
+      "published_text": "October 1, 2026",
+      "newer": {
+        "href": "/blog/swiftui-subscriptions-tutorial",
+        "label": "Add subscriptions to a SwiftUI app: StoreKit 2 and FullRevenue"
+      },
+      "older": {
+        "href": "/blog/app-store-server-notifications-v2",
+        "label": "App Store Server Notifications V2: setup and notification types"
+      }
+    },
+    "app-store-server-notifications-v2": {
+      "title": "App Store Server Notifications V2: setup and notification types",
+      "published": "2026-10-01",
+      "published_text": "October 1, 2026",
+      "newer": {
+        "href": "/blog/android-google-play-billing-subscriptions",
+        "label": "Android subscriptions with Google Play Billing, Kotlin and RTDN"
+      },
+      "older": {
+        "href": "/blog/apple-free-trial-toggle-rejection",
+        "label": "Apple free trial toggle rejection: what to ship instead (2026)"
+      }
+    },
+    "apple-free-trial-toggle-rejection": {
+      "title": "Apple free trial toggle rejection: what to ship instead (2026)",
+      "published": "2026-10-01",
+      "published_text": "October 1, 2026",
+      "newer": {
+        "href": "/blog/app-store-server-notifications-v2",
+        "label": "App Store Server Notifications V2: setup and notification types"
+      },
+      "older": {
+        "href": "/blog/apple-refund-requests-consumption-info",
+        "label": "Apple refund requests: CONSUMPTION_REQUEST and how to answer it"
+      }
+    },
+    "apple-refund-requests-consumption-info": {
+      "title": "Apple refund requests: CONSUMPTION_REQUEST and how to answer it",
+      "published": "2026-10-01",
+      "published_text": "October 1, 2026",
+      "newer": {
+        "href": "/blog/apple-free-trial-toggle-rejection",
+        "label": "Apple free trial toggle rejection: what to ship instead (2026)"
+      },
+      "older": {
+        "href": "/blog/flutter-in-app-purchases-tutorial",
+        "label": "Flutter in-app purchases and subscriptions with purchases_flutter"
+      }
+    },
+    "flutter-in-app-purchases-tutorial": {
+      "title": "Flutter in-app purchases and subscriptions with purchases_flutter",
+      "published": "2026-10-01",
+      "published_text": "October 1, 2026",
+      "newer": {
+        "href": "/blog/apple-refund-requests-consumption-info",
+        "label": "Apple refund requests: CONSUMPTION_REQUEST and how to answer it"
+      },
+      "older": {
+        "href": "/blog/free-trial-timeline-paywall",
+        "label": "Free trial timeline paywall: why it works and how to build it"
+      }
+    },
+    "free-trial-timeline-paywall": {
+      "title": "Free trial timeline paywall: why it works and how to build it",
+      "published": "2026-10-01",
+      "published_text": "October 1, 2026",
+      "newer": {
+        "href": "/blog/flutter-in-app-purchases-tutorial",
+        "label": "Flutter in-app purchases and subscriptions with purchases_flutter"
+      },
+      "older": {
+        "href": "/blog/hard-paywall-vs-freemium",
+        "label": "Hard paywall vs freemium: conversion and revenue data"
+      }
+    },
+    "hard-paywall-vs-freemium": {
+      "title": "Hard paywall vs freemium: conversion and revenue data",
+      "published": "2026-10-01",
+      "published_text": "October 1, 2026",
+      "newer": {
+        "href": "/blog/free-trial-timeline-paywall",
+        "label": "Free trial timeline paywall: why it works and how to build it"
+      },
+      "older": {
+        "href": "/blog/multi-page-paywalls",
+        "label": "Multi-page paywalls vs single page: the 2026 data and layout"
+      }
+    },
+    "multi-page-paywalls": {
+      "title": "Multi-page paywalls vs single page: the 2026 data and layout",
+      "published": "2026-10-01",
+      "published_text": "October 1, 2026",
+      "newer": {
+        "href": "/blog/hard-paywall-vs-freemium",
+        "label": "Hard paywall vs freemium: conversion and revenue data"
+      },
+      "older": {
+        "href": "/blog/onboarding-quiz-before-paywall",
+        "label": "Onboarding quiz before a paywall: steps, order and why it works"
+      }
+    },
+    "onboarding-quiz-before-paywall": {
+      "title": "Onboarding quiz before a paywall: steps, order and why it works",
+      "published": "2026-10-01",
+      "published_text": "October 1, 2026",
+      "newer": {
+        "href": "/blog/multi-page-paywalls",
+        "label": "Multi-page paywalls vs single page: the 2026 data and layout"
+      },
+      "older": {
+        "href": "/blog/paywall-best-practices-2026",
+        "label": "Paywall best practices for 2026: what the data says"
+      }
+    },
+    "paywall-best-practices-2026": {
+      "title": "Paywall best practices for 2026: what the data says",
+      "published": "2026-10-01",
+      "published_text": "October 1, 2026",
+      "newer": {
+        "href": "/blog/onboarding-quiz-before-paywall",
+        "label": "Onboarding quiz before a paywall: steps, order and why it works"
+      },
+      "older": {
+        "href": "/blog/paywall-exit-offers",
+        "label": "Paywall exit offers: discount after a cancelled purchase"
+      }
+    },
+    "paywall-exit-offers": {
+      "title": "Paywall exit offers: discount after a cancelled purchase",
+      "published": "2026-10-01",
+      "published_text": "October 1, 2026",
+      "newer": {
+        "href": "/blog/paywall-best-practices-2026",
+        "label": "Paywall best practices for 2026: what the data says"
+      },
+      "older": {
+        "href": "/blog/react-native-expo-subscriptions-tutorial",
+        "label": "React Native and Expo subscriptions with react-native-purchases"
+      }
+    },
+    "react-native-expo-subscriptions-tutorial": {
+      "title": "React Native and Expo subscriptions with react-native-purchases",
+      "published": "2026-10-01",
+      "published_text": "October 1, 2026",
+      "newer": {
+        "href": "/blog/paywall-exit-offers",
+        "label": "Paywall exit offers: discount after a cancelled purchase"
+      },
+      "older": {
+        "href": "/blog/revenuecat-pricing-explained",
+        "label": "RevenueCat pricing in 2026, explained (and how to pay less)"
+      }
+    },
+    "revenuecat-pricing-explained": {
+      "title": "RevenueCat pricing in 2026, explained (and how to pay less)",
+      "published": "2026-10-01",
+      "published_text": "October 1, 2026",
+      "newer": {
+        "href": "/blog/react-native-expo-subscriptions-tutorial",
+        "label": "React Native and Expo subscriptions with react-native-purchases"
+      },
+      "older": {
+        "href": "/blog/self-hosted-in-app-purchase-server",
+        "label": "Self-hosting an in-app purchase backend: when, cost, how to run"
+      }
+    },
+    "self-hosted-in-app-purchase-server": {
+      "title": "Self-hosting an in-app purchase backend: when, cost, how to run",
+      "published": "2026-10-01",
+      "published_text": "October 1, 2026",
+      "newer": {
+        "href": "/blog/revenuecat-pricing-explained",
+        "label": "RevenueCat pricing in 2026, explained (and how to pay less)"
+      },
+      "older": {
+        "href": "/blog/web-checkout-for-ios-apps-stripe",
+        "label": "Selling iOS subscriptions on the web with Stripe in 2026"
+      }
+    },
+    "web-checkout-for-ios-apps-stripe": {
+      "title": "Selling iOS subscriptions on the web with Stripe in 2026",
+      "published": "2026-10-01",
+      "published_text": "October 1, 2026",
+      "newer": {
+        "href": "/blog/self-hosted-in-app-purchase-server",
+        "label": "Self-hosting an in-app purchase backend: when, cost, how to run"
+      },
+      "older": {
+        "href": "/blog/server-side-receipt-validation",
+        "label": "Server-side in-app purchase validation: App Store and Google Play"
+      }
+    },
+    "server-side-receipt-validation": {
+      "title": "Server-side in-app purchase validation: App Store and Google Play",
+      "published": "2026-10-01",
+      "published_text": "October 1, 2026",
+      "newer": {
+        "href": "/blog/web-checkout-for-ios-apps-stripe",
+        "label": "Selling iOS subscriptions on the web with Stripe in 2026"
+      },
+      "older": {
+        "href": "/blog/weekly-vs-annual-subscriptions",
+        "label": "Weekly vs annual subscriptions: which earns more in 2026"
+      }
+    },
+    "weekly-vs-annual-subscriptions": {
+      "title": "Weekly vs annual subscriptions: which earns more in 2026",
+      "published": "2026-10-01",
+      "published_text": "October 1, 2026",
+      "newer": {
+        "href": "/blog/server-side-receipt-validation",
+        "label": "Server-side in-app purchase validation: App Store and Google Play"
+      },
+      "older": {
+        "href": "/blog/how-revenuecat-compatible-works",
+        "label": "How FullRevenue stays compatible with the RevenueCat SDK"
+      }
+    },
+    "how-revenuecat-compatible-works": {
+      "title": "How FullRevenue stays compatible with the RevenueCat SDK",
+      "published": "2026-09-30",
+      "published_text": "September 30, 2026",
+      "newer": {
+        "href": "/blog/weekly-vs-annual-subscriptions",
+        "label": "Weekly vs annual subscriptions: which earns more in 2026"
+      },
+      "older": {
+        "href": "/blog/introducing-fullrevenue",
+        "label": "Introducing FullRevenue, an open-source backend for in-app purchases"
+      }
+    },
+    "introducing-fullrevenue": {
+      "title": "Introducing FullRevenue, an open-source backend for in-app purchases",
+      "published": "2026-09-30",
+      "published_text": "September 30, 2026",
+      "newer": {
+        "href": "/blog/how-revenuecat-compatible-works",
+        "label": "How FullRevenue stays compatible with the RevenueCat SDK"
+      },
+      "older": {
+        "href": "/blog/migrating-from-revenuecat-without-data-loss",
+        "label": "Migrating from RevenueCat without losing a subscriber"
+      }
+    },
+    "migrating-from-revenuecat-without-data-loss": {
+      "title": "Migrating from RevenueCat without losing a subscriber",
+      "published": "2026-09-30",
+      "published_text": "September 30, 2026",
+      "newer": {
+        "href": "/blog/introducing-fullrevenue",
+        "label": "Introducing FullRevenue, an open-source backend for in-app purchases"
+      },
+      "older": {
+        "href": "/blog/self-host-fullrevenue-in-5-minutes",
+        "label": "Self-host FullRevenue in 5 minutes"
+      }
+    },
+    "self-host-fullrevenue-in-5-minutes": {
+      "title": "Self-host FullRevenue in 5 minutes",
+      "published": "2026-09-30",
+      "published_text": "September 30, 2026",
+      "newer": {
+        "href": "/blog/migrating-from-revenuecat-without-data-loss",
+        "label": "Migrating from RevenueCat without losing a subscriber"
+      },
+      "older": {
+        "href": "/blog/why-we-forked-the-revenuecat-sdks",
+        "label": "Why we forked the RevenueCat SDKs"
+      }
+    },
+    "why-we-forked-the-revenuecat-sdks": {
+      "title": "Why we forked the RevenueCat SDKs",
+      "published": "2026-09-30",
+      "published_text": "September 30, 2026",
+      "newer": {
+        "href": "/blog/self-host-fullrevenue-in-5-minutes",
+        "label": "Self-host FullRevenue in 5 minutes"
+      },
+      "older": null
+    }
+  },
+  "order": [
+    "family-sharing-in-app-subscriptions",
+    "google-play-acknowledge-purchases",
+    "flutter-paywall",
+    "storekit-2-check-subscription-status",
+    "submit-first-in-app-purchase-for-review",
+    "sync-subscription-status-to-your-backend",
+    "google-play-pending-purchases",
+    "app-store-transaction-history-nodejs",
+    "leave-revenuecat-flutter-react-native",
+    "apple-win-back-offers",
+    "sell-credits-in-app-purchases",
+    "in-app-products-not-loading",
+    "google-play-billing-library-8-migration",
+    "look-up-purchase-by-order-id",
+    "in-app-purchase-vendor-shutdown",
+    "export-data-from-revenuecat",
+    "google-play-refunds-and-chargebacks",
+    "storekit-2-transaction-updates",
+    "apple-retention-messaging-api",
+    "billing-grace-period-and-retry",
+    "storekit-2-vs-revenuecat",
+    "flutter-in-app-purchase-vs-purchases-flutter",
+    "google-play-base-plans-and-offers",
+    "free-trial-eligibility-ios-android",
+    "subscription-app-pricing-guide",
+    "reduce-subscription-churn",
+    "lifetime-purchase-and-subscriptions",
+    "share-subscription-across-ios-android-web",
+    "ios-promotional-offers-signature",
+    "ios-subscription-offer-codes",
+    "migrate-from-adapty",
+    "migrate-from-qonversion",
+    "migrate-from-superwall",
+    "paywall-ab-testing-guide",
+    "react-native-iap-vs-expo-iap-vs-react-native-purchases",
+    "restore-purchases-ios-android",
+    "subscription-app-metrics",
+    "subscription-upgrades-downgrades",
+    "sandbox-testing-in-app-purchases",
+    "web-to-app-funnels",
+    "swiftui-subscriptions-tutorial",
+    "android-google-play-billing-subscriptions",
+    "app-store-server-notifications-v2",
+    "apple-free-trial-toggle-rejection",
+    "apple-refund-requests-consumption-info",
+    "flutter-in-app-purchases-tutorial",
+    "free-trial-timeline-paywall",
+    "hard-paywall-vs-freemium",
+    "multi-page-paywalls",
+    "onboarding-quiz-before-paywall",
+    "paywall-best-practices-2026",
+    "paywall-exit-offers",
+    "react-native-expo-subscriptions-tutorial",
+    "revenuecat-pricing-explained",
+    "self-hosted-in-app-purchase-server",
+    "web-checkout-for-ios-apps-stripe",
+    "server-side-receipt-validation",
+    "weekly-vs-annual-subscriptions",
+    "how-revenuecat-compatible-works",
+    "introducing-fullrevenue",
+    "migrating-from-revenuecat-without-data-loss",
+    "self-host-fullrevenue-in-5-minutes",
+    "why-we-forked-the-revenuecat-sdks"
+  ]
+}

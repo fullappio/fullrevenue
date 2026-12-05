@@ -1,0 +1,85 @@
+{
+  "groups": [
+    {
+      "id": "fullrevenue-vs-the-alternatives",
+      "title": "FullRevenue vs the alternatives",
+      "intro": null,
+      "cards": [
+        {
+          "href": "/compare/fullrevenue-vs-revenuecat",
+          "title": "FullRevenue vs RevenueCat",
+          "text": "Same SDK, open source, free until $10K a month. Where RevenueCat is still ahead."
+        },
+        {
+          "href": "/compare/fullrevenue-vs-adapty",
+          "title": "FullRevenue vs Adapty",
+          "text": "Open source and free until $10K a month, or a hosted growth suite with SOC 2. The honest split."
+        },
+        {
+          "href": "/compare/fullrevenue-vs-qonversion",
+          "title": "FullRevenue vs Qonversion",
+          "text": "A hosted 0.8% plan with everything included, or an open-source backend that is free until $10K a month."
+        },
+        {
+          "href": "/compare/fullrevenue-vs-superwall",
+          "title": "FullRevenue vs Superwall",
+          "text": "Superwall bills only on paywall revenue. FullRevenue is open source and free until $10K a month."
+        },
+        {
+          "href": "/compare/fullrevenue-vs-apphud",
+          "title": "FullRevenue vs Apphud",
+          "text": "A percentage of all revenue with a monthly minimum, or open source with a cap at $999."
+        }
+      ]
+    },
+    {
+      "id": "head-to-head",
+      "title": "Head to head",
+      "intro": "Two hosted vendors side by side, with FullRevenue as the open-source third column.",
+      "cards": [
+        {
+          "href": "/compare/revenuecat-vs-adapty",
+          "title": "RevenueCat vs Adapty",
+          "text": "A fair head-to-head: RevenueCat&#39;s breadth against Adapty&#39;s free tier and growth tools."
+        },
+        {
+          "href": "/compare/revenuecat-vs-superwall",
+          "title": "RevenueCat vs Superwall",
+          "text": "RevenueCat bills on all tracked revenue. Superwall bills on paywall revenue. A fair look."
+        },
+        {
+          "href": "/compare/revenuecat-vs-qonversion",
+          "title": "RevenueCat vs Qonversion",
+          "text": "RevenueCat&#39;s reach against Qonversion&#39;s 0.8% all-in plan, with an open-source option."
+        },
+        {
+          "href": "/compare/revenuecat-vs-stripe",
+          "title": "RevenueCat vs Stripe",
+          "text": "Stripe charges cards on the web; RevenueCat runs store purchases. When you need each, and how they work together."
+        },
+        {
+          "href": "/compare/revenuecat-vs-superwall-vs-fullrevenue",
+          "title": "RevenueCat vs Superwall vs FullRevenue",
+          "text": "All three in one table: 1% of all revenue, 1% of paywall revenue, or 0.5% capped at $999."
+        }
+      ]
+    },
+    {
+      "id": "alternatives",
+      "title": "Alternatives",
+      "intro": null,
+      "cards": [
+        {
+          "href": "/revenuecat-alternative",
+          "title": "The open-source RevenueCat alternative",
+          "text": "Keep the RevenueCat SDK, change one line, and start for free on FullRevenue Cloud."
+        },
+        {
+          "href": "/revenuecat-alternatives",
+          "title": "Best RevenueCat alternatives in 2026",
+          "text": "Every credible option compared on price, open source and features."
+        }
+      ]
+    }
+  ]
+}

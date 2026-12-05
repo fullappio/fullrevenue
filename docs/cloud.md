@@ -1,0 +1,328 @@
+# FullRevenue Cloud (Cloudflare Workers)
+
+> **Inherited runbook.** This is the runbook of the former RevenueDot Cloud (the TypeScript server, Postgres through Hyperdrive, the `cf` CLI, the Circo Cloudflare account), with product names renamed. Hosts, zones, accounts and prices below describe that deployment, not FullRevenue's. FullRevenue runs the Rust Worker with D1 on the owner's accounts: `dev` → https://up.mabza.dev (account Mabza), `main` → https://up.vocostar.com (account Vocostar); its runbook replaces this file in phase 4 of [`prd/fullrevenue/PRD.md`](../prd/fullrevenue/PRD.md).
+
+FullRevenue Cloud is the same Hono app as self-host, run on Cloudflare Workers with Postgres through Hyperdrive. It has
+been live since 2026-09-30: sign-up is open at https://up.vocostar.com. Building and testing are free with no card;
+an account starts Pro (a card on file, $0 until its apps make $10,000 a month) when its apps go live.
+Everything is built and deployed with the [`cf` CLI](https://www.npmjs.com/package/cf) (not wrangler), on the
+Cloudflare account **Circo** (`5a8f4d72ace5f438725e1dfd1b0380ff`), zone `vocostar.com`. Production deploys run from
+GitHub Actions on every push to `main` (see [Deploy](#deploy)).
+
+| Host | Worker | Source | What it serves |
+| --- | --- | --- | --- |
+| https://up.vocostar.com | `fullrevenue` | `apps/server` | The whole API (SDK `/v1`, REST `/v2`, `/auth`, OAuth, `/.well-known`) |
+| https://up.vocostar.com | `fullrevenue` | `apps/server` + `apps/dashboard` | The dashboard (static assets, single-page fallback) plus same-origin API calls |
+| https://mcp.example.com | `fullrevenue-mcp` | [crates/fr-mcp](https://github.com/fullappio/fullrevenue/tree/main/crates/fr-mcp) | The hosted MCP server (`/mcp`), pointed at `https://up.vocostar.com` |
+| https://github.com/fullappio/fullrevenue | `fullrevenue-site` | `apps/site` | The marketing site and docs (static assets), plus `/api/*`: the contact-sales form and the sales voice agent |
+
+| Piece | Where |
+| --- | --- |
+| Worker entry | `apps/server/src/entry.worker.ts` |
+| Config | `apps/server/cloudflare.config.ts` (worker, domains, cron, bindings) and `apps/server/vite.config.ts` (bundling, dashboard assets) |
+| Workers build of the db package | `packages/db/src/worker.ts` (picked by the `workerd` export condition) |
+| Postgres | Railway `production` environment, through the Hyperdrive config `fullrevenue` (id `29af8eac2bfb43fe801c51d5bd20ee33`) |
+| Migrations | `scripts/migrate.ts` (`pnpm migrate`), run from Node before each deploy |
+| Deploy | `scripts/deploy-cloud.sh` (`pnpm deploy:cloud`) |
+| Smoke test | `scripts/smoke-cloud.mjs <base URL>` |
+
+Two plans since 2026-10-05: **Pro** ($0 until an account's apps make $10,000 a month, then 0.5% of revenue above $10,000,
+never more than $999 a month) and **Enterprise** (custom, from $50,000 a year). An account starts with no plan (`none`,
+the build stage) until it starts Pro (`billing_accounts`, `prd/cloud-billing/PRD.md`). `/auth/me` returns
+`account: { edition: "cloud", plan, billing_status }` on the cloud build. Billing stays off (the Billing page says "not set
+up yet") until the Stripe secrets below are set.
+
+## Requirements
+
+- **Node 24** (`.nvmrc`; CI uses the same file). `cf` itself needs Node 22.18 or newer: it loads `cloudflare.config.ts`
+  with Node's module hooks and refuses older versions.
+- **`cf auth login`** as a user with access to the Circo account. The account is selected by `accountId` in each
+  `cloudflare.config.ts` (the Circo id); set `CLOUDFLARE_ACCOUNT_ID` to override it. Run `cf` from the folder that has
+  the `cloudflare.config.ts` so it picks up that account.
+- `WRANGLER_DOCKER_BIN=false` if Docker is installed but not running: the Vite plugin otherwise waits forever on
+  `docker image ls`. The deploy scripts set it; none of the workers use containers.
+
+## Local development
+
+No local Postgres. Use the Railway Postgres in the `development` environment (project FullRevenue) with a database of your own on it. The `production` environment is only for FullRevenue Cloud.
+
+```sh
+source ~/.config/fullrevenue/dev.env            # FULLREVENUE_DEV_DATABASE_URL; never print or commit it
+psql "$FULLREVENUE_DEV_DATABASE_URL" -c 'CREATE DATABASE fr_yourname'
+export FULLREVENUE_LOCAL_DATABASE_URL=$(node -e 'const u=new URL(process.env.FULLREVENUE_DEV_DATABASE_URL);u.pathname="/fr_yourname";console.log(u.toString())')
+pnpm migrate "$FULLREVENUE_LOCAL_DATABASE_URL"
+pnpm --filter @revenuedot/dashboard build      # the worker serves apps/dashboard/dist
+cd apps/server && pnpm exec cf dev             # prints the local URL (http://localhost:5173 unless taken)
+node ../../scripts/smoke-cloud.mjs http://localhost:5173
+```
+
+- `cf dev` connects the `HYPERDRIVE` binding to `FULLREVENUE_LOCAL_DATABASE_URL`.
+- Set `FULLREVENUE_API_URL` and `FULLREVENUE_PUBLIC_URL` to the local URL in the shell that runs `cf dev` (for example
+  `FULLREVENUE_API_URL=http://localhost:5615 FULLREVENUE_PUBLIC_URL=http://localhost:5615 pnpm exec cf dev --port 5615`).
+  Without them, SDK snippets, paywall assets, web pay pages and email links point at api. and up.vocostar.com.
+  `.dev.vars` only fills secrets declared in `cloudflare.config.ts`, so these do not work from there.
+- To test response signing, put `FULLREVENUE_SIGNING_KEY=...` (from `pnpm tsx scripts/signing-keygen.ts`) in
+  `apps/server/.dev.vars` (gitignored) and restart `cf dev`.
+- The smoke test signs up, creates a Test Store app, a product and a secret key, makes a test purchase, reads the
+  subscriber back and verifies its `X-Signature`, checks the dashboard and runs the scheduled handler through the local
+  explorer (`POST /cdn-cgi/local/explorer/api/local/scheduled?worker=fullrevenue`). Drop your database when you are done.
+
+### FullRevenue AI locally
+Each conversation is a Cloudflare Agents Durable Object (`AssistantAgent`, prd/ai-assistant/PRD.md). Workers AI has no
+local simulation, so `cf dev` calls the real model (billed to the Circo account). To test without model calls, run the
+scripted fake model instead:
+
+```sh
+cd apps/server && FULLREVENUE_ASSISTANT_FAKE=1 WRANGLER_DOCKER_BIN=false pnpm exec cf dev --port 5409
+cd apps/dashboard && node e2e/do-smoke.mjs http://localhost:5409
+```
+
+The smoke test asks a question, reloads (the transcript comes back from the Durable Object), approves a grant, approves
+a grant asked together with a customer lookup (the lookup's result must be stored before the approval), checks the audit
+log, checks that another user and a signed-out browser cannot open the conversation's socket, and deletes it.
+`FULLREVENUE_ASSISTANT_FAKE` is read only when set in the shell that runs `cf dev`; never set it for a deploy.
+Approval cards are signed with `FULLREVENUE_ENCRYPTION_KEY` (else `FULLREVENUE_SIGNING_KEY`). The Durable Object keeps
+the transcript the browser sends, so without either key it offers no write tools: put `FULLREVENUE_SIGNING_KEY` in
+`.dev.vars` (above) before the smoke test. Production has the signing key.
+
+## Deploy
+
+```sh
+pnpm deploy:cloud --dry-run    # builds and bundles, no migrations, no upload
+pnpm deploy:cloud              # dashboard build, Hyperdrive lookup, migrations, cf deploy
+node scripts/smoke-cloud.mjs https://up.vocostar.com --read-only --app https://up.vocostar.com \
+  --public-key gXdn2hmqR/TbdtQwK02laE0YgFz0Rtf918LICLrgZhg=
+```
+
+Production deploys run from GitHub Actions (`.github/workflows/deploy.yml`) on every push to `main` once CI passes, with
+the GitHub `production` environment's secrets. The workflow looks at the changed paths: server, dashboard, package and
+migration changes run migrations, deploy the Worker and run the read-only smoke test above against production; site,
+design and brand changes deploy the site, alongside the server. CI is skipped when the merged tree is the one its pull
+request's CI already passed (main did not move between the two); otherwise the full CI runs first. `scripts/deploy-cloud.sh` reads the production URL from `CLOUD_DATABASE_URL`
+(a manual deploy must set it too). Unless `FULLREVENUE_HYPERDRIVE_ID`
+is set (CI sets it), it looks up the Hyperdrive config named `fullrevenue` and passes its id to
+`cloudflare.config.ts` as `FULLREVENUE_HYPERDRIVE_ID`. If there is none, it creates one, writing the connection details
+to a mode-600 temp file that it deletes. Deploy from a clean checkout of `main`: the script deploys and migrates whatever
+is in the working tree. Never run the full smoke test against production; `--read-only` makes no writes.
+
+The response-signing root key is the secret `FULLREVENUE_SIGNING_KEY` (public key
+`gXdn2hmqR/TbdtQwK02laE0YgFz0Rtf918LICLrgZhg=`). It was uploaded on the first deploy with
+`pnpm deploy:cloud --secrets-file <file>`; later versions keep it. The master copy is kept in the team's password
+manager, not on disk. To rotate it, write a new key to a temp file, pass it with the same flag, then delete the file.
+**Rotate it only after the sealed secrets have moved to their own key (below)**: today they are sealed with a key derived
+from it, and a new signing key alone would make every saved store key and integration token unreadable.
+
+### Sealed secrets and key rotation
+
+Every store secret (the App Store In-App Purchase and App Store Connect `.p8` keys, the Play service account JSON,
+Apple and Amazon shared secrets, Stripe, Paddle, Roku and Galaxy keys), integration and export credentials and two-factor
+secrets are sealed with AES-256-GCM (`apps/server/src/services/secrets.ts`). `apps.credentials` holds only what is not
+secret (key ids, issuer ids, bundle ids). The key is `FULLREVENUE_ENCRYPTION_KEY` when set, else one derived from
+`FULLREVENUE_SIGNING_KEY`; Cloud uses the derived one. Each sealed value starts `v1:<key id>:`, where the key id is the
+first 8 hex characters of the SHA-256 of the raw key. Migration 0041 needs no step: the cron tick moves any plain store
+secret into `apps.secrets` and seals it (`services/seal-backfill.ts`, it logs counts and app ids only).
+
+To rotate the key (or to move Cloud off the derived key before rotating the signing key):
+
+1. Make a key: `openssl rand -base64 32`, saved in 1Password (vault `FullRevenue`). Its id:
+   `printf %s "$NEW" | base64 -d | shasum -a 256 | cut -c1-8`.
+2. Set the Worker secret `FULLREVENUE_ENCRYPTION_KEY` to `NEW,OLD` (new first; leave `OLD` out when moving off the
+   derived key, which stays readable while `FULLREVENUE_SIGNING_KEY` is unchanged):
+   `printf %s "$NEW,$OLD" | cf workers secrets put FULLREVENUE_ENCRYPTION_KEY --worker fullrevenue`. The first key seals,
+   every key opens.
+3. Within a few minutes the tick seals every value again with the new key (apps, integrations, data export jobs,
+   two-factor secrets, server moves, archive export and import keys, SSO client secrets). Check read-only on production
+   that nothing is left with another id: run
+   `select count(*) from <table> where <column> like 'v1:%' and split_part(<column>, ':', 2) <> '<new id>'` for
+   `apps.secrets`, `integrations.secrets`, `export_jobs.secrets`, `users.totp_secret`, `project_moves.secrets`,
+   `project_exports.secret_key`, `project_imports.secret_key` and `ee_sso_connections.secret`. All must be 0.
+4. Set the secret to `NEW` alone. Only now may `FULLREVENUE_SIGNING_KEY` be rotated.
+
+A value sealed with a key the server no longer has cannot be opened: the app's Check credentials says so and the
+developer enters the key again. The backfill leaves such rows untouched and logs their ids.
+
+Every AI feature uses the Vercel AI Gateway with `openai/gpt-6-luna` and medium reasoning when the Worker has the secret
+`AI_GATEWAY_API_KEY`: "Generate with AI" on paywalls, funnels' "Build with AI", FullRevenue AI (the assistant and its
+Create with AI flows for products, experiments and targeting) and the insights. **The key also moves FullRevenue AI on
+Cloud from Workers AI (Kimi K2.6, billed to the Circo account) to GPT-6 Luna billed per token through the gateway.**
+Without the key everything falls back to Workers AI. The deploy script puts the key on the Worker after each deploy when
+the variable is set (CI: the GitHub `production` secret `AI_GATEWAY_API_KEY`, scoped to the deploy step; a manual run:
+`prod.env`), with the per-secret API, so other secrets stay; it then checks by name that `FULLREVENUE_SIGNING_KEY` and
+`AI_GATEWAY_API_KEY` are still on the Worker. To rotate it, update the GitHub secret and redeploy. Removing the GitHub
+secret leaves the Worker's copy; delete it with `cf workers secrets delete AI_GATEWAY_API_KEY --worker fullrevenue`.
+
+The site and the MCP server also deploy from CI: a push to `main` in [fullappio/fullrevenue](https://github.com/fullappio/fullrevenue)
+runs its `deploy-site.yml` (docs checks, then the site), and a push to `main` in
+[crates/fr-mcp](https://github.com/fullappio/fullrevenue/tree/main/crates/fr-mcp) runs its `ci.yml` (tests, deploy, then a live check). By hand:
+
+```sh
+pnpm --filter site run deploy               # Astro build, checks, then cf deploy --prebuilt (apps/site/cloudflare.config.ts)
+cd ../mcp && pnpm run deploy                # cf deploy (mcp/cloudflare.config.ts)
+```
+
+The site's build reads the docs repo at `../docs` (override with `DOCS_DIR`). `cf build` on its own would run
+`astro build` without the Pagefind step, so the site's deploy script runs its own build and packages `dist/` with the
+Cloudflare Vite plugin.
+
+## Voice agent
+
+The sales voice agent runs on ElevenLabs (agent `agent_0801m3xdj6pqffnshp716p97jccc`, Twilio number
+`phnum_9001m3zasth9e6r8j4mtkc4m3pfh`). Its webhooks and tools are served by the site Worker, `apps/site/worker/agent.ts`:
+
+| Route | Used by ElevenLabs as |
+| --- | --- |
+| `POST /api/agent/init` | Conversation initiation webhook (inbound calls): the caller's lead record as dynamic variables |
+| `POST /api/agent/lookup`, `/meeting`, `/send_info`, `GET /api/agent/docs?q=` | Server tools, with header `x-agent-token` |
+| `POST /api/agent/postcall` | Post-call webhook, signed with `ElevenLabs-Signature` |
+
+- **Secrets** on worker `fullrevenue-site`: `AGENT_TOKEN`, `ELEVENLABS_WEBHOOK_SECRET`, `ELEVENLABS_API_KEY`. They are not
+  declared in `cloudflare.config.ts`, so deploys keep them. Without them the routes answer 503 and no calls go out.
+- **Outbound calls:** a contact-sales lead scored hot or warm, with a valid phone number, is called at once, only
+  between 8am and 8pm in their time zone (from the phone number's country). The sales email says when and why a lead
+  was not called.
+- **Data** (D1 `fullrevenue-leads`): `sales_meetings`, `agent_calls`, and `sales_leads.outbound_conversation_id`.
+
+## Zone settings
+
+- Custom domains (apex, `www`, `app`, `api`, `mcp`) are attached by `cf deploy` from each `cloudflare.config.ts`; each
+  gets a proxied DNS record and a Google Trust Services edge certificate.
+- The `www.` host → the apex is a Single Redirect rule in the zone's
+  `http_request_dynamic_redirect` phase (301, path and query kept).
+- The site sends HSTS and its security headers from `apps/site/public/_headers`.
+- `http://` requests on every host answer 301 to `https://` (checked 2026-09-30). `up.vocostar.com` sends
+  `Strict-Transport-Security: max-age=31536000; includeSubDomains`. Change zone settings with
+  `cf zones settings edit <setting> -z vocostar.com`.
+
+## Hosted web pages and custom domains (manual steps, need Kai's approval)
+
+Purchase links, funnels and redemption links (`prd/web-billing/PRD.md`) are served by the `fullrevenue` Worker. Until the
+steps below are done, Cloud serves them at `https://up.vocostar.com/pay/<project>/<page>` (the default `payUrl` in
+`entry.worker.ts`), which works today without any account change.
+
+1. **`pay.vocostar.com`** (nicer links): add `pay.vocostar.com` to `domains` in `apps/server/cloudflare.config.ts`
+   (`cf deploy` then creates the proxied DNS record and the certificate) and set the Worker variable
+   `FULLREVENUE_PAY_URL=https://pay.vocostar.com`. The Worker already serves any host other than `app.` at the root
+   (`entry.worker.ts`), and `app.ts` serves the pay host's paths without the `/pay` prefix. Existing links on
+   `up.vocostar.com/pay/…` keep working.
+2. **Customers' custom domains** (Cloudflare for SaaS, on the `vocostar.com` zone):
+   - Enable Cloudflare for SaaS on the zone and create a fallback origin, for example `domains.vocostar.com`
+     (a proxied DNS record; the Worker route `*/*` on the zone's custom hostnames, or a route for the fallback host,
+     sends the traffic to the `fullrevenue` Worker).
+   - Set `FULLREVENUE_CUSTOM_DOMAIN_TARGET=domains.vocostar.com`, so the dashboard tells customers to CNAME there.
+   - For each customer domain that the dashboard shows as verified (CNAME and TXT checked by the server), add a custom
+     hostname: SSL/TLS → Custom Hostnames → Add, the customer's hostname, HTTP DCV. The certificate is issued once the
+     CNAME resolves. Automating this needs an API token with "SSL and Certificates: Edit" on the zone, which is an
+     account change; until then it is done by hand.
+   - Self-hosted servers need none of this: the custom domain points at the server, which answers the verified host.
+3. **Verified Metrics custom domains** use the same fallback origin and custom hostnames. With the Worker secrets
+   `FULLREVENUE_CF_SAAS_ZONE_ID` (the `vocostar.com` zone id) and `FULLREVENUE_CF_SAAS_API_TOKEN` (a token with
+   "SSL and Certificates: Edit" on that zone, Cloudflare for SaaS enabled), Verify on the Verified Metrics tab adds and
+   checks the custom hostname itself. Until both are set (the current API token gets "Authentication error" on custom
+   hostnames), add the hostname by hand as in step 2 for each domain the dashboard shows as verified; the dashboard tells
+   the developer the certificate is added by hand.
+
+## Cloud billing on FullRevenue's own Stripe account (live since 2026-10-03)
+
+Spec: `prd/cloud-billing/PRD.md`. Live mode is on: the Worker has a live restricted key with `FULLREVENUE_BILLING_LIVE=true`,
+so Upgrade charges real cards. The Stripe account is **FullRevenue** (`acct_1UM8tn5EyLfuSyjA`, Circo); the test copy is the
+sandbox **FullRevenue sandbox** (`acct_1UMD6673qxAZFIVo`). Keys live in `apps/server/.env.production.local` (live) and
+`apps/server/.env.local` (sandbox), gitignored, master copies in 1Password `FullRevenue`.
+
+What exists in Stripe (live and sandbox):
+1. **Billing Meter** `fullrevenue_cloud_bill_cents`: aggregation **Last**, customer mapping `stripe_customer_id`, value key `value`.
+2. **Product** FullRevenue Pro (renamed from "FullRevenue Cloud Standard" on 2026-10-05; rename it in the Stripe
+   dashboard, live and sandbox, so Checkout, invoices and receipts say Pro), monthly **metered** price of **$0.01 per unit** on that meter (the server reports the
+   month's bill in cents, so the invoice equals the bill).
+3. **Customer Portal** (default configuration): cancel at end of billing period, invoice history, payment-method updates.
+4. **Webhook** `https://up.vocostar.com/v2/billing/stripe/webhook` with `checkout.session.completed`,
+   `customer.subscription.created|updated|deleted`, `invoice.created|finalized|paid|payment_failed|voided|marked_uncollectible`.
+   DataFast has its own endpoint on the live account for revenue attribution (`docs/analytics.md`).
+
+5. **Branding** (Settings → Branding, live): icon `brand/kit/icon/fullrevenue-icon-dark-512.png`, logo
+   `brand/kit/wordmark/fullrevenue-lockup-black@2x.png` (logo preferred over icon), brand colour `#FFFFFF`, accent `#0A0A0A`.
+   They show on Checkout, the Customer Portal, invoices and receipts.
+6. **Public details**: FullRevenue (Circo, Inc.), support email `hello@vocostar.com`, support URL
+   `https://github.com/fullappio/fullrevenue/blob/main/apps/site-rust/static/docs.md`, website `https://github.com/fullappio/fullrevenue`, privacy `https://github.com/fullappio/fullrevenue`, terms
+   `https://github.com/fullappio/fullrevenue`, statement descriptor `FULLREVENUE`.
+7. **Customer emails**: receipts for successful payments and refunds on. **Revenue recovery**: Stripe's smart retries; Stripe
+   emails the customer when a card payment fails (our server also sends one "payment failed" email per invoice); when every
+   retry fails the subscription becomes **unpaid** (not cancelled), so the account drops to no plan with an email (a live account
+   is then paused at once) and paying the open invoice later brings Pro back.
+
+How it runs:
+- **Stripe is the source of truth.** Every event makes the server re-read the customer's subscriptions and the invoice, so
+  out-of-order, repeated and late events cannot leave a wrong plan. If Stripe cannot be read the webhook answers 500 and
+  Stripe retries. The hourly billing pass re-reads every unsettled account, so a lost webhook is repaired within the hour.
+- **One subscription per account.** Checkout re-reads Stripe first (409 if one is live) and expires the customer's older open
+  sessions; a duplicate that slips through is cancelled at once.
+- **Every endpoint must answer 2xx to `invoice.created`.** Stripe holds an invoice in draft until all enabled endpoints accept
+  it, for up to 72 hours. The sandbox has no deployed server, so its endpoint (`we_1UMEU073qxAZFIVoaBWUoq3o`, which pointed at
+  production) is disabled since 2026-10-03 and sandbox invoices charge about an hour after month end. Test webhooks on the
+  sandbox with `stripe listen` forwarding, as `scripts/e2e/real-stripe/billing.ts` does.
+- **Key permissions** (checked 2026-10-03): read on Subscriptions, Invoices, Checkout Sessions, Customers; write on Customers,
+  Checkout Sessions (create, expire), Subscriptions (cancel a duplicate), Customer portal, Billing Meter Events.
+- **Secrets** on Worker `fullrevenue`: `FULLREVENUE_BILLING_STRIPE_SECRET_KEY`, `FULLREVENUE_BILLING_STRIPE_WEBHOOK_SECRET`,
+  `FULLREVENUE_BILLING_PRICE_PRO` (the metered price; the server falls back to the old name `FULLREVENUE_BILLING_PRICE_STANDARD`,
+  so the existing secret keeps working until it is renamed), `FULLREVENUE_BILLING_LIVE`. Optional: `FULLREVENUE_BILLING_METER_EVENT`,
+  `FULLREVENUE_BILLING_PLANS` (JSON plan table, replaces `apps/server/src/services/billing/plans.ts` without a deploy). Rotate
+  by piping the new value into `cf workers secrets update --worker fullrevenue`, never through a file.
+- A live key (`sk_live_`, `rk_live_`) is refused unless `FULLREVENUE_BILLING_LIVE=true`, so no development machine can charge anyone.
+
+### The go-live gate (operations)
+The gate is on wherever billing is on: the Cloud edition with working Stripe secrets (`gateOn` in
+`apps/server/src/services/billing/gate.ts`). A self-hosted server, or Cloud without Stripe set up, has no gate.
+- **Live.** Each billing pass marks an owner live at its first live sale: a production `purchase`, `renewal` or `one_time`
+  with `revenue_usd > 0`, not imported and not moved in. It sets `billing_accounts.live_at` and `grace_ends_at` (14 days
+  later). Accounts already live when the gate shipped got their 14 days from the first pass.
+- **Stages.** Building (no live sale), grace (live, no plan, before `grace_ends_at`), paused (live, no plan, after it) and
+  active (Pro `active` or `past_due`, or Enterprise). Find paused accounts with
+  `SELECT user_id, live_at, grace_ends_at FROM billing_accounts WHERE plan NOT IN ('pro','enterprise') AND grace_ends_at <= now()`.
+- **What pauses.** API v2 and dashboard reads of live data answer `402 plan_required` (`routes/v2/live-gate.ts` lists the
+  paths); paywall, experiment and targeting edits answer 402; production webhook and integration deliveries are set to
+  `held`. Held deliveries go out oldest first on the first tick after the owner starts Pro; after 30 days they are marked
+  failed.
+- **What never pauses.** The SDK and every SDK endpoint, purchase verification, entitlements, store notifications, REST v1
+  subscriber reads, REST v2 reads of one customer with a secret key, and every sandbox read.
+- **Emails.** At most three per go-live, recorded in `billing_notices`: `live_grace` at the first live sale, `live_reminder`
+  two days before `grace_ends_at`, `live_paused` when paused.
+- **Give an account more time.** Move its date forward:
+  `UPDATE billing_accounts SET grace_ends_at = now() + interval '14 days' WHERE user_id = '...'`. Held deliveries release on
+  the next tick. Do this only on Kai's say-so.
+- **Enterprise.** Set `plan = 'enterprise'` on the account's `billing_accounts` row when the contract is signed; the gate
+  then never applies.
+
+Prove a change before shipping it: `pnpm tsx scripts/e2e/real-stripe/billing.ts` (real sandbox Checkout, webhooks, meter,
+test clock renewal, declined card, recovery, portal), plus `apps/server/test/billing.test.ts` and
+`apps/dashboard/e2e/billing.spec.ts`.
+
+## Onboarding and growth emails (off until `FULLREVENUE_JOURNEYS=on`)
+Spec: `prd/onboarding-emails/PRD.md`. The cron tick picks at most one email per account every 5 minutes from 12 steps
+(welcome to upgrade) and sends it from `FullRevenue <hello@vocostar.com>`, Reply-To `hello@vocostar.com`.
+- **Secrets** on Worker `fullrevenue`: `FULLREVENUE_JOURNEYS` (`on` sends; anything else is off), `FULLREVENUE_JOURNEYS_SINCE`
+  (ISO time; onboarding steps go only to accounts created after it), `FULLREVENUE_JOURNEYS_EXCLUDE` (comma list of domains
+  and addresses never emailed, for example `circo.so,vocostar.com`). Set with
+  `printf %s on | cf workers secrets update FULLREVENUE_JOURNEYS --worker fullrevenue`; turning it off takes effect on the next tick.
+- **Preview every email** with real sample data: `ALL_VIDEOS=1 pnpm tsx scripts/journey-previews.ts /tmp/journeys`.
+- **Video covers** (`apps/site/public/email/*.jpg`): `node apps/site/scripts/email-covers.mjs <posters-dir>`; a video shows in
+  emails once `ready: true` in `apps/server/src/mail/journeys.ts` and its `/watch/<name>` page exists (`apps/site/src/lib/videos.mjs`).
+- **What was sent:** `journey_sends` (one row per person and step). Unsubscribes set `users.product_emails = false`.
+
+## Full-export archives in R2 (manual step, needs Kai's approval)
+
+Exports and moves (`prd/moves-export/PRD.md`) work on Cloud today with the archive files in Postgres (`archive_blobs`,
+deleted after 7 days). To keep them in R2 instead: create a bucket (for example `fullrevenue-exports`) in the Circo
+account (Cloudflare dashboard → R2 → Create bucket), then set `FULLREVENUE_EXPORTS_BUCKET=fullrevenue-exports` in the
+deploy environment (`.github/workflows/deploy.yml` and `scripts/deploy-cloud.sh`). `cloudflare.config.ts` then binds it
+as `EXPORTS`.
+
+## Workers differences from self-host
+
+- Password hashing uses 100,000 PBKDF2 iterations (the Workers WebCrypto cap) on both builds. Hashes made with more
+  iterations by older self-host builds cannot be verified on Workers.
+- Each request opens its own Postgres connection (Hyperdrive pools). Webhook deliveries kicked by a request run after
+  the response on that request's connection; the every-minute cron runs expirations, voided purchases and deliveries.
+- Email goes through the `EMAIL` `send_email` binding (Cloudflare Email Service, sender `no-reply@vocostar.com`)
+  with the structured `send()`. Its `headers` field carries win-back and payment-recovery email's RFC 8058 one-click
+  headers (`List-Unsubscribe`, `List-Unsubscribe-Post`); Cloudflare rejects the whole send if `List-Unsubscribe` is not
+  angle-bracketed https or mailto, so the server sends them only when its public URL is https
+  ([Email headers](https://developers.cloudflare.com/email-service/reference/headers/)). Self-host SMTP sends the same headers.

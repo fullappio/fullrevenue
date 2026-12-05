@@ -1,0 +1,32 @@
+[package]
+name = "fr-db"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+chrono.workspace = true
+thiserror.workspace = true
+sha2 = "0.10"
+base64 = "0.22"
+fr-core = { path = "../fr-core" }
+fr-charts = { path = "../fr-charts" }
+fr-importer = { path = "../fr-importer" }
+fr-secrets = { path = "../fr-secrets" }
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+tokio = { version = "1", features = ["rt"] }
+# Native builds (self-host, tests, tools) store data in SQLite. `bundled` compiles the SQLite
+# amalgamation, so nothing needs a system library.
+rusqlite = { version = "0.37", features = ["bundled"] }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+# The production Worker stores data in Cloudflare D1.
+worker = { version = "0.9", features = ["d1"] }
+wasm-bindgen-futures = "0.4"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "time"] }

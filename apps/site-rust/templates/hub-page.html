@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block jsonld %}{% set hubd = load_data(path="data/hubs.json") %}{% set hub = hubd.hubs | get(key=section.extra.hub) %}<script type="application/ld+json">{{ hub.jsonld | safe }}</script>{% endblock %}
+
+{% block page_css %}{% include "partials/hub-css.html" %}{% endblock %}
+
+{% block content %}
+{% set hubd = load_data(path="data/hubs.json") %}
+{% set hub = hubd.hubs | get(key=section.extra.hub) %}
+{% set crumb_name = hub.label %}
+{% include "partials/breadcrumbs.html" %}
+
+  <div class="wrap" data-astro-cid-bo6n2p7j>
+    <header class="page-head">
+      <p class="label">{{ hub.label }}</p>
+      <h1>{{ hub.h1 | safe }}</h1>
+      <p class="lede">{{ hub.lede | safe }}</p>
+      <div class="btns" data-astro-cid-bo6n2p7j>
+{% for b in hub.buttons %}        <a class="{{ b.class }}" href="{{ b.href }}" data-astro-cid-bo6n2p7j>{{ b.label | safe }}</a>
+{% endfor %}      </div>
+    </header>
+  </div>
+
+{% for g in hub.groups %}  <section class="section{% if loop.first %} first tight{% endif %}" id="{{ g.id }}" data-astro-cid-bo6n2p7j>
+    <div class="wrap" data-astro-cid-bo6n2p7j>
+      <div class="head" data-astro-cid-bo6n2p7j>
+        <h2 class="h2 sm" data-astro-cid-bo6n2p7j>{{ g.title | safe }}</h2>
+{% if g.intro %}        <p class="lede">{{ g.intro | safe }}</p>
+{% endif %}      </div>
+      <div class="grid" data-astro-cid-bo6n2p7j>
+        <div class="gi cols-3" data-astro-cid-bo6n2p7j>
+{% for c in g.cards %}          <a class="cell card" href="{{ c.href }}" data-astro-cid-bo6n2p7j>{{ c.inner | safe }}</a>
+{% endfor %}        </div>
+      </div>
+    </div>
+  </section>
+{% endfor %}
+  {% include "partials/cta-band.html" %}
+{% endblock %}

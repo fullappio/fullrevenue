@@ -1,0 +1,20 @@
+{# Ported verbatim from the inline calculator script in the Astro pricing page. #}
+<script>(function(){const RC_FREE_UP_TO = 2500;
+const RC_RATE = 0.01;
+const CLOUD_FREE_UP_TO = 10000;
+const CLOUD_RATE = 0.005;
+const CLOUD_CAP = 999;
+
+  const f = (n) => "$" + Math.round(n).toLocaleString("en-US");
+  const input = document.getElementById("mtr");
+  const update = () => {
+    const m = Number(input.value);
+    const rc = m >= RC_FREE_UP_TO ? m * RC_RATE : 0;
+    const rd = Math.min(CLOUD_CAP, Math.max(0, m - CLOUD_FREE_UP_TO) * CLOUD_RATE);
+    document.getElementById("mtr-out").textContent = f(m);
+    document.getElementById("rc").textContent = f(rc);
+    document.getElementById("cloud").textContent = f(rd);
+    document.getElementById("save").textContent = f(rc - rd);
+  };
+  input.addEventListener("input", update);
+})();</script>

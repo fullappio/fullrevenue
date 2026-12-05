@@ -1,0 +1,110 @@
+# FullRevenue on Cloudflare Workers — full-stack Rust packaging.
+#
+# One Worker serves the API (the shared `fr-api` axum router over D1) and the Leptos
+# dashboard (the `ASSETS` binding), plus the assistant Durable Object, the minute cron, Workers AI,
+# Email Sending and R2 exports. Build and deploy steps: README.md in this folder.
+#
+# Nothing in this file is deployed and no identifier in it is real: the D1 id is the
+# all-zero placeholder, the R2 bucket name is not created, and every secret is set out of band with
+# `wrangler secret put` (or the `cf` CLI) — never here. Do not add account ids, routes or secrets.
+#
+# `cf` does not read this file: the `cf` deployment path uses apps/server/cloudflare.config.ts.
+# This config is what `worker-build` + `wrangler dev` / `wrangler deploy` read.
+
+main = "build/worker/shim.mjs"
+name = "fullrevenue"
+compatibility_date = "2025-09-01"
+
+# The build that produces `main`. `worker-build` compiles the cdylib for wasm32 and emits the JS
+# shim. The dashboard is built first (scripts/rust/build-dashboard.sh); wrangler uploads its
+# `dist/` as static assets below.
+[build]
+command = "bash scripts/rust/build-worker.sh"
+
+# Non-secret deployment settings, read through `env.var` exactly like the TypeScript Worker's
+# `vars`. Local dev may override them with `wrangler dev --var KEY:VALUE`.
+#
+# Secrets are NOT here. Put them with:
+#   wrangler secret put FULLREVENUE_SIGNING_KEY
+#   wrangler secret put FULLREVENUE_ENCRYPTION_KEY
+#   wrangler secret put STRIPE_SECRET_KEY            # and the other store/OAuth keys
+[vars]
+FULLREVENUE_EDITION = "cloud"
+# The origin SDKs and store consoles use (paywall asset URLs, setup snippets).
+FULLREVENUE_API_URL = "https://up.vocostar.com"
+# The dashboard origin used in emails and links.
+FULLREVENUE_PUBLIC_URL = "https://up.vocostar.com"
+
+# One cron, every minute: webhook deliveries and (hourly) attempt-log pruning. The TypeScript
+# Worker runs the same schedule. Locally: `wrangler dev --test-scheduled` and
+# `curl "http://127.0.0.1:8799/__scheduled?cron=*+*+*+*+*"`.
+[triggers]
+crons = ["* * * * *"]
+
+# CPU headroom for the cron's delivery work (Cloudflare's default is 30 s; the TypeScript Worker
+# raises it to 60 s for the tick and chart rollups).
+[limits]
+cpu_ms = 60000
+
+# The Leptos dashboard build. The Worker answers API paths itself and hands everything else to the
+# `ASSETS` binding, which falls back to index.html for SPA routes (`/login`, `/projects/...`).
+# Cloudflare rejects any single asset over 25 MiB: build the dashboard with
+# scripts/rust/build-dashboard.sh (trunk + `wasm-opt -Oz`), never upload an unoptimized wasm.
+[assets]
+directory = "../../apps/dashboard-rust/dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+run_worker_first = true
+
+# D1: the production database (SQLite on Cloudflare). `database_id` is the all-zero placeholder
+# (Cloudflare rejects it), deliberately: create the database with
+# `wrangler d1 create fullrevenue` and paste its id, then apply the schema with the files in
+# `packages/db/migrations-sqlite/` (`tools/d1/README.md`). `state_for` installs this binding before the first query.
+[[d1_databases]]
+binding = "DB"
+database_name = "fullrevenue"
+database_id = "00000000-0000-0000-0000-000000000000"
+
+# The Rust assistant Durable Object (`fr-assistant`). `new_sqlite_classes` creates it with SQLite
+# storage (`ctx.storage.sql`); the hibernation WebSocket API uses the same class. The class must be
+# exported from the Worker entrypoint (see src/lib.rs).
+[[durable_objects.bindings]]
+name = "ASSISTANT"
+class_name = "AssistantAgent"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["AssistantAgent"]
+
+# Email Sending: password resets, verification, invites, alerts and data-export links go out
+# through this binding (`src/mailer.rs`: the structured `send()` builder — from, to, subject,
+# text, html, replyTo; never a raw MIME message). Reply-To is `hello@vocostar.com`, which the
+# binding does not restrict. The sending domain must be onboarded on the account before deploy, and
+# every sender here must be one of its verified addresses. In `wrangler dev` the binding is
+# simulated (emails are logged) unless `remote = true`.
+[[send_email]]
+name = "EMAIL"
+allowed_sender_addresses = ["no-reply@vocostar.com", "hello@vocostar.com"]
+
+# Full-export archives (gzip JSONL, manifest, checksums). "fullrevenue-exports-placeholder" is not a
+# real bucket: create one and set `bucket_name` before deploy. Locally R2 is simulated on disk.
+[[r2_buckets]]
+binding = "EXPORTS"
+bucket_name = "fullrevenue-exports-placeholder"
+
+# Workers AI, used by the paywall "Generate with AI" feature and the assistant when no provider key
+# secret is set. No API key and no secret. Locally there is no simulation: `wrangler dev` gets a
+# binding that errors if called unless `remote = true` (which bills the account and needs login).
+[ai]
+binding = "AI"
+
+# Logs and traces in the Cloudflare dashboard. Traces are sampled at 100 % here; lower
+# `head_sampling_rate` when traffic grows.
+[observability]
+enabled = true
+head_sampling_rate = 1
+
+[observability.traces]
+enabled = true
+head_sampling_rate = 1
+persist = true

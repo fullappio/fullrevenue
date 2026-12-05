@@ -1,0 +1,1986 @@
+[
+ {
+  "object": "integration_type",
+  "type": "slack",
+  "name": "Slack",
+  "category": "marketing",
+  "description": "Post new purchases, trials, cancellations, refunds and billing issues to a channel.",
+  "default_environment": "production",
+  "event_names": false,
+  "fields": [
+   {
+    "key": "webhook_url",
+    "label": "Incoming webhook URL",
+    "type": "secret",
+    "required": true,
+    "placeholder": "https://hooks.slack.com/services/…",
+    "hint": "Create one in your Slack app under Incoming Webhooks and pick the channel."
+   },
+   {
+    "key": "reporting",
+    "label": "Sales reporting",
+    "type": "select",
+    "options": [
+     {
+      "value": "gross",
+      "label": "Gross revenue"
+     },
+     {
+      "value": "proceeds",
+      "label": "After store commission and taxes"
+     }
+    ],
+    "hint": "Revenue is sent in US dollars."
+   }
+  ],
+  "docs_url": "https://github.com/fullappio/fullrevenue/blob/main/apps/site-rust/static/docs/guides/integrations.md#slack",
+  "api": "documented",
+  "connection": false
+ },
+ {
+  "object": "integration_type",
+  "type": "segment",
+  "name": "Segment",
+  "category": "analytics",
+  "description": "A track and identify call for every event, for every destination in your workspace.",
+  "default_environment": "production",
+  "event_names": true,
+  "fields": [
+   {
+    "key": "write_key",
+    "label": "Write key",
+    "type": "secret",
+    "required": true,
+    "hint": "From an HTTP API source in Segment."
+   },
+   {
+    "key": "region",
+    "label": "Region",
+    "type": "select",
+    "options": [
+     {
+      "value": "us",
+      "label": "US (api.segment.io)"
+     },
+     {
+      "value": "eu",
+      "label": "EU (events.eu1.segmentapis.com)"
+     }
+    ]
+   },
+   {
+    "key": "anonymous_id",
+    "label": "Send anonymous app user ids as anonymousId",
+    "type": "boolean"
+   },
+   {
+    "key": "reporting",
+    "label": "Sales reporting",
+    "type": "select",
+    "options": [
+     {
+      "value": "gross",
+      "label": "Gross revenue"
+     },
+     {
+      "value": "proceeds",
+      "label": "After store commission and taxes"
+     }
+    ],
+    "hint": "Revenue is sent in US dollars."
+   }
+  ],
+  "docs_url": "https://github.com/fullappio/fullrevenue/blob/main/apps/site-rust/static/docs/guides/integrations.md#segment",
+  "api": "documented",
+  "connection": false
+ },
+ {
+  "object": "integration_type",
+  "type": "amplitude",
+  "name": "Amplitude",
+  "category": "analytics",
+  "description": "Subscription events and revenue next to your product analytics.",
+  "default_environment": null,
+  "event_names": true,
+  "fields": [
+   {
+    "key": "api_key",
+    "label": "API key",
+    "type": "secret",
+    "required": true
+   },
+   {
+    "key": "sandbox_api_key",
+    "label": "Sandbox API key",
+    "type": "secret",
+    "hint": "A second Amplitude project for sandbox events. Without it sandbox events are not sent."
+   },
+   {
+    "key": "region",
+    "label": "Region",
+    "type": "select",
+    "options": [
+     {
+      "value": "us",
+      "label": "US"
+     },
+     {
+      "value": "eu",
+      "label": "EU"
+     }
+    ]
+   },
+   {
+    "key": "reporting",
+    "label": "Sales reporting",
+    "type": "select",
+    "options": [
+     {
+      "value": "gross",
+      "label": "Gross revenue"
+     },
+     {
+      "value": "proceeds",
+      "label": "After store commission and taxes"
+     }
+    ],
+    "hint": "Revenue is sent in US dollars."
+   }
+  ],
+  "docs_url": "https://github.com/fullappio/fullrevenue/blob/main/apps/site-rust/static/docs/guides/integrations.md#amplitude",
+  "api": "documented",
+  "connection": false
+ },
+ {
+  "object": "integration_type",
+  "type": "mixpanel",
+  "name": "Mixpanel",
+  "category": "analytics",
+  "description": "Events, revenue and subscription status on Mixpanel profiles.",
+  "default_environment": null,
+  "event_names": true,
+  "fields": [
+   {
+    "key": "project_token",
+    "label": "Project token",
+    "type": "secret",
+    "required": true
+   },
+   {
+    "key": "sandbox_project_token",
+    "label": "Sandbox project token",
+    "type": "secret",
+    "hint": "Without it sandbox events are not sent."
+   },
+   {
+    "key": "api_secret",
+    "label": "Project API secret",
+    "type": "secret",
+    "hint": "Optional. With it events go through /import, which accepts events of any age (replays of old events)."
+   },
+   {
+    "key": "region",
+    "label": "Data residency",
+    "type": "select",
+    "options": [
+     {
+      "value": "us",
+      "label": "US"
+     },
+     {
+      "value": "eu",
+      "label": "EU"
+     },
+     {
+      "value": "in",
+      "label": "India"
+     }
+    ]
+   },
+   {
+    "key": "reporting",
+    "label": "Sales reporting",
+    "type": "select",
+    "options": [
+     {
+      "value": "gross",
+      "label": "Gross revenue"
+     },
+     {
+      "value": "proceeds",
+      "label": "After store commission and taxes"
+     }
+    ],
+    "hint": "Revenue is sent in US dollars."
+   }
+  ],
+  "docs_url": "https://github.com/fullappio/fullrevenue/blob/main/apps/site-rust/static/docs/guides/integrations.md#mixpanel",
+  "api": "documented",
+  "connection": false
+ },
+ {
+  "object": "integration_type",
+  "type": "posthog",
+  "name": "PostHog",
+  "category": "analytics",
+  "description": "Revenue events for funnels, retention and session replays.",
+  "default_environment": null,
+  "event_names": true,
+  "fields": [
+   {
+    "key": "api_key",
+    "label": "Project API key",
+    "type": "secret",
+    "required": true,
+    "placeholder": "phc_…"
+   },
+   {
+    "key": "sandbox_api_key",
+    "label": "Sandbox project API key",
+    "type": "secret",
+    "hint": "Without it sandbox events are not sent."
+   },
+   {
+    "key": "region",
+    "label": "Region",
+    "type": "select",
+    "options": [
+     {
+      "value": "us",
+      "label": "US Cloud"
+     },
+     {
+      "value": "eu",
+      "label": "EU Cloud"
+     },
+     {
+      "value": "custom",
+      "label": "Self-hosted"
+     }
+    ]
+   },
+   {
+    "key": "host",
+    "label": "PostHog URL",
+    "type": "text",
+    "placeholder": "https://posthog.example.com",
+    "when": {
+     "key": "region",
+     "value": "custom"
+    }
+   },
+   {
+    "key": "reporting",
+    "label": "Sales reporting",
+    "type": "select",
+    "options": [
+     {
+      "value": "gross",
+      "label": "Gross revenue"
+     },
+     {
+      "value": "proceeds",
+      "label": "After store commission and taxes"
+     }
+    ],
+    "hint": "Revenue is sent in US dollars."
+   }
+  ],
+  "docs_url": "https://github.com/fullappio/fullrevenue/blob/main/apps/site-rust/static/docs/guides/integrations.md#posthog",
+  "api": "documented",
+  "connection": false
+ },
+ {
+  "object": "integration_type",
+  "type": "firebase",
+  "name": "Firebase",
+  "category": "analytics",
+  "description": "Purchase events in Google Analytics for Firebase.",
+  "default_environment": "production",
+  "event_names": false,
+  "fields": [
+   {
+    "key": "ios_firebase_app_id",
+    "label": "iOS Firebase app ID",
+    "type": "text",
+    "placeholder": "1:1234567890:ios:abc123"
+   },
+   {
+    "key": "ios_api_secret",
+    "label": "iOS Measurement Protocol API secret",
+    "type": "secret"
+   },
+   {
+    "key": "android_firebase_app_id",
+    "label": "Android Firebase app ID",
+    "type": "text",
+    "placeholder": "1:1234567890:android:abc123"
+   },
+   {
+    "key": "android_api_secret",
+    "label": "Android Measurement Protocol API secret",
+    "type": "secret"
+   },
+   {
+    "key": "currency",
+    "label": "Currency",
+    "type": "select",
+    "options": [
+     {
+      "value": "usd",
+      "label": "US dollars"
+     },
+     {
+      "value": "local",
+      "label": "The currency the customer paid in"
+     }
+    ]
+   },
+   {
+    "key": "reporting",
+    "label": "Sales reporting",
+    "type": "select",
+    "options": [
+     {
+      "value": "gross",
+      "label": "Gross revenue"
+     },
+     {
+      "value": "proceeds",
+      "label": "After store commission and taxes"
+     }
+    ],
+    "hint": "Revenue is sent in US dollars."
+   }
+  ],
+  "docs_url": "https://github.com/fullappio/fullrevenue/blob/main/apps/site-rust/static/docs/guides/integrations.md#firebase",
+  "api": "documented",
+  "connection": false
+ },
+ {
+  "object": "integration_type",
+  "type": "bigquery",
+  "name": "BigQuery",
+  "category": "core",
+  "description": "Every event as a row in a BigQuery table, streamed as it happens.",
+  "default_environment": null,
+  "event_names": false,
+  "fields": [
+   {
+    "key": "service_account_json",
+    "label": "Service account key (JSON)",
+    "type": "secret",
+    "required": true,
+    "hint": "Needs the BigQuery Data Editor role on the dataset."
+   },
+   {
+    "key": "project_id",
+    "label": "Project ID",
+    "type": "text",
+    "hint": "Defaults to the service account's project."
+   },
+   {
+    "key": "dataset_id",
+    "label": "Dataset",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "table_id",
+    "label": "Table",
+    "type": "text",
+    "placeholder": "fullrevenue_events",
+    "hint": "Created with FullRevenue's schema if it does not exist."
+   },
+   {
+    "key": "reporting",
+    "label": "Sales reporting",
+    "type": "select",
+    "options": [
+     {
+      "value": "gross",
+      "label": "Gross revenue"
+     },
+     {
+      "value": "proceeds",
+      "label": "After store commission and taxes"
+     }
+    ],
+    "hint": "Revenue is sent in US dollars."
+   }
+  ],
+  "docs_url": "https://github.com/fullappio/fullrevenue/blob/main/apps/site-rust/static/docs/guides/integrations.md#bigquery",
+  "api": "documented",
+  "connection": false
+ },
+ {
+  "object": "integration_type",
+  "type": "appsflyer",
+  "name": "AppsFlyer",
+  "category": "attribution",
+  "description": "Report purchases, trials and renewals to AppsFlyer with the customer's AppsFlyer id.",
+  "default_environment": null,
+  "event_names": true,
+  "fields": [
+   {
+    "key": "dev_key",
+    "label": "Developer key",
+    "type": "secret",
+    "required": true
+   },
+   {
+    "key": "sandbox_dev_key",
+    "label": "Sandbox developer key",
+    "type": "secret",
+    "hint": "Without it sandbox events are not sent."
+   },
+   {
+    "key": "s2s_token",
+    "label": "The key is an S2S token",
+    "type": "boolean"
+   },
+   {
+    "key": "ios_app_id",
+    "label": "iOS app ID",
+    "type": "text",
+    "placeholder": "id123456789"
+   },
+   {
+    "key": "android_app_id",
+    "label": "Android app ID",
+    "type": "text",
+    "placeholder": "com.example.app"
+   },
+   {
+    "key": "web_app_id",
+    "label": "Web SDK ID",
+    "type": "text",
+    "hint": "Optional. For web store purchases (Stripe, Web Billing, Paddle) and web funnel events through AppsFlyer's Web S2S API: the web app's ID in AppsFlyer's My Apps (a domain or a UUID)."
+   },
+   {
+    "key": "web_s2s_token",
+    "label": "Web S2S API token",
+    "type": "secret",
+    "hint": "Optional, with the Web SDK ID: from Security center → AppsFlyer API tokens."
+   },
+   {
+    "key": "web_pba_bundle_id",
+    "label": "Web (PBA) bundle ID",
+    "type": "text",
+    "hint": "Optional, only if your AppsFlyer account still uses People-Based Attribution: the UUID in the address of the brand bundle's PBA settings page. Stripe purchases only; the Web S2S API wins when both are set."
+   },
+   {
+    "key": "web_pba_dev_key",
+    "label": "Web (PBA) dev key",
+    "type": "secret",
+    "hint": "Optional, with the PBA bundle ID: the web dev key on the PBA settings page."
+   },
+   {
+    "key": "web_routing",
+    "label": "Web store event routing",
+    "type": "select",
+    "options": [
+     {
+      "value": "mobile_s2s",
+      "label": "Mobile S2S: to the app when the customer has an AppsFlyer ID, otherwise to the web API"
+     },
+     {
+      "value": "web_s2s",
+      "label": "Web S2S: every web store purchase to the web API"
+     }
+    ],
+    "hint": "App Store and Play purchases always go to the mobile API. A web purchase with no web API set up falls back to the mobile API, and is never sent through both."
+   },
+   {
+    "key": "reporting",
+    "label": "Sales reporting",
+    "type": "select",
+    "options": [
+     {
+      "value": "gross",
+      "label": "Gross revenue"
+     },
+     {
+      "value": "proceeds",
+      "label": "After store commission and taxes"
+     }
+    ],
+    "hint": "Revenue is sent in US dollars."
+   }
+  ],
+  "docs_url": "https://github.com/fullappio/fullrevenue/blob/main/apps/site-rust/static/docs/guides/integrations.md#appsflyer",
+  "api": "documented",
+  "connection": false
+ },
+ {
+  "object": "integration_type",
+  "type": "adjust",
+  "name": "Adjust",
+  "category": "attribution",
+  "description": "Report purchases and renewals to Adjust with event tokens you choose.",
+  "default_environment": null,
+  "event_names": false,
+  "fields": [
+   {
+    "key": "ios_app_token",
+    "label": "iOS app token",
+    "type": "text"
+   },
+   {
+    "key": "android_app_token",
+    "label": "Android app token",
+    "type": "text"
+   },
+   {
+    "key": "event_tokens",
+    "label": "Event tokens",
+    "type": "tokens",
+    "hint": "The Adjust event token for each step. Steps without a token are not sent."
+   },
+   {
+    "key": "oauth_token",
+    "label": "S2S auth token",
+    "type": "secret",
+    "hint": "Only when S2S security is on in Adjust."
+   },
+   {
+    "key": "reporting",
+    "label": "Sales reporting",
+    "type": "select",
+    "options": [
+     {
+      "value": "gross",
+      "label": "Gross revenue"
+     },
+     {
+      "value": "proceeds",
+      "label": "After store commission and taxes"
+     }
+    ],
+    "hint": "Revenue is sent in US dollars."
+   }
+  ],
+  "docs_url": "https://github.com/fullappio/fullrevenue/blob/main/apps/site-rust/static/docs/guides/integrations.md#adjust",
+  "api": "documented",
+  "connection": false
+ },
+ {
+  "object": "integration_type",
+  "type": "meta",
+  "name": "Meta Ads",
+  "category": "attribution",
+  "description": "Send purchase conversions to Meta through the Conversions API or the App Events API.",
+  "default_environment": "production",
+  "event_names": true,
+  "fields": [
+   {
+    "key": "api",
+    "label": "Integration type",
+    "type": "select",
+    "options": [
+     {
+      "value": "conversions",
+      "label": "Conversions API (recommended)"
+     },
+     {
+      "value": "app_events",
+      "label": "App Events API"
+     }
+    ],
+    "hint": "The Conversions API sends to a dataset with an access token. The App Events API sends to your Meta app with its client token."
+   },
+   {
+    "key": "dataset_id",
+    "label": "Dataset ID",
+    "type": "text",
+    "required": true,
+    "when": {
+     "key": "api",
+     "value": "conversions"
+    }
+   },
+   {
+    "key": "access_token",
+    "label": "Conversions API access token",
+    "type": "secret",
+    "required": true,
+    "when": {
+     "key": "api",
+     "value": "conversions"
+    }
+   },
+   {
+    "key": "sandbox_dataset_id",
+    "label": "Sandbox dataset ID",
+    "type": "text",
+    "when": {
+     "key": "api",
+     "value": "conversions"
+    }
+   },
+   {
+    "key": "sandbox_access_token",
+    "label": "Sandbox access token",
+    "type": "secret",
+    "when": {
+     "key": "api",
+     "value": "conversions"
+    }
+   },
+   {
+    "key": "send_without_att",
+    "label": "Send iOS events without ATT consent",
+    "type": "boolean",
+    "when": {
+     "key": "api",
+     "value": "conversions"
+    }
+   },
+   {
+    "key": "test_event_code",
+    "label": "Test event code",
+    "type": "text",
+    "hint": "Optional. Events show in Events Manager's Test Events tab.",
+    "when": {
+     "key": "api",
+     "value": "conversions"
+    }
+   },
+   {
+    "key": "app_id",
+    "label": "Meta app ID",
+    "type": "text",
+    "required": true,
+    "when": {
+     "key": "api",
+     "value": "app_events"
+    }
+   },
+   {
+    "key": "client_token",
+    "label": "Client token",
+    "type": "secret",
+    "required": true,
+    "hint": "In Meta's app dashboard under App settings → Advanced → Client token.",
+    "when": {
+     "key": "api",
+     "value": "app_events"
+    }
+   },
+   {
+    "key": "sandbox_app_id",
+    "label": "Sandbox app ID",
+    "type": "text",
+    "hint": "A second Meta app for sandbox events. Without it sandbox events are not sent.",
+    "when": {
+     "key": "api",
+     "value": "app_events"
+    }
+   },
+   {
+    "key": "sandbox_client_token",
+    "label": "Sandbox client token",
+    "type": "secret",
+    "when": {
+     "key": "api",
+     "value": "app_events"
+    }
+   },
+   {
+    "key": "reporting",
+    "label": "Sales reporting",
+    "type": "select",
+    "options": [
+     {
+      "value": "gross",
+      "label": "Gross revenue"
+     },
+     {
+      "value": "proceeds",
+      "label": "After store commission and taxes"
+     }
+    ],
+    "hint": "Revenue is sent in US dollars."
+   }
+  ],
+  "docs_url": "https://github.com/fullappio/fullrevenue/blob/main/apps/site-rust/static/docs/guides/integrations.md#meta",
+  "api": "documented",
+  "connection": false
+ },
+ {
+  "object": "integration_type",
+  "type": "mparticle",
+  "name": "mParticle",
+  "category": "analytics",
+  "description": "Send subscription events and revenue to mParticle, and from there to every tool connected to it.",
+  "default_environment": null,
+  "event_names": true,
+  "fields": [
+   {
+    "key": "api_key",
+    "label": "Server-to-server key",
+    "type": "secret",
+    "required": true,
+    "hint": "In mParticle, Setup → Inputs → Feeds: add a Custom Feed (server-to-server) and copy its key."
+   },
+   {
+    "key": "api_secret",
+    "label": "Server-to-server secret",
+    "type": "secret",
+    "required": true,
+    "hint": "The same feed's secret."
+   },
+   {
+    "key": "pod",
+    "label": "Data center",
+    "type": "select",
+    "options": [
+     {
+      "value": "us1",
+      "label": "US1"
+     },
+     {
+      "value": "us2",
+      "label": "US2"
+     },
+     {
+      "value": "eu1",
+      "label": "EU1"
+     },
+     {
+      "value": "au1",
+      "label": "AU1"
+     }
+    ],
+    "hint": "The pod your mParticle workspace runs in. Defaults to US1."
+   },
+   {
+    "key": "reporting",
+    "label": "Sales reporting",
+    "type": "select",
+    "options": [
+     {
+      "value": "gross",
+      "label": "Gross revenue"
+     },
+     {
+      "value": "proceeds",
+      "label": "After store commission and taxes"
+     }
+    ],
+    "hint": "Revenue is sent in US dollars."
+   }
+  ],
+  "docs_url": "https://github.com/fullappio/fullrevenue/blob/main/apps/site-rust/static/docs/guides/integrations.md#mparticle",
+  "api": "documented",
+  "connection": false
+ },
+ {
+  "object": "integration_type",
+  "type": "statsig",
+  "name": "Statsig",
+  "category": "analytics",
+  "description": "Send subscription events and revenue to Statsig to measure experiments and feature gates by what customers pay.",
+  "default_environment": null,
+  "event_names": true,
+  "fields": [
+   {
+    "key": "server_secret",
+    "label": "Server secret key",
+    "type": "secret",
+    "required": true,
+    "placeholder": "secret-…",
+    "hint": "In Statsig, Settings → Keys & Environments → Server Secret Key."
+   },
+   {
+    "key": "reporting",
+    "label": "Sales reporting",
+    "type": "select",
+    "options": [
+     {
+      "value": "gross",
+      "label": "Gross revenue"
+     },
+     {
+      "value": "proceeds",
+      "label": "After store commission and taxes"
+     }
+    ],
+    "hint": "Revenue is sent in US dollars."
+   }
+  ],
+  "docs_url": "https://github.com/fullappio/fullrevenue/blob/main/apps/site-rust/static/docs/guides/integrations.md#statsig",
+  "api": "documented",
+  "connection": false
+ },
+ {
+  "object": "integration_type",
+  "type": "superwall",
+  "name": "Superwall",
+  "category": "analytics",
+  "description": "Send subscription events and revenue to Superwall so paywall reports show what each paywall earned.",
+  "default_environment": null,
+  "event_names": false,
+  "fields": [
+   {
+    "key": "webhook_url",
+    "label": "Superwall webhook URL",
+    "type": "secret",
+    "required": true,
+    "url": true,
+    "hint": "Superwall shows a RevenueCat integration token, not a URL, under Settings → Revenue Tracking → RevenueCat. Ask Superwall support for the URL that receives RevenueCat webhooks.",
+    "placeholder": "https://superwall.com/api/integrations/…"
+   },
+   {
+    "key": "authorization",
+    "label": "Authorization header value",
+    "type": "secret",
+    "hint": "Optional. The integration token from Superwall's Settings → Revenue Tracking → RevenueCat, in the form Superwall asks for."
+   }
+  ],
+  "docs_url": "https://github.com/fullappio/fullrevenue/blob/main/apps/site-rust/static/docs/guides/integrations.md#superwall",
+  "api": "webhook",
+  "connection": false
+ },
+ {
+  "object": "integration_type",
+  "type": "telemetrydeck",
+  "name": "TelemetryDeck",
+  "category": "analytics",
+  "description": "Send subscription events and revenue to TelemetryDeck as signals from the same users your app already tracks.",
+  "default_environment": null,
+  "event_names": true,
+  "fields": [
+   {
+    "key": "app_id",
+    "label": "App ID",
+    "type": "text",
+    "placeholder": "AAAA-BBBBBBBB-CCCC-DDDD",
+    "hint": "Optional. Used for customers without the $telemetryDeckAppId attribute. In TelemetryDeck, the app's settings."
+   },
+   {
+    "key": "namespace",
+    "label": "Namespace",
+    "type": "text",
+    "hint": "Optional. Your organization's namespace from the TelemetryDeck dashboard, if TelemetryDeck gave you one."
+   },
+   {
+    "key": "reporting",
+    "label": "Sales reporting",
+    "type": "select",
+    "options": [
+     {
+      "value": "gross",
+      "label": "Gross revenue"
+     },
+     {
+      "value": "proceeds",
+      "label": "After store commission and taxes"
+     }
+    ],
+    "hint": "Revenue is sent in US dollars."
+   }
+  ],
+  "docs_url": "https://github.com/fullappio/fullrevenue/blob/main/apps/site-rust/static/docs/guides/integrations.md#telemetrydeck",
+  "api": "documented",
+  "connection": false
+ },
+ {
+  "object": "integration_type",
+  "type": "appstack",
+  "name": "Appstack",
+  "category": "attribution",
+  "description": "Send subscription events to Appstack to attribute revenue to the campaigns that brought each customer.",
+  "default_environment": null,
+  "event_names": false,
+  "fields": [
+   {
+    "key": "webhook_url",
+    "label": "Appstack webhook URL",
+    "type": "text",
+    "required": true,
+    "url": true,
+    "hint": "In Appstack open Integrations → RevenueCat and copy the Webhook URL.",
+    "placeholder": "https://api.event.appstack.tech/…"
+   },
+   {
+    "key": "authorization",
+    "label": "Authorization header value",
+    "type": "secret",
+    "required": true,
+    "hint": "In Appstack open Integrations → RevenueCat and copy the Authorization Header."
+   }
+  ],
+  "docs_url": "https://github.com/fullappio/fullrevenue/blob/main/apps/site-rust/static/docs/guides/integrations.md#appstack",
+  "api": "webhook",
+  "connection": false
+ },
+ {
+  "object": "integration_type",
+  "type": "asapty",
+  "name": "Asapty",
+  "category": "attribution",
+  "description": "Send subscription revenue to Asapty to see what each Apple Search Ads keyword and campaign earned.",
+  "default_environment": "production",
+  "event_names": true,
+  "fields": [
+   {
+    "key": "asapty_id",
+    "label": "Asapty ID",
+    "type": "text",
+    "required": true,
+    "hint": "In Asapty, Settings → General."
+   },
+   {
+    "key": "reporting",
+    "label": "Sales reporting",
+    "type": "select",
+    "options": [
+     {
+      "value": "gross",
+      "label": "Gross revenue"
+     },
+     {
+      "value": "proceeds",
+      "label": "After store commission and taxes"
+     }
+    ],
+    "hint": "Revenue is sent in US dollars."
+   }
+  ],
+  "docs_url": "https://github.com/fullappio/fullrevenue/blob/main/apps/site-rust/static/docs/guides/integrations.md#asapty",
+  "api": "documented",
+  "connection": false
+ },
+ {
+  "object": "integration_type",
+  "type": "branch",
+  "name": "Branch",
+  "category": "attribution",
+  "description": "Send trials, subscriptions and purchases to Branch to attribute revenue to the links and campaigns behind each install.",
+  "default_environment": null,
+  "event_names": true,
+  "fields": [
+   {
+    "key": "branch_key",
+    "label": "Branch key",
+    "type": "secret",
+    "required": true,
+    "placeholder": "key_live_…",
+    "hint": "In Branch, Account Settings → Profile: the live Branch Key."
+   },
+   {
+    "key": "sandbox_branch_key",
+    "label": "Sandbox Branch key",
+    "type": "secret",
+    "placeholder": "key_test_…",
+    "hint": "The test Branch Key. Without it sandbox events are not sent."
+   },
+   {
+    "key": "reporting",
+    "label": "Sales reporting",
+    "type": "select",
+    "options": [
+     {
+      "value": "gross",
+      "label": "Gross revenue"
+     },
+     {
+      "value": "proceeds",
+      "label": "After store commission and taxes"
+     }
+    ],
+    "hint": "Revenue is sent in US dollars."
+   }
+  ],
+  "docs_url": "https://github.com/fullappio/fullrevenue/blob/main/apps/site-rust/static/docs/guides/integrations.md#branch",
+  "api": "documented",
+  "connection": false
+ },
+ {
+  "object": "integration_type",
+  "type": "google_tag_manager",
+  "name": "Google Tag Manager",
+  "category": "attribution",
+  "description": "Send purchases and subscription events to your server-side Tag Manager container, for GA4, Google Ads and any tag it runs.",
+  "default_environment": "production",
+  "event_names": true,
+  "fields": [
+   {
+    "key": "server_container_url",
+    "label": "Server container URL",
+    "type": "text",
+    "required": true,
+    "url": true,
+    "placeholder": "https://sgtm.example.com",
+    "hint": "In Tag Manager, open the server container, Admin → Container Settings → Server container URLs. Add a Measurement Protocol (GA4) client on the path /mp/collect."
+   },
+   {
+    "key": "measurement_id",
+    "label": "Measurement ID",
+    "type": "text",
+    "required": true,
+    "placeholder": "G-XXXXXXXXXX",
+    "hint": "The GA4 data stream's measurement ID."
+   },
+   {
+    "key": "api_secret",
+    "label": "Measurement Protocol API secret",
+    "type": "secret",
+    "hint": "Optional. In GA4, Admin → Data streams → the stream → Measurement Protocol API secrets."
+   },
+   {
+    "key": "sandbox_measurement_id",
+    "label": "Sandbox measurement ID",
+    "type": "text",
+    "placeholder": "G-XXXXXXXXXX",
+    "hint": "A second GA4 stream for sandbox events. Without it sandbox events are not sent."
+   },
+   {
+    "key": "sandbox_api_secret",
+    "label": "Sandbox API secret",
+    "type": "secret"
+   },
+   {
+    "key": "reporting",
+    "label": "Sales reporting",
+    "type": "select",
+    "options": [
+     {
+      "value": "gross",
+      "label": "Gross revenue"
+     },
+     {
+      "value": "proceeds",
+      "label": "After store commission and taxes"
+     }
+    ],
+    "hint": "Revenue is sent in US dollars."
+   }
+  ],
+  "docs_url": "https://github.com/fullappio/fullrevenue/blob/main/apps/site-rust/static/docs/guides/integrations.md#google_tag_manager",
+  "api": "documented",
+  "connection": false
+ },
+ {
+  "object": "integration_type",
+  "type": "kochava",
+  "name": "Kochava",
+  "category": "attribution",
+  "description": "Send trials, subscriptions and refunds to Kochava to attribute revenue to the campaigns behind each install.",
+  "default_environment": null,
+  "event_names": true,
+  "fields": [
+   {
+    "key": "ios_app_guid",
+    "label": "iOS app GUID",
+    "type": "text",
+    "placeholder": "kocom-example-ios-abc123",
+    "hint": "In Kochava, the app's Edit App page."
+   },
+   {
+    "key": "android_app_guid",
+    "label": "Android app GUID",
+    "type": "text",
+    "placeholder": "kocom-example-android-abc123"
+   },
+   {
+    "key": "sandbox_ios_app_guid",
+    "label": "iOS test app GUID",
+    "type": "text",
+    "hint": "A Kochava test app for sandbox events. Without it iOS sandbox events are not sent."
+   },
+   {
+    "key": "sandbox_android_app_guid",
+    "label": "Android test app GUID",
+    "type": "text",
+    "hint": "Without it Android sandbox events are not sent."
+   },
+   {
+    "key": "reporting",
+    "label": "Sales reporting",
+    "type": "select",
+    "options": [
+     {
+      "value": "gross",
+      "label": "Gross revenue"
+     },
+     {
+      "value": "proceeds",
+      "label": "After store commission and taxes"
+     }
+    ],
+    "hint": "Revenue is sent in US dollars."
+   }
+  ],
+  "docs_url": "https://github.com/fullappio/fullrevenue/blob/main/apps/site-rust/static/docs/guides/integrations.md#kochava",
+  "api": "documented",
+  "connection": false
+ },
+ {
+  "object": "integration_type",
+  "type": "airbridge",
+  "name": "Airbridge",
+  "category": "attribution",
+  "description": "Send trials and subscriptions to Airbridge to attribute revenue to the campaigns behind each install.",
+  "default_environment": null,
+  "event_names": true,
+  "fields": [
+   {
+    "key": "app_name",
+    "label": "App name",
+    "type": "text",
+    "required": true,
+    "placeholder": "testapp",
+    "hint": "The app's subdomain, exactly as it appears in your Airbridge workspace."
+   },
+   {
+    "key": "api_token",
+    "label": "API token",
+    "type": "secret",
+    "required": true,
+    "hint": "In Airbridge, Settings → Tokens: the API token for server-to-server events."
+   },
+   {
+    "key": "sandbox_app_name",
+    "label": "Sandbox app name",
+    "type": "text",
+    "hint": "A second Airbridge app for sandbox events. Without it sandbox events are not sent."
+   },
+   {
+    "key": "sandbox_api_token",
+    "label": "Sandbox API token",
+    "type": "secret",
+    "hint": "Only if the sandbox app has its own token."
+   },
+   {
+    "key": "reporting",
+    "label": "Sales reporting",
+    "type": "select",
+    "options": [
+     {
+      "value": "gross",
+      "label": "Gross revenue"
+     },
+     {
+      "value": "proceeds",
+      "label": "After store commission and taxes"
+     }
+    ],
+    "hint": "Revenue is sent in US dollars."
+   }
+  ],
+  "docs_url": "https://github.com/fullappio/fullrevenue/blob/main/apps/site-rust/static/docs/guides/integrations.md#airbridge",
+  "api": "documented",
+  "connection": false
+ },
+ {
+  "object": "integration_type",
+  "type": "splitmetrics",
+  "name": "SplitMetrics Acquire",
+  "category": "attribution",
+  "description": "Send subscription revenue to SplitMetrics Acquire to see what each Apple Search Ads campaign earned.",
+  "default_environment": null,
+  "event_names": false,
+  "fields": [
+   {
+    "key": "webhook_url",
+    "label": "SplitMetrics Acquire webhook URL",
+    "type": "secret",
+    "required": true,
+    "url": true,
+    "hint": "SplitMetrics Acquire shows a Client ID for RevenueCat, not a URL. Ask SplitMetrics support for the URL that receives RevenueCat webhooks for your Client ID."
+   },
+   {
+    "key": "authorization",
+    "label": "Authorization header value",
+    "type": "secret",
+    "hint": "Optional. Only if SplitMetrics gives you an Authorization value with the URL."
+   }
+  ],
+  "docs_url": "https://github.com/fullappio/fullrevenue/blob/main/apps/site-rust/static/docs/guides/integrations.md#splitmetrics",
+  "api": "webhook",
+  "connection": false
+ },
+ {
+  "object": "integration_type",
+  "type": "singular",
+  "name": "Singular",
+  "category": "attribution",
+  "description": "Send trials, subscriptions and refunds to Singular to attribute revenue to the campaigns behind each install.",
+  "default_environment": null,
+  "event_names": true,
+  "fields": [
+   {
+    "key": "sdk_key",
+    "label": "SDK key",
+    "type": "secret",
+    "required": true,
+    "hint": "In Singular, Developer Tools → SDK Keys: the SDK Key."
+   },
+   {
+    "key": "sandbox_sdk_key",
+    "label": "Sandbox SDK key",
+    "type": "secret",
+    "hint": "Without it sandbox events are not sent."
+   },
+   {
+    "key": "api_version",
+    "label": "Event endpoint",
+    "type": "select",
+    "options": [
+     {
+      "value": "v2",
+      "label": "V2 (matched on the Singular device ID)"
+     },
+     {
+      "value": "v1",
+      "label": "V1, legacy (matched on advertising IDs)"
+     }
+    ],
+    "hint": "Accounts created from July 15, 2026 must use V2."
+   },
+   {
+    "key": "reporting",
+    "label": "Sales reporting",
+    "type": "select",
+    "options": [
+     {
+      "value": "gross",
+      "label": "Gross revenue"
+     },
+     {
+      "value": "proceeds",
+      "label": "After store commission and taxes"
+     }
+    ],
+    "hint": "Revenue is sent in US dollars."
+   }
+  ],
+  "docs_url": "https://github.com/fullappio/fullrevenue/blob/main/apps/site-rust/static/docs/guides/integrations.md#singular",
+  "api": "documented",
+  "connection": false
+ },
+ {
+  "object": "integration_type",
+  "type": "solarengine",
+  "name": "SolarEngine",
+  "category": "attribution",
+  "description": "Send subscription events to SolarEngine to attribute revenue to the campaigns that brought each customer.",
+  "default_environment": "production",
+  "event_names": false,
+  "fields": [
+   {
+    "key": "webhook_url",
+    "label": "SolarEngine webhook URL",
+    "type": "secret",
+    "required": true,
+    "url": true,
+    "hint": "Ask SolarEngine support for the URL that receives RevenueCat webhooks for your app."
+   },
+   {
+    "key": "authorization",
+    "label": "Authorization header value",
+    "type": "secret",
+    "hint": "Optional. Only if SolarEngine gives you an Authorization value with the URL."
+   }
+  ],
+  "docs_url": "https://github.com/fullappio/fullrevenue/blob/main/apps/site-rust/static/docs/guides/integrations.md#solarengine",
+  "api": "webhook",
+  "connection": false
+ },
+ {
+  "object": "integration_type",
+  "type": "tenjin",
+  "name": "Tenjin",
+  "category": "attribution",
+  "description": "Send subscription purchases and renewals to Tenjin to see revenue by campaign next to your ad spend.",
+  "default_environment": "production",
+  "event_names": true,
+  "fields": [
+   {
+    "key": "ios_sdk_key",
+    "label": "iOS SDK key",
+    "type": "secret",
+    "hint": "In Tenjin, Configure → Apps → the iOS app → SDK key."
+   },
+   {
+    "key": "android_sdk_key",
+    "label": "Android SDK key",
+    "type": "secret",
+    "hint": "The Android app's SDK key. Amazon purchases use it too."
+   },
+   {
+    "key": "reporting",
+    "label": "Sales reporting",
+    "type": "select",
+    "options": [
+     {
+      "value": "gross",
+      "label": "Gross revenue"
+     },
+     {
+      "value": "proceeds",
+      "label": "After store commission and taxes"
+     }
+    ],
+    "hint": "Revenue is sent in US dollars."
+   }
+  ],
+  "docs_url": "https://github.com/fullappio/fullrevenue/blob/main/apps/site-rust/static/docs/guides/integrations.md#tenjin",
+  "api": "documented",
+  "connection": false
+ },
+ {
+  "object": "integration_type",
+  "type": "airship",
+  "name": "Airship",
+  "category": "marketing",
+  "description": "Subscription events as Airship custom events, on the device's channel or the named user.",
+  "default_environment": null,
+  "event_names": true,
+  "fields": [
+   {
+    "key": "app_key",
+    "label": "App key",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "token",
+    "label": "Bearer token",
+    "type": "secret",
+    "required": true,
+    "hint": "A token with the Events role (and Attributes if you set the status attribute), from Settings, Tokens."
+   },
+   {
+    "key": "region",
+    "label": "Cloud site",
+    "type": "select",
+    "options": [
+     {
+      "value": "us",
+      "label": "US (go.urbanairship.com)"
+     },
+     {
+      "value": "eu",
+      "label": "EU (go.airship.eu)"
+     }
+    ]
+   },
+   {
+    "key": "sandbox_app_key",
+    "label": "Sandbox app key",
+    "type": "text",
+    "hint": "A second Airship project for sandbox events. Without it and its token sandbox events are not sent."
+   },
+   {
+    "key": "sandbox_token",
+    "label": "Sandbox bearer token",
+    "type": "secret"
+   },
+   {
+    "key": "set_attributes",
+    "label": "Set the rc_subscription_status attribute",
+    "type": "boolean",
+    "hint": "Create a text attribute named rc_subscription_status in Airship first."
+   },
+   {
+    "key": "reporting",
+    "label": "Sales reporting",
+    "type": "select",
+    "options": [
+     {
+      "value": "gross",
+      "label": "Gross revenue"
+     },
+     {
+      "value": "proceeds",
+      "label": "After store commission and taxes"
+     }
+    ],
+    "hint": "Revenue is sent in US dollars."
+   }
+  ],
+  "docs_url": "https://github.com/fullappio/fullrevenue/blob/main/apps/site-rust/static/docs/guides/integrations.md#airship",
+  "api": "documented",
+  "connection": false
+ },
+ {
+  "object": "integration_type",
+  "type": "braze",
+  "name": "Braze",
+  "category": "marketing",
+  "description": "Custom events, purchases and rc_subscription_status on Braze user profiles.",
+  "default_environment": null,
+  "event_names": true,
+  "fields": [
+   {
+    "key": "rest_endpoint",
+    "label": "REST endpoint",
+    "type": "select",
+    "required": true,
+    "options": [
+     {
+      "value": "https://rest.iad-01.braze.com",
+      "label": "US-01 (rest.iad-01.braze.com)"
+     },
+     {
+      "value": "https://rest.iad-02.braze.com",
+      "label": "US-02 (rest.iad-02.braze.com)"
+     },
+     {
+      "value": "https://rest.iad-03.braze.com",
+      "label": "US-03 (rest.iad-03.braze.com)"
+     },
+     {
+      "value": "https://rest.iad-04.braze.com",
+      "label": "US-04 (rest.iad-04.braze.com)"
+     },
+     {
+      "value": "https://rest.iad-05.braze.com",
+      "label": "US-05 (rest.iad-05.braze.com)"
+     },
+     {
+      "value": "https://rest.iad-06.braze.com",
+      "label": "US-06 (rest.iad-06.braze.com)"
+     },
+     {
+      "value": "https://rest.iad-07.braze.com",
+      "label": "US-07 (rest.iad-07.braze.com)"
+     },
+     {
+      "value": "https://rest.iad-08.braze.com",
+      "label": "US-08 (rest.iad-08.braze.com)"
+     },
+     {
+      "value": "https://rest.us-10.braze.com",
+      "label": "US-10 (rest.us-10.braze.com)"
+     },
+     {
+      "value": "https://rest.fra-01.braze.eu",
+      "label": "EU-01 (rest.fra-01.braze.eu)"
+     },
+     {
+      "value": "https://rest.fra-02.braze.eu",
+      "label": "EU-02 (rest.fra-02.braze.eu)"
+     },
+     {
+      "value": "https://rest.au-01.braze.com",
+      "label": "AU-01 (rest.au-01.braze.com)"
+     },
+     {
+      "value": "https://rest.id-01.braze.com",
+      "label": "ID-01 (rest.id-01.braze.com)"
+     },
+     {
+      "value": "https://rest.jp-01.braze.com",
+      "label": "JP-01 (rest.jp-01.braze.com)"
+     },
+     {
+      "value": "https://rest.kr-01.braze.com",
+      "label": "KR-01 (rest.kr-01.braze.com)"
+     }
+    ],
+    "hint": "Your instance's REST endpoint, under Settings, APIs and Identifiers."
+   },
+   {
+    "key": "api_key",
+    "label": "REST API key",
+    "type": "secret",
+    "required": true,
+    "hint": "Needs the users.track permission."
+   },
+   {
+    "key": "sandbox_api_key",
+    "label": "Sandbox REST API key",
+    "type": "secret",
+    "hint": "A second Braze workspace for sandbox events. Without it sandbox events are not sent."
+   },
+   {
+    "key": "app_id",
+    "label": "App identifier",
+    "type": "text",
+    "hint": "Optional. Ties events to one Braze app."
+   },
+   {
+    "key": "revenue_format",
+    "label": "Revenue",
+    "type": "select",
+    "options": [
+     {
+      "value": "ecommerce",
+      "label": "eCommerce order placed events"
+     },
+     {
+      "value": "purchase",
+      "label": "Legacy purchase objects"
+     }
+    ]
+   },
+   {
+    "key": "reporting",
+    "label": "Sales reporting",
+    "type": "select",
+    "options": [
+     {
+      "value": "gross",
+      "label": "Gross revenue"
+     },
+     {
+      "value": "proceeds",
+      "label": "After store commission and taxes"
+     }
+    ],
+    "hint": "Revenue is sent in US dollars."
+   }
+  ],
+  "docs_url": "https://github.com/fullappio/fullrevenue/blob/main/apps/site-rust/static/docs/guides/integrations.md#braze",
+  "api": "documented",
+  "connection": false
+ },
+ {
+  "object": "integration_type",
+  "type": "clevertap",
+  "name": "CleverTap",
+  "category": "marketing",
+  "description": "Subscription events and rc_subscription_status on CleverTap profiles.",
+  "default_environment": null,
+  "event_names": true,
+  "fields": [
+   {
+    "key": "account_id",
+    "label": "Account ID",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "passcode",
+    "label": "Passcode",
+    "type": "secret",
+    "required": true
+   },
+   {
+    "key": "region",
+    "label": "Region",
+    "type": "select",
+    "options": [
+     {
+      "value": "eu",
+      "label": "Europe (api.clevertap.com)"
+     },
+     {
+      "value": "in1",
+      "label": "India (in1)"
+     },
+     {
+      "value": "sg1",
+      "label": "Singapore (sg1)"
+     },
+     {
+      "value": "us1",
+      "label": "United States (us1)"
+     },
+     {
+      "value": "aps3",
+      "label": "Indonesia (aps3)"
+     },
+     {
+      "value": "mec1",
+      "label": "Middle East, UAE (mec1)"
+     }
+    ]
+   },
+   {
+    "key": "sandbox_account_id",
+    "label": "Sandbox account ID",
+    "type": "text",
+    "hint": "A second CleverTap account for sandbox events. Without it and its passcode sandbox events are not sent."
+   },
+   {
+    "key": "sandbox_passcode",
+    "label": "Sandbox passcode",
+    "type": "secret"
+   },
+   {
+    "key": "reporting",
+    "label": "Sales reporting",
+    "type": "select",
+    "options": [
+     {
+      "value": "gross",
+      "label": "Gross revenue"
+     },
+     {
+      "value": "proceeds",
+      "label": "After store commission and taxes"
+     }
+    ],
+    "hint": "Revenue is sent in US dollars."
+   }
+  ],
+  "docs_url": "https://github.com/fullappio/fullrevenue/blob/main/apps/site-rust/static/docs/guides/integrations.md#clevertap",
+  "api": "documented",
+  "connection": false
+ },
+ {
+  "object": "integration_type",
+  "type": "customerio",
+  "name": "Customer.io",
+  "category": "marketing",
+  "description": "Subscription events and rc_subscription_status on Customer.io people, for campaigns and segments.",
+  "default_environment": null,
+  "event_names": true,
+  "fields": [
+   {
+    "key": "site_id",
+    "label": "Site ID",
+    "type": "text",
+    "required": true,
+    "hint": "Track API credentials, under Workspace Settings, API Credentials."
+   },
+   {
+    "key": "api_key",
+    "label": "Track API key",
+    "type": "secret",
+    "required": true
+   },
+   {
+    "key": "region",
+    "label": "Region",
+    "type": "select",
+    "options": [
+     {
+      "value": "us",
+      "label": "US (track.customer.io)"
+     },
+     {
+      "value": "eu",
+      "label": "EU (track-eu.customer.io)"
+     }
+    ]
+   },
+   {
+    "key": "sandbox_site_id",
+    "label": "Sandbox site ID",
+    "type": "text",
+    "hint": "A second workspace for sandbox events. Without it and its API key sandbox events are not sent."
+   },
+   {
+    "key": "sandbox_api_key",
+    "label": "Sandbox Track API key",
+    "type": "secret"
+   },
+   {
+    "key": "reporting",
+    "label": "Sales reporting",
+    "type": "select",
+    "options": [
+     {
+      "value": "gross",
+      "label": "Gross revenue"
+     },
+     {
+      "value": "proceeds",
+      "label": "After store commission and taxes"
+     }
+    ],
+    "hint": "Revenue is sent in US dollars."
+   }
+  ],
+  "docs_url": "https://github.com/fullappio/fullrevenue/blob/main/apps/site-rust/static/docs/guides/integrations.md#customerio",
+  "api": "documented",
+  "connection": false
+ },
+ {
+  "object": "integration_type",
+  "type": "discord",
+  "name": "Discord",
+  "category": "marketing",
+  "description": "Post new purchases, trials, cancellations, refunds and billing issues to a channel.",
+  "default_environment": "production",
+  "event_names": false,
+  "fields": [
+   {
+    "key": "webhook_url",
+    "label": "Webhook URL",
+    "type": "secret",
+    "required": true,
+    "url": true,
+    "placeholder": "https://discord.com/api/webhooks/…",
+    "hint": "In the channel's settings, Integrations, Webhooks, New Webhook, Copy Webhook URL."
+   },
+   {
+    "key": "reporting",
+    "label": "Sales reporting",
+    "type": "select",
+    "options": [
+     {
+      "value": "gross",
+      "label": "Gross revenue"
+     },
+     {
+      "value": "proceeds",
+      "label": "After store commission and taxes"
+     }
+    ],
+    "hint": "Revenue is sent in US dollars."
+   }
+  ],
+  "docs_url": "https://github.com/fullappio/fullrevenue/blob/main/apps/site-rust/static/docs/guides/integrations.md#discord",
+  "api": "documented",
+  "connection": false
+ },
+ {
+  "object": "integration_type",
+  "type": "intercom",
+  "name": "Intercom",
+  "category": "marketing",
+  "description": "Subscription events on Intercom contacts, for series, segments and messages.",
+  "default_environment": "production",
+  "event_names": true,
+  "fields": [
+   {
+    "key": "access_token",
+    "label": "Access token",
+    "type": "secret",
+    "required": true,
+    "hint": "From your Intercom app in the Developer Hub, Authentication."
+   },
+   {
+    "key": "region",
+    "label": "Data hosting region",
+    "type": "select",
+    "options": [
+     {
+      "value": "us",
+      "label": "US (api.intercom.io)"
+     },
+     {
+      "value": "eu",
+      "label": "EU (api.eu.intercom.io)"
+     },
+     {
+      "value": "au",
+      "label": "Australia (api.au.intercom.io)"
+     }
+    ]
+   },
+   {
+    "key": "reporting",
+    "label": "Sales reporting",
+    "type": "select",
+    "options": [
+     {
+      "value": "gross",
+      "label": "Gross revenue"
+     },
+     {
+      "value": "proceeds",
+      "label": "After store commission and taxes"
+     }
+    ],
+    "hint": "Revenue is sent in US dollars."
+   }
+  ],
+  "docs_url": "https://github.com/fullappio/fullrevenue/blob/main/apps/site-rust/static/docs/guides/integrations.md#intercom",
+  "api": "documented",
+  "connection": false
+ },
+ {
+  "object": "integration_type",
+  "type": "iterable",
+  "name": "Iterable",
+  "category": "marketing",
+  "description": "Subscription events, purchases and rc_subscription_status on Iterable users.",
+  "default_environment": null,
+  "event_names": true,
+  "fields": [
+   {
+    "key": "api_key",
+    "label": "Server-side API key",
+    "type": "secret",
+    "required": true
+   },
+   {
+    "key": "sandbox_api_key",
+    "label": "Sandbox server-side API key",
+    "type": "secret",
+    "hint": "A second Iterable project for sandbox events. Without it sandbox events are not sent."
+   },
+   {
+    "key": "region",
+    "label": "Data center",
+    "type": "select",
+    "options": [
+     {
+      "value": "us",
+      "label": "US (api.iterable.com)"
+     },
+     {
+      "value": "eu",
+      "label": "EU (api.eu.iterable.com)"
+     }
+    ]
+   },
+   {
+    "key": "track_purchases",
+    "label": "Send paid events as Iterable purchases",
+    "type": "boolean",
+    "hint": "Purchases, conversions, renewals and one-time purchases go to Track Purchase, for Iterable's revenue reports."
+   },
+   {
+    "key": "reporting",
+    "label": "Sales reporting",
+    "type": "select",
+    "options": [
+     {
+      "value": "gross",
+      "label": "Gross revenue"
+     },
+     {
+      "value": "proceeds",
+      "label": "After store commission and taxes"
+     }
+    ],
+    "hint": "Revenue is sent in US dollars."
+   }
+  ],
+  "docs_url": "https://github.com/fullappio/fullrevenue/blob/main/apps/site-rust/static/docs/guides/integrations.md#iterable",
+  "api": "documented",
+  "connection": false
+ },
+ {
+  "object": "integration_type",
+  "type": "onesignal",
+  "name": "OneSignal",
+  "category": "marketing",
+  "description": "Subscription status, product and expiry as OneSignal user tags, for segments and messages.",
+  "default_environment": "production",
+  "event_names": false,
+  "fields": [
+   {
+    "key": "app_id",
+    "label": "App ID",
+    "type": "text",
+    "required": true,
+    "placeholder": "00000000-0000-0000-0000-000000000000"
+   },
+   {
+    "key": "api_key",
+    "label": "App API key",
+    "type": "secret",
+    "required": true,
+    "hint": "Under Settings, Keys & IDs."
+   }
+  ],
+  "docs_url": "https://github.com/fullappio/fullrevenue/blob/main/apps/site-rust/static/docs/guides/integrations.md#onesignal",
+  "api": "documented",
+  "connection": false
+ },
+ {
+  "object": "integration_type",
+  "type": "admob",
+  "name": "Google AdMob",
+  "category": "ads",
+  "description": "Load your AdMob ad units so the Ads Overview shows their names and formats.",
+  "default_environment": null,
+  "event_names": false,
+  "fields": [
+   {
+    "key": "client_id",
+    "label": "Google OAuth client ID",
+    "type": "text",
+    "placeholder": "1234-abc.apps.googleusercontent.com",
+    "hint": "Only when the server has no Google OAuth client. Create a Web application client in Google Cloud with the redirect URI shown on this page."
+   },
+   {
+    "key": "client_secret",
+    "label": "Google OAuth client secret",
+    "type": "secret"
+   }
+  ],
+  "docs_url": "https://github.com/fullappio/fullrevenue/blob/main/apps/site-rust/static/docs/guides/ads.md#admob",
+  "api": "documented",
+  "connection": true
+ },
+ {
+  "object": "integration_type",
+  "type": "apple_search_ads",
+  "name": "Apple Search Ads",
+  "category": "attribution",
+  "description": "Match purchases to Apple Search Ads campaigns: attribution from the AdServices token, campaign names and revenue by campaign.",
+  "default_environment": null,
+  "event_names": false,
+  "fields": [
+   {
+    "key": "org_id",
+    "label": "Organization ID",
+    "type": "text",
+    "placeholder": "1234567",
+    "hint": "Optional: only for campaign names. Apple Search Ads › Account settings."
+   },
+   {
+    "key": "client_id",
+    "label": "Client ID",
+    "type": "text",
+    "placeholder": "SEARCHADS.…",
+    "hint": "From the API user's API tab after you upload the public key."
+   },
+   {
+    "key": "team_id",
+    "label": "Team ID",
+    "type": "text",
+    "placeholder": "SEARCHADS.…"
+   },
+   {
+    "key": "key_id",
+    "label": "Key ID",
+    "type": "text"
+   },
+   {
+    "key": "private_key",
+    "label": "Private key (PEM)",
+    "type": "secret",
+    "hint": "The P-256 key you generated (private-key.pem). Sealed at rest."
+   }
+  ],
+  "docs_url": "https://github.com/fullappio/fullrevenue/blob/main/apps/site-rust/static/docs/guides/integrations.md#apple-search-ads",
+  "api": "documented",
+  "connection": true
+ },
+ {
+  "object": "integration_type",
+  "type": "intercom_inbox",
+  "name": "Intercom inbox",
+  "category": "support",
+  "description": "Subscription status, plan, renewal date and total spent next to each conversation in Intercom.",
+  "default_environment": null,
+  "event_names": false,
+  "fields": [
+   {
+    "key": "client_secret",
+    "label": "Intercom app client secret",
+    "type": "secret",
+    "required": true,
+    "hint": "From your Intercom app in the Developer Hub, under Basic information. FullRevenue checks each request's signature with it."
+   }
+  ],
+  "docs_url": "https://github.com/fullappio/fullrevenue/blob/main/apps/site-rust/static/docs/guides/support-integrations.md#intercom",
+  "api": "documented",
+  "connection": true
+ },
+ {
+  "object": "integration_type",
+  "type": "zendesk",
+  "name": "Zendesk",
+  "category": "support",
+  "description": "A ticket sidebar app with the requester's entitlements, subscriptions, refunds and open tickets.",
+  "default_environment": null,
+  "event_names": false,
+  "fields": [],
+  "docs_url": "https://github.com/fullappio/fullrevenue/blob/main/apps/site-rust/static/docs/guides/support-integrations.md#zendesk",
+  "api": "documented",
+  "connection": true
+ }
+]

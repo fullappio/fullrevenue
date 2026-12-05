@@ -1,0 +1,23 @@
+# Spike-only Worker config (prd/rust-migration/PRD.md §4, S3). Nothing here is deployed.
+#
+# Local only: no account id, no route, no real sender. `wrangler dev` runs the Worker and the
+# `send_email` binding writes every accepted message to disk instead of sending it, so no account,
+# no verified domain and no email ever leave the machine.
+#
+# Build the Rust side first: `worker-build --release` from this folder writes `build/worker/shim.mjs`.
+main = "build/worker/shim.mjs"
+name = "fr-email-spike"
+compatibility_date = "2025-09-01"
+
+# Wrangler runs this before `dev`/`deploy`.
+[build]
+command = "worker-build --release"
+
+# The binding the Worker reads as `env.send_email("EMAIL")`. The name must stay EMAIL.
+[[send_email]]
+name = "EMAIL"
+
+[dev]
+ip = "127.0.0.1"
+port = 8799
+local_protocol = "http"

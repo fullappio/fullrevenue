@@ -1,0 +1,31 @@
+# FullRevenue marketing site, Zola port of apps/site (see prd/rust-migration/PRD.md §AD-4).
+# Standalone app: it never imports apps/site at build time. The compiled CSS is copied verbatim into
+# templates/base.html and the images the home page uses live in static/, both from apps/site/dist.
+base_url = "http://localhost:5202"
+title = "FullRevenue"
+description = "Add in-app purchases and subscriptions to iOS, Android, Flutter, React Native and web apps. Open source and free until $10K a month. On RevenueCat? Change one line."
+default_language = "en"
+compile_sass = false
+build_search_index = false
+generate_sitemap = true
+output_dir = "public"
+# Docs and blog pages are Markdown with pre-highlighted code HTML from scripts/import-docs.mjs; the bodies contain no
+# Zola shortcodes, so skip content templating (code samples contain `{{ … }}` that Tera would parse as variables).
+skip_content_templating = ["docs/**", "blog/**"]
+
+[markdown]
+# Straight quotes, like GitHub, so heading anchors match the links written in the docs repo.
+smart_punctuation = false
+# Astro marks every Markdown image lazy; keep the DOM the parity gate compares.
+lazy_async_image = true
+# `#` links next to h2–h4 (the h1 keeps none); templates/anchor-link.html has the markup.
+insert_anchor_links = "none"
+external_links_external = false
+
+[extra]
+# The public origin used in canonical, Open Graph and JSON-LD URLs. The dev server is base_url.
+site_url = "https://up.vocostar.com"
+# The docs use bare `<a id="..."></a>` anchors before some headings (integrations.md). Zola only collects heading
+# ids for its anchor check, so those in-page links are reported but are valid in the rendered page.
+[link_checker]
+internal_level = "warn"

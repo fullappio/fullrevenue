@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{#- A blog post: the Docs layout without the sidebar (Docs.astro with no nav). -#}
+{% block jsonld %}{% set blog = load_data(path="data/blog_pages.json") %}{% set page = blog.pages | get(key=section.extra.slug) %}<script type="application/ld+json">{{ page.jsonld | safe }}</script>{% endblock %}
+
+{% block page_css %}{% include "partials/docs-css.html" %}{% endblock %}
+
+{% block head_extra %}<link rel="alternate" type="text/markdown" href="{{ section.extra.path }}.md" title="This page as Markdown">{% endblock %}
+
+{% block content %}{% include "partials/docs-frame.html" %}{% endblock %}
+
+{% block scripts %}{% include "partials/docs-page-script.html" %}{% endblock %}

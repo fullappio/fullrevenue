@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block jsonld %}{% set vp = load_data(path="data/vendor_pricing_pages.json") %}{% set page = vp.pages | get(key=section.extra.slug) %}<script type="application/ld+json">{{ page.jsonld | safe }}</script>{% endblock %}
+
+{% block page_css %}{% include "partials/open-source-css.html" %}{% include "partials/vendor-calc-css.html" %}{% endblock %}
+
+{% block content %}
+{% set vp = load_data(path="data/vendor_pricing_pages.json") %}
+{% set page = vp.pages | get(key=section.extra.slug) %}
+{% set crumb_parent = "Pricing" %}
+{% set crumb_parent_href = "/pricing" %}
+{% set crumb_name = page.name %}
+{% include "partials/breadcrumbs-2.html" %}
+
+{{ page.head | safe }}
+{% for s in page.sections %}{{ s | safe }}
+{% endfor %}
+{% include "partials/vendor-calc-script.html" %}
+{{ page.cta | safe }}
+{% endblock %}

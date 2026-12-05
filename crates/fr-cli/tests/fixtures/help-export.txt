@@ -1,0 +1,11 @@
+Save a project as a .tar archive (needs the server HTTP API; not ported)
+
+Usage: fullrevenue-cli export [OPTIONS]
+
+Options:
+      --from <URL>       The server the project is on (or FULLREVENUE_FROM_URL / FULLREVENUE_URL)
+      --from-key <KEY>   A secret API key of the project (or FULLREVENUE_FROM_KEY / FULLREVENUE_API_KEY)
+      --out <FILE>       Where to save the .tar (default: ./fullrevenue-<project>-<date>.tar)
+      --include-secrets  Include store keys and webhook secrets, encrypted with a passphrase (or FULLREVENUE_EXPORT_PASSPHRASE)
+      --json             Print the result as JSON
+  -h, --help             Print help

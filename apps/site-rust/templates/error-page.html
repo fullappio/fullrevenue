@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block jsonld %}{% set errors = load_data(path="data/error_pages.json") %}{% set page = errors.pages | get(key=section.extra.slug) %}<script type="application/ld+json">{{ page.jsonld | safe }}</script>{% endblock %}
+
+{% block page_css %}{% include "partials/feature-css.html" %}{% include "partials/error-css.html" %}{% endblock %}
+
+{% block content %}
+{% set errors = load_data(path="data/error_pages.json") %}
+{% set page = errors.pages | get(key=section.extra.slug) %}
+{{ page.main | safe }}
+{% endblock %}

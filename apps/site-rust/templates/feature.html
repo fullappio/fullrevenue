@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block jsonld %}{% set featuredata = load_data(path="data/features.json") %}{% set page = featuredata.pages | get(key=section.extra.slug) %}<script type="application/ld+json">{{ page.jsonld | safe }}</script>{% endblock %}
+
+{% block page_css %}{% include "partials/feature-css.html" %}{% endblock %}
+
+{% block content %}
+{% set featuredata = load_data(path="data/features.json") %}
+{% set page = featuredata.pages | get(key=section.extra.slug) %}
+{% set crumb_parent = "Features" %}
+{% set crumb_parent_href = "/features" %}
+{% set crumb_name = page.name %}
+{% include "partials/breadcrumbs-2.html" %}
+
+{{ page.head | safe }}
+{% for s in page.sections %}{{ s | safe }}
+{% endfor %}
+  {% include "partials/cta-band.html" %}
+{% endblock %}

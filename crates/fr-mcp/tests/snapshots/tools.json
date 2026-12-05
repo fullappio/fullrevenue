@@ -1,0 +1,1691 @@
+[
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true,
+      "title": "List projects"
+    },
+    "description": "Every project this key can read, with its id and name. Use it when a tool asked for project_id: the key may see more than one project.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "limit": {
+          "default": 100,
+          "description": "Page size, 1 to 100 (default 100).",
+          "maximum": 100,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "starting_after": {
+          "description": "Cursor: the id of the last item of the previous page (from next_page).",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "name": "list-projects",
+    "title": "List projects"
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true,
+      "title": "Get setup health"
+    },
+    "description": "Setup health in one call: for each app whether the store credentials work and notifications arrive, plus whether webhooks are being delivered. Use it first when something looks wrong.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "project_id": {
+          "description": "FullRevenue project id (proj...). Optional when the key or account has exactly one project.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "name": "get-setup-health",
+    "title": "Get setup health"
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true,
+      "title": "Get revenue metrics"
+    },
+    "description": "Without metric: the overview cards (MRR, revenue, active subscriptions, active trials, new customers, active customers, last 28 days, USD). With metric: that metric's daily history over `days` days.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "days": {
+          "default": 28,
+          "description": "History length in days (default 28). Only with metric.",
+          "maximum": 366,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "environment": {
+          "description": "Default production; sandbox shows Test Store and App Store/Play sandbox purchases.",
+          "enum": [
+            "production",
+            "sandbox"
+          ],
+          "type": "string"
+        },
+        "metric": {
+          "description": "Leave out for the overview.",
+          "enum": [
+            "active_trials",
+            "active_subscriptions",
+            "mrr",
+            "revenue",
+            "new_customers",
+            "active_users"
+          ],
+          "type": "string"
+        },
+        "project_id": {
+          "description": "FullRevenue project id (proj...). Optional when the key or account has exactly one project.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "name": "get-metrics",
+    "title": "Get revenue metrics"
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true,
+      "title": "List apps"
+    },
+    "description": "The project's apps, with their store type and identifiers. Products and transactions carry an app id; use this list to read the names behind them.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "limit": {
+          "default": 100,
+          "description": "Page size, 1 to 100 (default 100).",
+          "maximum": 100,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "project_id": {
+          "description": "FullRevenue project id (proj...). Optional when the key or account has exactly one project.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "starting_after": {
+          "description": "Cursor: the id of the last item of the previous page (from next_page).",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "name": "list-apps",
+    "title": "List apps"
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true,
+      "title": "Get app"
+    },
+    "description": "One app by id: its store type, bundle id or package name, notification forwarding and public SDK key.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "app_id": {
+          "description": "The app id (app...).",
+          "minLength": 1,
+          "type": "string"
+        },
+        "project_id": {
+          "description": "FullRevenue project id (proj...). Optional when the key or account has exactly one project.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "app_id"
+      ],
+      "type": "object"
+    },
+    "name": "get-app",
+    "title": "Get app"
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true,
+      "title": "List products"
+    },
+    "description": "Lists the project's products (store product ids per app), optionally for one app.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "app_id": {
+          "description": "Only this app's products.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "limit": {
+          "default": 100,
+          "description": "Page size, 1 to 100 (default 100).",
+          "maximum": 100,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "project_id": {
+          "description": "FullRevenue project id (proj...). Optional when the key or account has exactly one project.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "starting_after": {
+          "description": "Cursor: the id of the last item of the previous page (from next_page).",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "name": "list-products",
+    "title": "List products"
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true,
+      "title": "Get product"
+    },
+    "description": "One product by id, optionally with its app, its indicative price and its store details. Attached offerings and entitlements come from list-entitlements and list-offerings.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "expand": {
+          "description": "Extra members to embed in the answer.",
+          "items": {
+            "enum": [
+              "app",
+              "indicative_price",
+              "store_details"
+            ],
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "product_id": {
+          "description": "The product id (prod...).",
+          "minLength": 1,
+          "type": "string"
+        },
+        "project_id": {
+          "description": "FullRevenue project id (proj...). Optional when the key or account has exactly one project.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "product_id"
+      ],
+      "type": "object"
+    },
+    "name": "get-product",
+    "title": "Get product"
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true,
+      "title": "List entitlements"
+    },
+    "description": "The project's access entitlements. Use get-entitlement with expand product to see which products grant one, or list-offerings to see what the SDK sells.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "expand": {
+          "description": "Embed the products attached to each entitlement.",
+          "items": {
+            "enum": [
+              "items.product"
+            ],
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "limit": {
+          "default": 100,
+          "description": "Page size, 1 to 100 (default 100).",
+          "maximum": 100,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "project_id": {
+          "description": "FullRevenue project id (proj...). Optional when the key or account has exactly one project.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "starting_after": {
+          "description": "Cursor: the id of the last item of the previous page (from next_page).",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "name": "list-entitlements",
+    "title": "List entitlements"
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true,
+      "title": "Get entitlement"
+    },
+    "description": "One entitlement by id, optionally with the products attached to it. This is the access name a customer holds, such as pro or premium.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "entitlement_id": {
+          "description": "The entitlement id (entl...).",
+          "minLength": 1,
+          "type": "string"
+        },
+        "expand": {
+          "description": "Embed the products that grant this entitlement.",
+          "items": {
+            "enum": [
+              "product"
+            ],
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "project_id": {
+          "description": "FullRevenue project id (proj...). Optional when the key or account has exactly one project.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "entitlement_id"
+      ],
+      "type": "object"
+    },
+    "name": "get-entitlement",
+    "title": "Get entitlement"
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true,
+      "title": "List offerings"
+    },
+    "description": "Lists the project's offerings with their packages and each package's products. The current offering (is_current) is what the SDK shows by default.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "limit": {
+          "default": 100,
+          "description": "Page size, 1 to 100 (default 100).",
+          "maximum": 100,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "project_id": {
+          "description": "FullRevenue project id (proj...). Optional when the key or account has exactly one project.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "starting_after": {
+          "description": "Cursor: the id of the last item of the previous page (from next_page).",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "name": "list-offerings",
+    "title": "List offerings"
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true,
+      "title": "Get offering"
+    },
+    "description": "One offering with its packages and each package's products by default. is_current marks the offering the SDK returns when no placement or targeting rule applies.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "expand": {
+          "description": "Default both: packages, and the products attached to them.",
+          "items": {
+            "enum": [
+              "package",
+              "package.product"
+            ],
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "offering_id": {
+          "description": "The offering id (ofrng...).",
+          "minLength": 1,
+          "type": "string"
+        },
+        "project_id": {
+          "description": "FullRevenue project id (proj...). Optional when the key or account has exactly one project.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "offering_id"
+      ],
+      "type": "object"
+    },
+    "name": "get-offering",
+    "title": "Get offering"
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true,
+      "title": "Find customers"
+    },
+    "description": "Newest customers first, or a search: an exact app user id, the $email attribute, or a store transaction id. Use it to find who a support request is about, then call get-customer.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "limit": {
+          "default": 20,
+          "description": "Page size, 1 to 100 (default 20).",
+          "maximum": 100,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "project_id": {
+          "description": "FullRevenue project id (proj...). Optional when the key or account has exactly one project.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "search": {
+          "description": "App user id, email or store transaction id (exact match).",
+          "type": "string"
+        },
+        "starting_after": {
+          "description": "Cursor: the id of the last item of the previous page (from next_page).",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "name": "list-customers",
+    "title": "Find customers"
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true,
+      "title": "Get customer"
+    },
+    "description": "Looks up a customer by app user id: active entitlements, attributes, subscriptions (gives_access says whether each one grants access now) and one-time purchases.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "customer_id": {
+          "description": "The app user id (any alias works).",
+          "minLength": 1,
+          "type": "string"
+        },
+        "project_id": {
+          "description": "FullRevenue project id (proj...). Optional when the key or account has exactly one project.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "customer_id"
+      ],
+      "type": "object"
+    },
+    "name": "get-customer",
+    "title": "Get customer"
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true,
+      "title": "List transactions"
+    },
+    "description": "Recent store transactions, newest first, optionally for one customer or environment. Each row names its app, product, store, price in USD and customer.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "customer": {
+          "description": "Only this customer's transactions (app user id, any alias).",
+          "minLength": 1,
+          "type": "string"
+        },
+        "environment": {
+          "description": "Default production; sandbox shows Test Store and App Store/Play sandbox purchases.",
+          "enum": [
+            "production",
+            "sandbox"
+          ],
+          "type": "string"
+        },
+        "limit": {
+          "default": 20,
+          "description": "Page size, 1 to 100 (default 20).",
+          "maximum": 100,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "project_id": {
+          "description": "FullRevenue project id (proj...). Optional when the key or account has exactly one project.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "starting_after": {
+          "description": "Cursor: the id of the last item of the previous page (from next_page).",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "name": "list-transactions",
+    "title": "List transactions"
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true,
+      "title": "List customer events"
+    },
+    "description": "A customer's event timeline, newest first: purchases, renewals, cancellations, billing issues, refunds and paywall events. Use it to explain why access changed.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "customer_id": {
+          "description": "The app user id (any alias works).",
+          "minLength": 1,
+          "type": "string"
+        },
+        "environment": {
+          "description": "Default production; sandbox shows Test Store and App Store/Play sandbox purchases.",
+          "enum": [
+            "production",
+            "sandbox"
+          ],
+          "type": "string"
+        },
+        "include_paywall_events": {
+          "description": "Include paywall impression, close and cancel events (default false).",
+          "type": "boolean"
+        },
+        "limit": {
+          "default": 20,
+          "description": "Page size, 1 to 100 (default 20).",
+          "maximum": 100,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "project_id": {
+          "description": "FullRevenue project id (proj...). Optional when the key or account has exactly one project.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "starting_after": {
+          "description": "Cursor: the id of the last item of the previous page (from next_page).",
+          "type": "string"
+        },
+        "type": {
+          "description": "Only these event types (for example INITIAL_PURCHASE, RENEWAL); omit for every type except paywall events.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "customer_id"
+      ],
+      "type": "object"
+    },
+    "name": "list-customer-events",
+    "title": "List customer events"
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true,
+      "title": "List customer subscriptions"
+    },
+    "description": "A customer's subscriptions in one environment, with the product, store, state and gives_access. Different from get-customer, which merges the first page with purchases.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "customer_id": {
+          "description": "The app user id (any alias works).",
+          "minLength": 1,
+          "type": "string"
+        },
+        "environment": {
+          "description": "Default production; sandbox shows Test Store and App Store/Play sandbox purchases.",
+          "enum": [
+            "production",
+            "sandbox"
+          ],
+          "type": "string"
+        },
+        "limit": {
+          "default": 20,
+          "description": "Page size, 1 to 100 (default 20).",
+          "maximum": 100,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "project_id": {
+          "description": "FullRevenue project id (proj...). Optional when the key or account has exactly one project.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "starting_after": {
+          "description": "Cursor: the id of the last item of the previous page (from next_page).",
+          "type": "string"
+        }
+      },
+      "required": [
+        "customer_id"
+      ],
+      "type": "object"
+    },
+    "name": "list-customer-subscriptions",
+    "title": "List customer subscriptions"
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true,
+      "title": "List customer purchases"
+    },
+    "description": "A customer's one-time purchases in one environment, with product, store, price and purchase date. Subscriptions are in list-customer-subscriptions.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "customer_id": {
+          "description": "The app user id (any alias works).",
+          "minLength": 1,
+          "type": "string"
+        },
+        "environment": {
+          "description": "Default production; sandbox shows Test Store and App Store/Play sandbox purchases.",
+          "enum": [
+            "production",
+            "sandbox"
+          ],
+          "type": "string"
+        },
+        "limit": {
+          "default": 20,
+          "description": "Page size, 1 to 100 (default 20).",
+          "maximum": 100,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "project_id": {
+          "description": "FullRevenue project id (proj...). Optional when the key or account has exactly one project.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "starting_after": {
+          "description": "Cursor: the id of the last item of the previous page (from next_page).",
+          "type": "string"
+        }
+      },
+      "required": [
+        "customer_id"
+      ],
+      "type": "object"
+    },
+    "name": "list-customer-purchases",
+    "title": "List customer purchases"
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true,
+      "title": "List charts"
+    },
+    "description": "The chart names get-chart accepts, with display names, groups, units, dimensions and selectors. Read from the shared chart catalog, so it needs no project and makes no API call.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "group": {
+          "description": "Only charts in this group.",
+          "enum": [
+            "revenue",
+            "subscriptions",
+            "ads",
+            "ltv",
+            "customers",
+            "conversion",
+            "paywalls",
+            "trials",
+            "churn",
+            "retention"
+          ],
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "name": "list-charts",
+    "title": "List charts"
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true,
+      "title": "Get chart data"
+    },
+    "description": "Runs one chart over a date range and returns its series or cohort table, summary and measure metadata. Filters, segments and selectors come from get-chart-options.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "aggregate": {
+          "description": "average, total or both: then values is empty and summary holds only these.",
+          "items": {
+            "enum": [
+              "average",
+              "total"
+            ],
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "chart_name": {
+          "description": "The chart name from list-charts, such as mrr, revenue or churn.",
+          "type": "string"
+        },
+        "currency": {
+          "description": "Display currency (default USD).",
+          "enum": [
+            "USD",
+            "EUR",
+            "GBP",
+            "AUD",
+            "CAD",
+            "JPY",
+            "BRL",
+            "KRW",
+            "CNY",
+            "MXN",
+            "SEK",
+            "PLN",
+            "NZD",
+            "CHF"
+          ],
+          "type": "string"
+        },
+        "end_date": {
+          "description": "Last day inclusive, YYYY-MM-DD. Default today.",
+          "type": "string"
+        },
+        "environment": {
+          "description": "Default production; sandbox shows Test Store and App Store/Play sandbox purchases.",
+          "enum": [
+            "production",
+            "sandbox"
+          ],
+          "type": "string"
+        },
+        "expand_periods": {
+          "description": "Count the whole first period of flow charts (default false).",
+          "type": "boolean"
+        },
+        "filters": {
+          "description": "Filters as {name, values}; names come from get-chart-options.",
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "values": {
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 1,
+                "type": "array"
+              }
+            },
+            "required": [
+              "name",
+              "values"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "include_annotations": {
+          "description": "Add the chart annotations in the range (default false).",
+          "type": "boolean"
+        },
+        "limit_num_segments": {
+          "default": 10,
+          "description": "Keep the top N segments by the first measure; the rest become Other.",
+          "maximum": 1000,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "project_id": {
+          "description": "FullRevenue project id (proj...). Optional when the key or account has exactly one project.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "realtime": {
+          "description": "Default true: compute from the ledger. false may use daily rollups.",
+          "type": "boolean"
+        },
+        "resolution": {
+          "description": "Bucket size; default is the chart's own (day, or month for cohort tables).",
+          "enum": [
+            "day",
+            "week",
+            "month",
+            "quarter",
+            "year"
+          ],
+          "type": "string"
+        },
+        "segment": {
+          "description": "Split the chart by one dimension from get-chart-options.",
+          "type": "string"
+        },
+        "selectors": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Selector values keyed by selector id, such as {\"revenue_type\":\"proceeds\"}.",
+          "type": "object"
+        },
+        "start_date": {
+          "description": "First day, YYYY-MM-DD. Default 30 days ago (12 months for cohort tables).",
+          "type": "string"
+        },
+        "week_start": {
+          "description": "First day of weekly buckets: 0 (Sunday) to 6 (Saturday) or a day name.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "chart_name"
+      ],
+      "type": "object"
+    },
+    "name": "get-chart",
+    "title": "Get chart data"
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true,
+      "title": "Get chart options"
+    },
+    "description": "The filter and segment values, resolutions and selectors a chart accepts in this project. Call it before get-chart when a filter or selector is needed.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "chart_name": {
+          "description": "The chart name from list-charts.",
+          "type": "string"
+        },
+        "environment": {
+          "description": "Default production; sandbox shows Test Store and App Store/Play sandbox purchases.",
+          "enum": [
+            "production",
+            "sandbox"
+          ],
+          "type": "string"
+        },
+        "project_id": {
+          "description": "FullRevenue project id (proj...). Optional when the key or account has exactly one project.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "chart_name"
+      ],
+      "type": "object"
+    },
+    "name": "get-chart-options",
+    "title": "Get chart options"
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true,
+      "title": "List saved charts"
+    },
+    "description": "The chart views the team saved on the Charts page, with their name, chart_name and URL state (range, filters, segment, environment, chart type).",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "limit": {
+          "default": 100,
+          "description": "Page size, 1 to 100 (default 100).",
+          "maximum": 100,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "project_id": {
+          "description": "FullRevenue project id (proj...). Optional when the key or account has exactly one project.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "starting_after": {
+          "description": "Cursor: the id of the last item of the previous page (from next_page).",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "name": "list-saved-charts",
+    "title": "List saved charts"
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true,
+      "title": "Get saved chart"
+    },
+    "description": "One saved chart view by id: name, chart_name and the stored view. Feed chart_name and the view to get-chart to reproduce it.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "project_id": {
+          "description": "FullRevenue project id (proj...). Optional when the key or account has exactly one project.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "saved_chart_id": {
+          "description": "The saved chart id (sc...).",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "saved_chart_id"
+      ],
+      "type": "object"
+    },
+    "name": "get-saved-chart",
+    "title": "Get saved chart"
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true,
+      "title": "List webhook states"
+    },
+    "description": "Whether webhooks are switched on and delivering in this project, one state per event family. For the configured endpoints use list-webhook-integrations.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "project_id": {
+          "description": "FullRevenue project id (proj...). Optional when the key or account has exactly one project.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "name": "list-webhooks",
+    "title": "List webhook states"
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true,
+      "title": "List webhook integrations"
+    },
+    "description": "The project's webhook endpoints with their URL, event types, app filter, environment and enabled switch. Signing secrets are never returned.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "limit": {
+          "default": 100,
+          "description": "Page size, 1 to 100 (default 100).",
+          "maximum": 100,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "project_id": {
+          "description": "FullRevenue project id (proj...). Optional when the key or account has exactly one project.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "starting_after": {
+          "description": "Cursor: the id of the last item of the previous page (from next_page).",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "name": "list-webhook-integrations",
+    "title": "List webhook integrations"
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true,
+      "title": "Get webhook integration"
+    },
+    "description": "One webhook endpoint by id: URL, event types, app filter, environment and enabled switch. The signing secret is only returned once, when it is created in the dashboard.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "project_id": {
+          "description": "FullRevenue project id (proj...). Optional when the key or account has exactly one project.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "webhook_id": {
+          "description": "The webhook integration id (whk...).",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "webhook_id"
+      ],
+      "type": "object"
+    },
+    "name": "get-webhook-integration",
+    "title": "Get webhook integration"
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true,
+      "title": "List webhook deliveries"
+    },
+    "description": "A webhook's delivery log, newest first, with status, HTTP code, attempts and next attempt time. Filter failed or pending deliveries when debugging.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "limit": {
+          "default": 20,
+          "description": "Page size, 1 to 100 (default 20).",
+          "maximum": 100,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "paywall_events": {
+          "description": "Only paywall-event deliveries (true) or only non-paywall ones (false).",
+          "type": "boolean"
+        },
+        "project_id": {
+          "description": "FullRevenue project id (proj...). Optional when the key or account has exactly one project.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "starting_after": {
+          "description": "Cursor: the id of the last item of the previous page (from next_page).",
+          "type": "string"
+        },
+        "status": {
+          "description": "Only deliveries in this state.",
+          "enum": [
+            "pending",
+            "delivered",
+            "failed",
+            "held"
+          ],
+          "type": "string"
+        },
+        "webhook_id": {
+          "description": "The webhook integration id (whk...).",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "webhook_id"
+      ],
+      "type": "object"
+    },
+    "name": "list-webhook-deliveries",
+    "title": "List webhook deliveries"
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true,
+      "title": "Get webhook delivery"
+    },
+    "description": "One delivery with exactly what was sent and what came back: request URL and body, response status and body, each attempt, and a redacted curl command.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "delivery_id": {
+          "description": "The delivery id (whd...).",
+          "minLength": 1,
+          "type": "string"
+        },
+        "project_id": {
+          "description": "FullRevenue project id (proj...). Optional when the key or account has exactly one project.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "webhook_id": {
+          "description": "The webhook integration id (whk...).",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "webhook_id",
+        "delivery_id"
+      ],
+      "type": "object"
+    },
+    "name": "get-webhook-delivery",
+    "title": "Get webhook delivery"
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true,
+      "title": "List experiments"
+    },
+    "description": "The project's offering experiments in enrollment order, with status, variants, enrollment percentage and enrolled customers.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "limit": {
+          "default": 100,
+          "description": "Page size, 1 to 100 (default 100).",
+          "maximum": 100,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "project_id": {
+          "description": "FullRevenue project id (proj...). Optional when the key or account has exactly one project.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "starting_after": {
+          "description": "Cursor: the id of the last item of the previous page (from next_page).",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "name": "list-experiments",
+    "title": "List experiments"
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true,
+      "title": "Get experiment"
+    },
+    "description": "One experiment by id: status, audience, variants, metrics, schedule and enrollment. Use get-experiment-results for the numbers per variant.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "experiment_id": {
+          "description": "The experiment id (exp...).",
+          "minLength": 1,
+          "type": "string"
+        },
+        "project_id": {
+          "description": "FullRevenue project id (proj...). Optional when the key or account has exactly one project.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "experiment_id"
+      ],
+      "type": "object"
+    },
+    "name": "get-experiment",
+    "title": "Get experiment"
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true,
+      "title": "Get experiment results"
+    },
+    "description": "Results per variant: customers, conversion, revenue and the primary metric with confidence intervals, chance to beat control and lift. Filters match the dashboard.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "country": {
+          "description": "Only this country code, such as US.",
+          "type": "string"
+        },
+        "environment": {
+          "description": "Default production; sandbox shows Test Store and App Store/Play sandbox purchases.",
+          "enum": [
+            "production",
+            "sandbox"
+          ],
+          "type": "string"
+        },
+        "experiment_id": {
+          "description": "The experiment id (exp...).",
+          "minLength": 1,
+          "type": "string"
+        },
+        "paywall": {
+          "description": "Paywall exposure filter; default depends on the experiment.",
+          "enum": [
+            "all",
+            "viewed",
+            "not_viewed"
+          ],
+          "type": "string"
+        },
+        "platform": {
+          "description": "Only this platform, such as ios or android.",
+          "type": "string"
+        },
+        "project_id": {
+          "description": "FullRevenue project id (proj...). Optional when the key or account has exactly one project.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "experiment_id"
+      ],
+      "type": "object"
+    },
+    "name": "get-experiment-results",
+    "title": "Get experiment results"
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true,
+      "title": "List audiences"
+    },
+    "description": "The project's saved audiences: named condition sets used by targeting rules, experiments and win-back campaigns. All audiences fit in one page.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "project_id": {
+          "description": "FullRevenue project id (proj...). Optional when the key or account has exactly one project.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "name": "list-audiences",
+    "title": "List audiences"
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true,
+      "title": "Get audience"
+    },
+    "description": "One audience by id with its conditions. Expand stats for a customer count, customer_sample for example members and used_by for the rules and experiments that use it.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "audience_id": {
+          "description": "The audience id (aud...).",
+          "minLength": 1,
+          "type": "string"
+        },
+        "expand": {
+          "description": "Extra members to compute and embed.",
+          "items": {
+            "enum": [
+              "stats",
+              "customer_sample",
+              "used_by"
+            ],
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "project_id": {
+          "description": "FullRevenue project id (proj...). Optional when the key or account has exactly one project.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "audience_id"
+      ],
+      "type": "object"
+    },
+    "name": "get-audience",
+    "title": "Get audience"
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true,
+      "title": "List audience filter options"
+    },
+    "description": "Known values for the audience condition fields, such as media sources, campaigns, countries and products. Pass fields to choose them; omit for attribution fields.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "fields": {
+          "description": "Only these fields, for example [\"country\", \"product\"].",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "project_id": {
+          "description": "FullRevenue project id (proj...). Optional when the key or account has exactly one project.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "name": "list-audience-filter-options",
+    "title": "List audience filter options"
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true,
+      "title": "Get ads overview"
+    },
+    "description": "Ad revenue, impressions, eCPM and ARPDAU over 7, 28, 90 days or 12 months, with the previous period and per-network breakdown. FullRevenue Ads extension.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "app_id": {
+          "description": "Only this app.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "environment": {
+          "description": "Default production; sandbox shows Test Store and App Store/Play sandbox purchases.",
+          "enum": [
+            "production",
+            "sandbox"
+          ],
+          "type": "string"
+        },
+        "project_id": {
+          "description": "FullRevenue project id (proj...). Optional when the key or account has exactly one project.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "range": {
+          "description": "Period to aggregate (default 28d).",
+          "enum": [
+            "7d",
+            "28d",
+            "90d",
+            "12m"
+          ],
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "name": "get-ads-overview",
+    "title": "Get ads overview"
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true,
+      "title": "Get attribution report"
+    },
+    "description": "New customers and revenue by media source, campaign, ad group or keyword over a date range, with the rows and the total. Rows without attribution are labelled.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "end_date": {
+          "description": "Last day inclusive, YYYY-MM-DD. Default today.",
+          "type": "string"
+        },
+        "environment": {
+          "description": "Default production; sandbox shows Test Store and App Store/Play sandbox purchases.",
+          "enum": [
+            "production",
+            "sandbox"
+          ],
+          "type": "string"
+        },
+        "group_by": {
+          "description": "Dimension to group by (default campaign).",
+          "enum": [
+            "media_source",
+            "campaign",
+            "ad_group",
+            "keyword"
+          ],
+          "type": "string"
+        },
+        "media_source": {
+          "description": "Only this media source; \"No attribution\" keeps only unattributed rows.",
+          "type": "string"
+        },
+        "project_id": {
+          "description": "FullRevenue project id (proj...). Optional when the key or account has exactly one project.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "start_date": {
+          "description": "First day, YYYY-MM-DD. Default 30 days ago.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "name": "get-attribution-report",
+    "title": "Get attribution report"
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true,
+      "title": "Get benchmarks"
+    },
+    "description": "The project's metrics against similar apps: percentile standing per metric, the peer group and the opportunity list. A FullRevenue Cloud feature; self-hosted servers answer available=false.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "description": "Peer category to compare with, from the answer's categories; omit for the project's saved one.",
+          "type": "string"
+        },
+        "country": {
+          "description": "Two-letter country code to compare within, such as US.",
+          "type": "string"
+        },
+        "platform": {
+          "description": "Only this platform's peers.",
+          "enum": [
+            "ios",
+            "android"
+          ],
+          "type": "string"
+        },
+        "project_id": {
+          "description": "FullRevenue project id (proj...). Optional when the key or account has exactly one project.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "name": "get-benchmarks",
+    "title": "Get benchmarks"
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true,
+      "title": "List exports"
+    },
+    "description": "The project's full-archive exports, newest first, with status, progress, size and the signed download URL. Requires a key with the project read_write scope.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "project_id": {
+          "description": "FullRevenue project id (proj...). Optional when the key or account has exactly one project.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "name": "list-exports",
+    "title": "List exports"
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true,
+      "title": "Get export"
+    },
+    "description": "One export by id: status, tables and files written, checksums, and the signed download URL while it is ready. Requires a key with the project read_write scope.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "export_id": {
+          "description": "The export id (exp_...).",
+          "minLength": 1,
+          "type": "string"
+        },
+        "project_id": {
+          "description": "FullRevenue project id (proj...). Optional when the key or account has exactly one project.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "export_id"
+      ],
+      "type": "object"
+    },
+    "name": "get-export",
+    "title": "Get export"
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true,
+      "title": "Get latest export"
+    },
+    "description": "The most recent full-archive export of the project, or a 404 when there is none. Requires a key with the project read_write scope.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "project_id": {
+          "description": "FullRevenue project id (proj...). Optional when the key or account has exactly one project.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "name": "get-latest-export",
+    "title": "Get latest export"
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false,
+      "readOnlyHint": false,
+      "title": "Start experiment"
+    },
+    "description": "Starts a draft experiment, or resumes a paused one, so new customers join its variants. Fails with 409 when the experiment changed state since it was read.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "experiment_id": {
+          "description": "The experiment id (exp...).",
+          "minLength": 1,
+          "type": "string"
+        },
+        "project_id": {
+          "description": "FullRevenue project id (proj...). Optional when the key or account has exactly one project.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "experiment_id"
+      ],
+      "type": "object"
+    },
+    "name": "start-experiment",
+    "title": "Start experiment"
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false,
+      "readOnlyHint": false,
+      "title": "Pause experiment"
+    },
+    "description": "Pauses a running experiment: enrolled customers keep their variant and nobody new joins. Start resumes it; stop ends it for good.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "experiment_id": {
+          "description": "The experiment id (exp...).",
+          "minLength": 1,
+          "type": "string"
+        },
+        "project_id": {
+          "description": "FullRevenue project id (proj...). Optional when the key or account has exactly one project.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "experiment_id"
+      ],
+      "type": "object"
+    },
+    "name": "pause-experiment",
+    "title": "Pause experiment"
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false,
+      "readOnlyHint": false,
+      "title": "Retry webhook delivery"
+    },
+    "description": "Queues one failed or held webhook delivery again with the same payload and event id. Fails with 409 while the delivery is being sent; retry after a minute.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "delivery_id": {
+          "description": "The delivery id (whd...).",
+          "minLength": 1,
+          "type": "string"
+        },
+        "project_id": {
+          "description": "FullRevenue project id (proj...). Optional when the key or account has exactly one project.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "webhook_id": {
+          "description": "The webhook integration id (whk...).",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "webhook_id",
+        "delivery_id"
+      ],
+      "type": "object"
+    },
+    "name": "retry-webhook-delivery",
+    "title": "Retry webhook delivery"
+  }
+]

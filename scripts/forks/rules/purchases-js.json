@@ -1,0 +1,102 @@
+{
+  "repo": "purchases-js",
+  "upstream": "https://github.com/RevenueCat/purchases-js",
+  "publishes": ["npm @fullrevenue/purchases-js", "npm @fullrevenue/purchases-js-vega"],
+  "rules": [
+    {
+      "type": "context7",
+      "file": "context7.json",
+      "title": "FullRevenue Web SDK",
+      "description": "FullRevenue's MIT fork of RevenueCat's web SDK (purchases-js), pointed at FullRevenue, the open-source RevenueCat alternative for in-app purchases and subscriptions.",
+      "excludeFolders": [
+        ".circleci",
+        ".github",
+        "fastlane",
+        ".fullrevenue",
+        "scripts",
+        "api-report",
+        ".storybook",
+        "examples",
+        ".husky"
+      ],
+      "excludeFiles": [
+        "CHANGELOG.md",
+        "CHANGELOG.latest.md",
+        "CHANGELOG-LATEST.md"
+      ],
+      "rules": [
+        "Install with `npm install {{npmScope}}/purchases-js`, or alias it as \"@revenuecat/purchases-js\": \"npm:{{npmScope}}/purchases-js@<version>\" to keep existing imports.",
+        "Use `import { Purchases } from \"{{npmScope}}/purchases-js\"` and `Purchases.configure({ apiKey, appUserId })` with the web app's public key from the FullRevenue dashboard.",
+        "FullRevenue ({{apiHost}}) is the default API host. For a self-hosted server, pass `httpConfig: { proxyURL: \"https://fullrevenue.example.com\" }` with no trailing slash.",
+        "Analytics events follow `proxyURL` too, so `collectAnalyticsEvents` can stay on."
+      ]
+    },
+    { "type": "replace", "files": [".env.production"], "regex": true, "flags": "m", "find": "^VITE_RC_ENDPOINT=.*$", "replace": "VITE_RC_ENDPOINT={{apiHost}}", "note": "API host (build-time constant)" },
+    { "type": "replace", "files": [".env.production"], "regex": true, "flags": "m", "find": "^VITE_RC_ANALYTICS_ENDPOINT=.*$", "replace": "VITE_RC_ANALYTICS_ENDPOINT={{apiHost}}", "note": "events go to our API (/v1/events), not e.revenue.cat" },
+    { "type": "replace", "files": [".env.production", ".env.development"], "regex": true, "flags": "m", "find": "^VITE_ASSETS_ENDPOINT=.*$", "replace": "VITE_ASSETS_ENDPOINT={{assetsHost}}", "note": "checkout branding assets (app icon, wordmark)" },
+    { "type": "replace", "files": ["src/behavioural-events/events-tracker.ts"], "find": "props.httpConfig?.eventsURL ?? RC_ANALYTICS_ENDPOINT", "replace": "props.httpConfig?.eventsURL ?? props.httpConfig?.proxyURL ?? RC_ANALYTICS_ENDPOINT", "done": "props.httpConfig?.proxyURL ?? RC_ANALYTICS_ENDPOINT", "note": "behaviour patch: analytics events honour proxyURL (upstream always sends them to e.revenue.cat)" },
+    { "type": "replace", "files": ["src/entities/http-config.ts"], "find": "the built-in analytics endpoint (e.revenue.cat)", "replace": "the built-in analytics endpoint (the API host)" },
+    { "type": "replace", "files": ["src/ui/localization/locale/*.json"], "find": "RevenueCat", "replace": "FullRevenue", "note": "user-visible \"Secure checkout by RevenueCat\" in 34 locales" },
+    { "type": "replace", "files": ["src/ui/localization/keys_context.json"], "find": "secure checkout process by RevenueCat", "replace": "secure checkout process by FullRevenue", "optional": true },
+
+    { "type": "json", "file": "package.json", "set": { "/name": "{{npmScope}}/purchases-js" } },
+    { "type": "include", "group": "npm-metadata", "file": "package.json" },
+    { "type": "replace", "files": ["package.json"], "find": "--filter @revenuecat/purchases-js-vega", "replace": "--filter {{npmScope}}/purchases-js-vega" },
+    { "type": "json", "file": "vega/package.json", "set": { "/name": "{{npmScope}}/purchases-js-vega" } },
+    { "type": "include", "group": "npm-metadata", "file": "vega/package.json" },
+
+    { "type": "license", "files": ["LICENSE", "vega/LICENSE"] },
+    {
+      "type": "readme",
+      "file": "README.md",
+      "title": "FullRevenue Web SDK",
+      "upstreamPackage": "@revenuecat/purchases-js",
+      "docs": "{{docsUrl}}",
+      "badges": [
+        {
+          "alt": "npm",
+          "image": "https://img.shields.io/npm/v/@fullrevenue/purchases-js?label=npm",
+          "link": "https://www.npmjs.com/package/@fullrevenue/purchases-js"
+        }
+      ],
+      "install": [
+        "```sh",
+        "npm install {{npmScope}}/purchases-js",
+        "```",
+        "Or keep every import as it is with an npm alias in `package.json`:",
+        "```json",
+        "\"@revenuecat/purchases-js\": \"npm:{{npmScope}}/purchases-js@{{version}}\"",
+        "```"
+      ],
+      "configure": {
+        "lang": "ts",
+        "code": [
+          "import { Purchases } from \"{{npmScope}}/purchases-js\";",
+          "",
+          "const purchases = Purchases.configure({",
+          "  apiKey: \"test_...\",      // the web app's public key from the FullRevenue dashboard",
+          "  appUserId: \"user_123\",",
+          "  // Self-hosted server only: FullRevenue ({{apiHost}}) is the default. No trailing slash.",
+          "  httpConfig: { proxyURL: \"https://fullrevenue.example.com\" },",
+          "});"
+        ]
+      },
+      "configureNote": "Analytics events follow `proxyURL` too, so `collectAnalyticsEvents` can stay on, and the checkout reads \"Secure checkout by FullRevenue\".",
+      "adds": [
+        "**Start for free on [FullRevenue]({{mainRepo}})**: free until your apps make $10,000 a month, then 0.5%, never more than $999 a month ([pricing]({{mainRepo}})).",
+        "**The same REST API and webhook payloads** as RevenueCat, so your backend and integrations keep working ([API reference]({{docsUrl}})).",
+        "**Entitlements shared with your iOS and Android apps,** Test Store purchases in the browser, and real payments through FullRevenue's hosted Stripe checkout ([web billing guide]({{docsUrl}})).",
+        "**A one-line migration:** point the stock SDK at FullRevenue with `httpConfig.proxyURL`, or install this fork and drop the line ([migration guide]({{docsUrl}}))."
+      ],
+      "example": "web/purchases-js-vite"
+    }
+  ],
+  "version": {"file": "package.json", "regex": "^  \"version\": \"([^\"]+)\""},
+  "scanExclude": [".env.test", "src/tests/**", "src/stories/**", "test.html", "vitest.setup.js", ".storybook/**", "examples/**"],
+  "checks": [
+    { "name": "install", "run": "pnpm install --frozen-lockfile --ignore-scripts 2>&1 | tail -3", "timeoutSec": 900 },
+    { "name": "typecheck", "run": "pnpm -s typecheck", "timeoutSec": 600 },
+    { "name": "unit tests (vitest)", "run": "pnpm -s vitest run --reporter=dot 2>&1 | tail -8; exit ${PIPESTATUS[0]}", "timeoutSec": 1200 },
+    { "name": "build (vite, production hosts baked in)", "run": "pnpm -s vite build 2>&1 | tail -4 && grep -c 'api.fullrevenue.app' dist/Purchases.es.js && ! grep -q 'api.revenuecat.com\\|e.revenue.cat' dist/Purchases.es.js", "timeoutSec": 900 }
+  ]
+}

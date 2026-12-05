@@ -1,0 +1,16 @@
+// Gradle init script used by scripts/forks/publish-maven.ts (prd/sdk-forks/PRD.md, "Static Maven on R2").
+// Adds a file-system Maven repository named "staticRepo" to every project that applies maven-publish, so
+// `publishAllPublicationsToStaticRepoRepository` writes a plain Maven layout: POM, Gradle module metadata, AAR/JAR,
+// sources and javadoc jars, .md5/.sha1/.sha256/.sha512 checksums and maven-metadata.xml. The fork's own build files
+// stay untouched (the Maven Central path in .github/workflows/release-maven.yml uses the same projects).
+// The directory comes from STATIC_REPO_DIR (publish-maven.ts sets it; -P values are not visible to init scripts in a forked daemon).
+def dir = System.getenv("STATIC_REPO_DIR")
+if (!dir) throw new GradleException("static-repo.init.gradle: set STATIC_REPO_DIR=<dir>")
+gradle.allprojects { project ->
+    project.plugins.withId("maven-publish") {
+        project.publishing.repositories.maven {
+            name = "staticRepo"
+            url = project.uri(dir)
+        }
+    }
+}

@@ -1,0 +1,36 @@
+[package]
+name = "fr-mcp"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+description = "FullRevenue's MCP server: tools over stdio"
+
+[[bin]]
+name = "fullrevenue-mcp"
+path = "src/main.rs"
+# Serving needs the native HTTP client. The library still builds without it (for wasm or a
+# future HTTP transport), which is why `--selftest` is only offered by the native binary.
+required-features = ["native"]
+
+[features]
+default = ["native"]
+# `reqwest`-based transport for the real FullRevenue API. Tests use a fake and never touch it.
+native = ["dep:reqwest"]
+
+[dependencies]
+# The official Rust SDK for the Model Context Protocol (spec 2026-07-28).
+# `transport-io` is the stdio server transport; `server` brings the handler trait and tool types.
+rmcp = { version = "3.12", default-features = false, features = ["server", "transport-io"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros"] }
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+percent-encoding = "2"
+reqwest = { version = "0.13", default-features = false, features = ["json", "rustls"], optional = true }
+# The chart catalog `list-charts` publishes; the same definitions the API accepts.
+fr-charts = { path = "../fr-charts" }
+
+[dev-dependencies]
+serde_json.workspace = true

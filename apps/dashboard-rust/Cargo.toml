@@ -1,0 +1,64 @@
+# The Rust (Leptos CSR/WASM) dashboard. It is standalone: its own `[workspace]`, its own target
+# directory, built by Trunk. Nothing here is linked into the Node server or the React dashboard.
+[package]
+name = "fullrevenue-dashboard-rust"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[workspace]
+
+[dependencies]
+leptos = { version = "0.8.23", features = ["csr"] }
+leptos_router = "0.8.17"
+gloo-net = { version = "0.6", default-features = false, features = ["http"] }
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+js-sys = "0.3"
+web-sys = { version = "0.3", features = [
+  "Window",
+  "Document",
+  "Element",
+  "HtmlElement",
+  "HtmlInputElement",
+  "File",
+  "FileList",
+  "FileReader",
+  "Node",
+  "NodeList",
+  "Location",
+  "Event",
+  "MouseEvent",
+  "KeyboardEvent",
+  "SubmitEvent",
+  "RequestCredentials",
+  "AbortController",
+  "AbortSignal",
+  "ReadableStream",
+  "ReadableStreamDefaultReader",
+  "TextDecoder",
+  "TextDecodeOptions",
+  "MediaQueryList",
+  "PointerEvent",
+  "FocusEvent",
+  "Storage",
+  "Navigator",
+  "DragEvent",
+  "DataTransfer",
+  "Clipboard",
+  "HtmlSelectElement",
+  "HtmlAnchorElement",
+  "DomRect",
+  "Url",
+] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+console_error_panic_hook = "0.1"
+
+# Smaller wasm and faster startup in release; `cargo build` stays fast for iteration.
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = "symbols"

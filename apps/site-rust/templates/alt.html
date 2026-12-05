@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block jsonld %}{% set altd = load_data(path="data/alt_pages.json") %}{% set page = altd.pages | get(key=section.extra.slug) %}<script type="application/ld+json">{{ page.jsonld | safe }}</script>{% endblock %}
+
+{% block page_css %}{% include "partials/feature-css.html" %}{% include "partials/open-source-css.html" %}{% include "partials/seeit-youtube-css.html" %}{% include "partials/alt-custom-css.html" %}{% endblock %}
+
+{% block content %}
+{% set altd = load_data(path="data/alt_pages.json") %}
+{% set page = altd.pages | get(key=section.extra.slug) %}
+{% if section.extra.breadcrumb_parent %}
+{% set crumb_parent = section.extra.breadcrumb_parent %}
+{% set crumb_parent_href = section.extra.breadcrumb_parent_href %}
+{% set crumb_name = page.name %}
+{% include "partials/breadcrumbs-2.html" %}
+{% else %}
+{% set crumb_name = page.name %}
+{% include "partials/breadcrumbs.html" %}
+{% endif %}
+
+{{ page.head | safe }}
+{% for s in page.sections %}{% if loop.first and page.points_wrapper %}<div class="pts" data-astro-cid-{{ page.points_wrapper }}>{{ s | safe }}</div>
+{% else %}{{ s | safe }}
+{% endif %}{% endfor %}
+{{ page.cta | safe }}
+{% endblock %}

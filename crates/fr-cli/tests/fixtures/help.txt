@@ -1,0 +1,22 @@
+Migrate a RevenueCat project, move or export FullRevenue projects, and verify migration archives.
+
+import --from <archive> verifies an export offline (files, row counts, checksums and encrypted
+secrets) and prints its plan. Applying rows needs the server's database executor, which is not
+ported to this CLI yet; export, move and admin reset-password are stubs that validate their flags
+and say what they still need.
+
+Usage: fullrevenue-cli <COMMAND>
+
+Commands:
+  import  Verify an export archive (and, later, load it into a server)
+  export  Save a project as a .tar archive (needs the server HTTP API; not ported)
+  move    Move a project between servers, or from an archive (needs the servers' HTTP API; not ported)
+  admin   Self-host administration (needs database access; not ported)
+  help    Print this message or the help of the given subcommand(s)
+
+Options:
+  -h, --help
+          Print help (see a summary with '-h')
+
+  -V, --version
+          Print version

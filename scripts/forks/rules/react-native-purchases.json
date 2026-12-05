@@ -1,0 +1,118 @@
+{
+  "repo": "react-native-purchases",
+  "upstream": "https://github.com/RevenueCat/react-native-purchases",
+  "publishes": ["npm @fullrevenue/react-native-purchases", "npm @fullrevenue/react-native-purchases-ui", "npm @fullrevenue/react-native-purchases-store-galaxy"],
+  "rules": [
+    { "type": "delete", "files": [".github/workflows/lock.yml"], "note": "RevenueCat housekeeping: dessant/lock-threads v2 rejects GitHub's current 100+ character tokens, so the daily run failed in every fork" },
+    {
+      "type": "context7",
+      "file": "context7.json",
+      "title": "FullRevenue React Native SDK",
+      "description": "FullRevenue's MIT fork of RevenueCat's React Native SDK (works in Expo too), pointed at FullRevenue, the open-source RevenueCat alternative for in-app purchases and subscriptions.",
+      "excludeFolders": [
+        ".circleci",
+        ".github",
+        "fastlane",
+        ".fullrevenue",
+        "scripts",
+        "__tests__",
+        "apitesters",
+        "e2e-tests",
+        "examples",
+        ".yarn"
+      ],
+      "excludeFiles": [
+        "CHANGELOG.md",
+        "CHANGELOG.latest.md",
+        "CHANGELOG-LATEST.md"
+      ],
+      "rules": [
+        "Install through npm aliases so every import stays unchanged: \"react-native-purchases\": \"npm:{{npmScope}}/react-native-purchases@<version>\" and the same for react-native-purchases-ui.",
+        "Keep `import Purchases from \"react-native-purchases\"`. Then run `npx pod-install` (bare React Native) or `npx expo prebuild` (Expo).",
+        "FullRevenue ({{apiHost}}) is the default API host. For a self-hosted server, call `await Purchases.setProxyURL(\"https://fullrevenue.example.com\")` before `Purchases.configure`.",
+        "Pass each app's public key from the FullRevenue dashboard to `Purchases.configure`: appl_ for iOS and goog_ for Android."
+      ]
+    },
+    { "type": "replace", "files": ["RNPurchases.podspec", "react-native-purchases-ui/RNPaywalls.podspec"], "find": "spec.dependency   \"PurchasesHybridCommon\", ", "replace": "spec.dependency   \"FullRevenuePurchasesHybridCommon\", " },
+    { "type": "replace", "files": ["react-native-purchases-ui/RNPaywalls.podspec"], "find": "spec.dependency   \"PurchasesHybridCommonUI\", ", "replace": "spec.dependency   \"FullRevenuePurchasesHybridCommonUI\", " },
+    { "type": "replace", "files": ["RNPurchases.podspec", "react-native-purchases-ui/RNPaywalls.podspec"], "regex": true, "flags": "i", "find": "https://github\\.com/revenuecat/react-native-purchases", "replace": "https://github.com/{{org}}/react-native-purchases", "done": "https://github.com/{{org}}/react-native-purchases" },
+    { "type": "replace", "files": ["android/build.gradle", "react-native-purchases-ui/android/build.gradle", "react-native-purchases-store-galaxy/android/build.gradle"], "find": "'com.revenuecat.purchases:purchases-hybrid-common", "replace": "'{{mavenGroup}}:purchases-hybrid-common" },
+
+    { "type": "json", "file": "package.json", "skipIfCurrentMatches": "^npm:", "set": {
+      "/name": "{{npmScope}}/react-native-purchases",
+      "/dependencies/@revenuecat~1purchases-js-hybrid-mappings": "npm:{{npmScope}}/purchases-js-hybrid-mappings@{{current}}",
+      "/dependencies/@revenuecat~1purchases-typescript-internal": "npm:{{npmScope}}/purchases-typescript-internal@{{current}}"
+    } },
+    { "type": "replace", "files": ["package.json"], "find": "\"ui\": \"yarn workspace react-native-purchases-ui\"", "replace": "\"ui\": \"yarn workspace {{npmScope}}/react-native-purchases-ui\"" },
+    { "type": "include", "group": "npm-metadata", "file": "package.json" },
+    { "type": "json", "file": "react-native-purchases-ui/package.json", "skipIfCurrentMatches": "^npm:", "set": {
+      "/name": "{{npmScope}}/react-native-purchases-ui",
+      "/dependencies/@revenuecat~1purchases-typescript-internal": "npm:{{npmScope}}/purchases-typescript-internal@{{current}}"
+    } },
+    { "type": "include", "group": "npm-metadata", "file": "react-native-purchases-ui/package.json" },
+    { "type": "json", "file": "react-native-purchases-store-galaxy/package.json", "skipIfCurrentMatches": "^npm:", "set": {
+      "/name": "{{npmScope}}/react-native-purchases-store-galaxy",
+      "/dependencies/@revenuecat~1purchases-typescript-internal": "npm:{{npmScope}}/purchases-typescript-internal@{{current}}"
+    } },
+    { "type": "include", "group": "npm-metadata", "file": "react-native-purchases-store-galaxy/package.json" },
+
+    { "type": "replace", "files": ["fastlane/Fastfile"], "find": "'\"PurchasesHybridCommon\", \\'{x}\\''", "replace": "'\"FullRevenuePurchasesHybridCommon\", \\'{x}\\''", "note": "keep upstream's version-bump patterns (and their test) pointing at our names" },
+    { "type": "replace", "files": ["fastlane/Fastfile"], "find": "'\"PurchasesHybridCommonUI\", \\'{x}\\''", "replace": "'\"FullRevenuePurchasesHybridCommonUI\", \\'{x}\\''" },
+    { "type": "replace", "files": ["fastlane/Fastfile"], "find": "com.revenuecat.purchases:purchases-hybrid-common", "replace": "{{mavenGroup}}:purchases-hybrid-common" },
+    { "type": "replace", "files": ["fastlane/Fastfile"], "regex": true, "find": "'\"@revenuecat/(purchases-typescript-internal|purchases-js-hybrid-mappings)\": \"\\{x\\}\"'", "replace": "'\"@revenuecat/$1\": \"npm:{{npmScope}}/$1@{x}\"'", "done": "npm:{{npmScope}}/purchases-typescript-internal@{x}" },
+    { "type": "license", "files": ["LICENSE", "react-native-purchases-ui/LICENSE", "react-native-purchases-store-galaxy/LICENSE"], "stubFrom": "LICENSE", "note": "the Galaxy package's LICENSE is a one-word stub upstream; it gets the full notice" },
+    {
+      "type": "readme",
+      "file": "README.md",
+      "title": "FullRevenue React Native SDK",
+      "upstreamPackage": "react-native-purchases",
+      "docs": "{{docsUrl}}",
+      "badges": [
+        {
+          "alt": "npm",
+          "image": "https://img.shields.io/npm/v/@fullrevenue/react-native-purchases?label=npm",
+          "link": "https://www.npmjs.com/package/@fullrevenue/react-native-purchases"
+        }
+      ],
+      "install": [
+        "npm aliases keep every `import ... from \"react-native-purchases\"` as it is:",
+        "```json",
+        "{",
+        "  \"dependencies\": {",
+        "    \"react-native-purchases\": \"npm:{{npmScope}}/react-native-purchases@{{version}}\",",
+        "    \"react-native-purchases-ui\": \"npm:{{npmScope}}/react-native-purchases-ui@{{version}}\"",
+        "  }",
+        "}",
+        "```",
+        "Then `npx pod-install` (bare React Native) or `npx expo prebuild` (Expo). The native side resolves to FullRevenue's `FullRevenuePurchasesHybridCommon` pod and `{{mavenGroup}}:purchases-hybrid-common`."
+      ],
+      "configure": {
+        "lang": "ts",
+        "code": [
+          "import { Platform } from \"react-native\";",
+          "import Purchases from \"react-native-purchases\";",
+          "",
+          "// Self-hosted server only: FullRevenue ({{apiHost}}) is the default.",
+          "await Purchases.setProxyURL(\"https://fullrevenue.example.com\");",
+          "Purchases.configure({ apiKey: Platform.OS === \"ios\" ? \"appl_...\" : \"goog_...\" });   // each app's public key from the FullRevenue dashboard"
+        ]
+      },
+      "example": "mobile/react-native-expo"
+    },
+    { "type": "banner", "files": ["react-native-purchases-ui/README.md", "react-native-purchases-store-galaxy/README.md"], "optional": true, "install": "`\"react-native-purchases-ui\": \"npm:@fullrevenue/react-native-purchases-ui@<version>\"` next to the `react-native-purchases` alias." }
+  ],
+  "version": {"file": "package.json", "regex": "^  \"version\": \"([^\"]+)\""},
+  "pins": [
+    {"dep": "purchases-hybrid-common", "follow": "fork", "files": ["RNPurchases.podspec", "react-native-purchases-ui/RNPaywalls.podspec"], "find": "spec\\.dependency   \"FullRevenuePurchasesHybridCommon(?:UI)?\", '([^']+)'"},
+    {"dep": "purchases-hybrid-common", "follow": "fork", "files": ["android/build.gradle", "react-native-purchases-ui/android/build.gradle", "react-native-purchases-store-galaxy/android/build.gradle"], "find": "'{{mavenGroup}}:purchases-hybrid-common(?:-ui|-store-galaxy)?:([^']+)'"},
+    {"dep": "purchases-hybrid-common", "follow": "fork", "files": ["package.json", "react-native-purchases-ui/package.json", "react-native-purchases-store-galaxy/package.json"], "find": "\"npm:{{npmScope}}/purchases-(?:typescript-internal|js-hybrid-mappings)@([^\"]+)\""},
+    {"dep": "react-native-purchases", "follow": "fork", "files": ["react-native-purchases-ui/package.json", "react-native-purchases-store-galaxy/package.json"], "find": "\"react-native-purchases\": \"([^\"]+)\"", "note": "peer dependency on the core package of the same release"}
+  ],
+  "scanExclude": ["examples/**", "e2e-tests/**", "apitesters/**", "**/__tests__/**", "scripts/docs/**"],
+  "checks": [
+    { "name": "install (aliases resolved to upstream builds until ours are published)", "run": "node $FORKS_DIR/lib/unalias.mjs --resolutions=package.json package.json react-native-purchases-ui/package.json react-native-purchases-store-galaxy/package.json && node -e 'const f=\"package.json\",p=JSON.parse(require(\"fs\").readFileSync(f));p.workspaces=p.workspaces.filter(w=>!/example|e2e/.test(w));require(\"fs\").writeFileSync(f,JSON.stringify(p,null,2))' && YARN_ENABLE_IMMUTABLE_INSTALLS=false corepack yarn install --mode=skip-build 2>&1 | tail -3", "timeoutSec": 1200 },
+    { "name": "typecheck", "run": "corepack yarn tsc --noEmit", "timeoutSec": 600 },
+    { "name": "build + jest", "run": "corepack yarn tsc && corepack yarn jest --silent 2>&1 | tail -6; exit ${PIPESTATUS[0]}", "timeoutSec": 900 },
+    { "name": "podspec parse", "run": "for f in RNPurchases.podspec react-native-purchases-ui/RNPaywalls.podspec; do LANG=en_US.UTF-8 pod ipc spec \"$f\" 2>/dev/null | node -e 'const s=JSON.parse(require(\"fs\").readFileSync(0,\"utf8\"));console.log(s.name,JSON.stringify(s.dependencies))' || exit 1; done" }
+  ]
+}

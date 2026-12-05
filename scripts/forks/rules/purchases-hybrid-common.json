@@ -1,0 +1,111 @@
+{
+  "repo": "purchases-hybrid-common",
+  "upstream": "https://github.com/RevenueCat/purchases-hybrid-common",
+  "publishes": ["Static Maven repository https://maven.fullapp.io (Cloudflare R2 bucket fullrevenue-maven): io.fullapp.fullrevenue:purchases-hybrid-common, purchases-hybrid-common-ui, purchases-hybrid-common-store-galaxy (versions <upstream>-fullrevenue), depending on the forked io.fullapp.fullrevenue:purchases*", "iOS (platform \"ios\", off): CocoaPods FullRevenuePurchasesHybridCommon(UI) and SPM tags <version>-fullrevenue once the iOS fork chain exists; until then wrappers use RevenueCat's stock PurchasesHybridCommon pods", "npm (platform \"npm\", off): @fullrevenue/purchases-typescript-internal(-esm), @fullrevenue/purchases-js-hybrid-mappings"],
+  "rules": [
+    {
+      "type": "context7",
+      "file": "context7.json",
+      "title": "FullRevenue Purchases Hybrid Common",
+      "description": "Shared native and TypeScript layer under FullRevenue's React Native, Flutter, Capacitor, Unity and Cordova SDKs, forked from RevenueCat's MIT purchases-hybrid-common.",
+      "excludeFolders": [
+        ".circleci",
+        ".github",
+        "fastlane",
+        ".fullrevenue",
+        "scripts",
+        ".lefthook",
+        ".swiftpm"
+      ],
+      "excludeFiles": [
+        "CHANGELOG.md",
+        "CHANGELOG.latest.md",
+        "CHANGELOG-LATEST.md"
+      ],
+      "rules": [
+        "Do not install this package directly: install the FullRevenue Flutter SDK (or another wrapper), which pulls it in.",
+        "Configure the wrapper SDK, not this layer: its `setProxyURL` and `configure` calls pass through to the native SDKs.",
+        "Android: published on {{mavenRepoUrl}} as {{mavenGroup}}:purchases-hybrid-common (and -ui, -store-galaxy), version <upstream>{{gitTagSuffix}}, on top of FullRevenue's purchases-android fork.",
+        "iOS is not forked yet: wrappers use RevenueCat's stock PurchasesHybridCommon pods, which send every request to `proxyURL`.",
+        "{{apiHost}} is the default API host; a self-hosted server is set with the wrapper SDK's `setProxyURL`."
+      ]
+    },
+    { "type": "rename", "from": "PurchasesHybridCommon.podspec", "to": "FullRevenuePurchasesHybridCommon.podspec", "platform": "ios" },
+    { "type": "rename", "from": "PurchasesHybridCommonUI.podspec", "to": "FullRevenuePurchasesHybridCommonUI.podspec", "platform": "ios" },
+    { "type": "replace", "files": ["FullRevenuePurchasesHybridCommon.podspec"], "find": "s.name             = \"PurchasesHybridCommon\"", "replace": "s.name             = \"FullRevenuePurchasesHybridCommon\"\n  s.module_name      = \"PurchasesHybridCommon\"", "done": "s.module_name      = \"PurchasesHybridCommon\"", "platform": "ios" },
+    { "type": "replace", "files": ["FullRevenuePurchasesHybridCommonUI.podspec"], "find": "s.name             = \"PurchasesHybridCommonUI\"", "replace": "s.name             = \"FullRevenuePurchasesHybridCommonUI\"\n  s.module_name      = \"PurchasesHybridCommonUI\"", "done": "s.module_name      = \"PurchasesHybridCommonUI\"", "platform": "ios" },
+    { "type": "replace", "files": ["FullRevenuePurchasesHybridCommon*.podspec"], "find": "s.dependency 'RevenueCat', ", "replace": "s.dependency 'FullRevenuePurchases', ", "platform": "ios" },
+    { "type": "replace", "files": ["FullRevenuePurchasesHybridCommonUI.podspec"], "find": "s.dependency 'RevenueCatUI', ", "replace": "s.dependency 'FullRevenuePurchasesUI', ", "platform": "ios" },
+    { "type": "replace", "files": ["FullRevenuePurchasesHybridCommonUI.podspec"], "find": "s.dependency 'PurchasesHybridCommon', ", "replace": "s.dependency 'FullRevenuePurchasesHybridCommon', ", "platform": "ios" },
+    { "type": "include", "group": "podspec", "files": ["FullRevenuePurchasesHybridCommon.podspec", "FullRevenuePurchasesHybridCommonUI.podspec"], "platform": "ios" },
+    { "type": "replace", "files": ["Package.swift"], "regex": true, "find": "\\.package\\(url: \"https://github\\.com/RevenueCat/purchases-ios-spm(?:\\.git)?\", exact: \"([0-9][^\"-]*)\"\\)", "replace": ".package(url: \"https://github.com/{{org}}/purchases-ios.git\", exact: \"$1{{gitTagSuffix}}\")", "done": "https://github.com/{{org}}/purchases-ios.git", "note": "native iOS from our fork (RevenueCat uses a separate SPM mirror repo)", "platform": "ios" },
+    { "type": "replace", "files": ["Package.swift"], "find": "package: \"purchases-ios-spm\"", "replace": "package: \"purchases-ios\"", "platform": "ios" },
+    { "type": "replace", "files": ["android/gradle/libs.versions.toml"], "find": "module = \"com.revenuecat.purchases:", "replace": "module = \"{{mavenGroup}}:", "platform": "android" },
+    { "type": "include", "group": "gradle-pom", "files": ["android/gradle.properties"], "platform": "android" },
+    { "type": "replace", "files": ["android/gradle/libs.versions.toml"], "regex": true, "flags": "m", "find": "^purchases = \"(\\d+\\.\\d+\\.\\d+)\"$", "replace": "purchases = \"$1{{gitTagSuffix}}\"", "done": "{{gitTagSuffix}}\"", "platform": "android", "note": "the forked purchases-android is published as <upstream version>-fullrevenue" },
+    { "type": "replace", "files": ["android/settings.gradle.kts"], "find": "    repositories {\n        google()\n        mavenCentral()\n    }\n}\n\nrootProject.name", "replace": "    repositories {\n        google()\n        mavenCentral()\n        maven { url = uri(\"{{mavenRepoUrl}}\") } // {{brand}}: the forked purchases-android\n    }\n}\n\nrootProject.name", "done": "uri(\"{{mavenRepoUrl}}\")", "platform": "android" },
+    { "type": "json", "file": "typescript/package.json", "set": { "/name": "{{npmScope}}/purchases-typescript-internal" }, "platform": "npm" },
+    { "type": "include", "group": "npm-metadata", "file": "typescript/package.json", "platform": "npm" },
+    { "type": "json", "file": "purchases-js-hybrid-mappings/package.json", "set": { "/name": "{{npmScope}}/purchases-js-hybrid-mappings", "/dependencies/@revenuecat~1purchases-js": "npm:{{npmScope}}/purchases-js@{{current}}" }, "skipIfCurrentMatches": "^npm:", "platform": "npm" },
+    { "type": "include", "group": "npm-metadata", "file": "purchases-js-hybrid-mappings/package.json", "platform": "npm" },
+    { "type": "replace", "files": ["fastlane/Fastfile"], "find": "\"@revenuecat/purchases-typescript-internal-esm\"", "replace": "\"{{npmScope}}/purchases-typescript-internal-esm\"", "note": "the ESM flavour is renamed at release time", "platform": "npm" },
+    { "type": "replace", "files": ["fastlane/Fastfile"], "find": "previous_text: \"@revenuecat/purchases-typescript-internal\",", "replace": "previous_text: \"{{npmScope}}/purchases-typescript-internal\",", "platform": "npm" },
+    { "type": "license", "files": ["LICENSE"] },
+    { "type": "copy", "from": "LICENSE", "to": "typescript/LICENSE", "note": "npm tarballs carry the notice", "platform": "npm" },
+    { "type": "copy", "from": "LICENSE", "to": "purchases-js-hybrid-mappings/LICENSE", "platform": "npm" },
+    {
+      "type": "readme",
+      "file": "README.md",
+      "title": "FullRevenue Purchases Hybrid Common",
+      "upstreamPackage": "purchases-hybrid-common",
+      "docs": "{{docsUrl}}",
+      "badges": [
+        {
+          "alt": "Maven",
+          "image": "https://img.shields.io/maven-metadata/v?metadataUrl={{mavenRepoUrl}}/io/fullapp/fullrevenue/purchases-hybrid-common/maven-metadata.xml&label=maven.fullapp.io",
+          "link": "{{mavenRepoUrl}}/io/fullapp/fullrevenue/purchases-hybrid-common/maven-metadata.xml"
+        }
+      ],
+      "install": [
+        "You never install this package yourself. It is the shared native layer under FullRevenue's [Flutter SDK](https://github.com/{{org}}/purchases-flutter), which pulls it in. Version {{version}} is published as:",
+        "",
+        "| Platform | Package | Status |",
+        "|---|---|---|",
+        "| Android | `{{mavenGroup}}:purchases-hybrid-common`, `-ui`, `-store-galaxy` at `{{version}}{{gitTagSuffix}}` on `{{mavenRepoUrl}}` | forked: depends on FullRevenue's [purchases-android](https://github.com/{{org}}/purchases-android) `{{mavenGroup}}:purchases` |",
+        "| iOS | RevenueCat's `PurchasesHybridCommon` pods, unchanged | not forked yet: the stock iOS SDK already sends every request to `proxyURL` |",
+        "| npm | RevenueCat's packages, unchanged | not forked yet |"
+      ],
+      "configure": {
+        "lang": "dart",
+        "code": [
+          "// Configure the wrapper SDK, not this package: its setProxyURL and configure calls pass through this layer",
+          "// to the native SDKs. FullRevenue's Flutter SDK sets {{apiHost}} as the proxy by default.",
+          "await Purchases.setProxyURL(\"https://fullrevenue.example.com\");   // self-hosted server only",
+          "await Purchases.configure(PurchasesConfiguration(\"goog_...\"));"
+        ]
+      },
+      "adds": [
+        "**No RevenueCat hosts on Android:** this layer depends on FullRevenue's [purchases-android](https://github.com/{{org}}/purchases-android) fork, whose diagnostics, paywall events and ad events honour `proxyURL`.",
+        "**The same REST API and webhook payloads** as RevenueCat, so your backend and integrations keep working ({{mainRepo}})."
+      ],
+      "signingNote": "Response signatures: the Android layer trusts FullRevenue's signing key; the stock iOS SDK trusts RevenueCat's, so leave entitlement verification off until the iOS fork chain exists."
+    }
+  ],
+  "version": { "file": ".version" },
+  "pins": [
+    { "dep": "purchases-ios", "follow": "upstream", "files": ["FullRevenuePurchasesHybridCommon.podspec", "FullRevenuePurchasesHybridCommonUI.podspec"], "find": "s\\.dependency 'FullRevenuePurchases(?:UI)?', '([^']+)'", "note": "the native iOS release this hybrid-common release was built against", "platform": "ios" },
+    { "dep": "purchases-ios", "follow": "upstream", "files": ["Package.swift"], "find": "github\\.com/{{org}}/purchases-ios\\.git\", exact: \"([^\"]+?){{gitTagSuffix}}\"", "platform": "ios" },
+    { "dep": "purchases-android", "follow": "upstream", "files": ["android/gradle/libs.versions.toml"], "flags": "m", "find": "^purchases = \"([^\"]+?){{gitTagSuffix}}\"", "note": "the forked native Android release this hybrid-common release was built against (<v>-fullrevenue on the Maven repository)", "platform": "android" },
+    { "dep": "purchases-js", "follow": "fork", "files": ["purchases-js-hybrid-mappings/package.json"], "find": "\"@revenuecat/purchases-js\": \"npm:{{npmScope}}/purchases-js@([^\"]+)\"", "note": "follows our purchases-js fork, which may be newer than upstream's pin", "platform": "npm" }
+  ],
+  "platformPaths": { "ios": ["ios/**", "*.podspec", "Package.swift", "Package.resolved", "api-tester/**"], "npm": ["typescript/**", "purchases-js-hybrid-mappings/**"] },
+  "maven": { "dir": "android", "modules": [":hybridcommon", ":hybridcommon-ui", ":hybridcommon-store-galaxy"] },
+  "scanExclude": ["android/api-tests/**", "ios/PurchasesHybridCommon/PurchasesHybridCommonTests/**", "ios/**/*Tests/**", "api-tester/**"],
+  "checks": [
+    { "name": "podspec parse", "run": "for f in FullRevenuePurchasesHybridCommon.podspec FullRevenuePurchasesHybridCommonUI.podspec; do LANG=en_US.UTF-8 pod ipc spec \"$f\" 2>/dev/null | node -e 'const s=JSON.parse(require(\"fs\").readFileSync(0,\"utf8\"));console.log(s.name,\"module\",s.module_name,\"tag\",s.source.tag,\"deps\",JSON.stringify(s.dependencies||{}))' || exit 1; done", "platform": "ios" },
+    { "name": "Package.swift parse", "run": "swift package dump-package > /dev/null && echo ok", "timeoutSec": 300, "platform": "ios" },
+    { "name": "typescript: build + jest", "run": "cd typescript && npm install --no-audit --no-fund --silent && npx tsc --noEmit && npx jest --silent 2>&1 | tail -6", "timeoutSec": 600, "platform": "npm" },
+    { "name": "purchases-js-hybrid-mappings: typecheck + jest (purchases-js alias resolved to the same upstream version; set LOCAL_PURCHASES_JS=<built fork> to use ours)", "run": "cd purchases-js-hybrid-mappings && node $FORKS_DIR/lib/unalias.mjs package.json && npm install --no-audit --no-fund --silent && npx tsc --noEmit -p . && npx jest --silent 2>&1 | tail -6", "timeoutSec": 900, "platform": "npm" },
+    { "name": "android: unit tests (hybridcommon, hybridcommon-ui) against the forked purchases-android from the Maven repository", "platform": "android", "timeoutSec": 3600, "run": "J=${JAVA_HOME:-}; A=${ANDROID_HOME:-}; if [ -n \"$J\" ] && [ -d \"$A/platforms\" ]; then cd android && ./gradlew -q --no-daemon :hybridcommon:testReleaseUnitTest :hybridcommon-ui:testReleaseUnitTest; else echo 'SKIPPED: needs JAVA_HOME (JDK 17+) and ANDROID_HOME'; fi" }
+  ]
+}

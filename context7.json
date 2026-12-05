@@ -1,0 +1,15 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "FullRevenue",
+  "description": "FullRevenue is the open-source RevenueCat alternative: a self-hostable in-app purchase and subscription server that works with the RevenueCat SDK, plus paywalls, experiments and web checkout.",
+  "folders": [],
+  "excludeFolders": ["ee", "brand", "design", "apps/site", "apps/dashboard", "scripts/forks", "**/test", "**/tests", "**/__tests__", "**/e2e"],
+  "excludeFiles": [],
+  "rules": [
+    "FullRevenue implements the REST API the RevenueCat SDKs call, so an app that already uses the RevenueCat SDK switches by setting the SDK's proxy URL to https://up.vocostar.com or to its own server.",
+    "FullRevenue is a Rust server on Cloudflare Workers with D1 (SQLite); it also builds as a native binary, `fullrevenue`, on one SQLite file for self-hosting. The production instance is https://up.vocostar.com, the development one https://up.mabza.dev.",
+    "The CLI is `fullrevenue-cli` (crates/fr-cli); its RevenueCat import is still being ported from the TypeScript CLI.",
+    "Flutter apps use the FullRevenue SDK, an MIT fork at github.com/fullappio/purchases-flutter; every other platform uses the stock RevenueCat SDK with setProxyURL(\"https://up.vocostar.com\") and signature verification off. The server is AGPL-3.0.",
+    "The MCP server is the `fullrevenue-mcp` binary over stdio (no hosted MCP server is deployed), and the full docs live at https://github.com/fullappio/fullrevenue/blob/main/apps/site-rust/static/docs.md with an llms.txt at https://github.com/fullappio/fullrevenue/blob/main/llms.txt."
+  ]
+}

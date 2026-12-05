@@ -1,0 +1,40 @@
+[package]
+name = "fr-api-worker"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[lib]
+# A Workers entrypoint is imported by the generated JS glue, never linked as a Rust library.
+crate-type = ["cdylib"]
+
+
+[dependencies]
+# The Workers runtime. `http` makes the fetch argument and response plain `http` types, `axum` lets
+# the shared router answer them, `d1` is the database binding.
+worker = { version = "0.9", features = ["http", "axum", "d1"] }
+worker-macros = { version = "0.9", features = ["http"] }
+axum = { version = "0.8", default-features = false, features = ["json"] }
+tower-service = "0.3"
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+# The move transport hands raw archive bytes to `worker::Fetch` as a `Uint8Array`.
+js-sys = "0.3"
+serde_json.workspace = true
+chrono.workspace = true
+fr-api = { path = "../fr-api" }
+fr-db = { path = "../fr-db" }
+# Spike S2: the Rust `AssistantAgent` Durable Object (SQLite + WebSocket hibernation).
+fr-assistant = { path = "../fr-assistant" }
+# The store HTTP adapters (`AppleHttp`, `PlayHttp`, `StripeHttp`, `GoogleServiceAccount`) and their
+# `worker::Fetch` clients.
+fr-stores = { path = "../fr-stores" }
+# `select` races a fetch against the timeout `Delay`, like `fr-stores`' Worker adapter.
+futures-util = "0.3"
+
+[dev-dependencies]
+# Native tests only: the wasm32 surface is proved by `cargo check --target wasm32-unknown-unknown`
+# and a release `worker-build`, never by `cargo test` (there is no Tokio runtime in a Worker).
+tokio = { version = "1", features = ["macros", "rt"] }

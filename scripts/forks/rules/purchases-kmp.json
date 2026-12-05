@@ -1,0 +1,96 @@
+{
+  "repo": "purchases-kmp",
+  "upstream": "https://github.com/RevenueCat/purchases-kmp",
+  "publishes": ["Maven Central {{mavenGroup}}:purchases-kmp-core, -ui, -models, -mappings, -either, -result (same artifact ids, Kotlin packages stay com.revenuecat.purchases.kmp.*)"],
+  "rules": [
+    { "type": "delete", "files": [".github/workflows/main.yml"], "note": "RevenueCat's Gradle dependency-graph submission; the dependency graph is off for our repo, so every push to main failed" },
+    {
+      "type": "context7",
+      "file": "context7.json",
+      "title": "FullRevenue Kotlin Multiplatform SDK",
+      "description": "FullRevenue's MIT fork of RevenueCat's Kotlin Multiplatform SDK, pointed at FullRevenue, the open-source RevenueCat alternative for in-app purchases and subscriptions.",
+      "excludeFolders": [
+        ".circleci",
+        ".github",
+        "fastlane",
+        ".fullrevenue",
+        "scripts",
+        "apiTester",
+        "build-logic",
+        "composeApp",
+        "config",
+        "e2e-tests",
+        "iosApp",
+        "upstream",
+        "watchosTester",
+        ".idea",
+        ".run"
+      ],
+      "excludeFiles": [
+        "CHANGELOG.md",
+        "CHANGELOG.latest.md",
+        "CHANGELOG-LATEST.md"
+      ],
+      "rules": [
+        "Add `implementation(\"{{mavenGroup}}:purchases-kmp-core:<version>\")` in commonMain, plus `{{mavenGroup}}:purchases-kmp-ui` for paywalls. The artifact ids are the same as RevenueCat's.",
+        "Kotlin packages stay `com.revenuecat.purchases.kmp.*`, so imports such as `import com.revenuecat.purchases.kmp.Purchases` do not change.",
+        "FullRevenue ({{apiHost}}) is the default API host. For a self-hosted server, set `Purchases.proxyURL = \"https://fullrevenue.example.com\"` before `Purchases.configure`.",
+        "Pass the app's public key from the FullRevenue dashboard to `PurchasesConfiguration`: appl_ on iOS and goog_ on Android."
+      ]
+    },
+    { "type": "replace", "files": ["build.gradle.kts"], "find": "    group = \"com.revenuecat.purchases\"\n", "replace": "    group = \"{{mavenGroup}}\"\n" },
+    { "type": "replace", "files": ["build.gradle.kts"], "find": "description.set(\"Mobile subscriptions in hours, not months.\")", "replace": "description.set(\"{{disclaimer}}\")" },
+    { "type": "replace", "files": ["build.gradle.kts"], "regex": true, "flags": "i", "find": "github\\.com([:/])revenuecat/purchases-kmp", "replace": "github.com$1{{org}}/purchases-kmp", "done": "github.com/{{org}}/purchases-kmp" },
+    { "type": "replace", "files": ["build.gradle.kts"], "find": "id.set(\"revenuecat\")\n                        name.set(\"RevenueCat, Inc.\")\n                        url.set(\"https://www.revenuecat.com/\")", "replace": "id.set(\"fullrevenue\")\n                        name.set(\"FullRevenue (fork of RevenueCat's MIT SDK)\")\n                        url.set(\"{{homepage}}\")" },
+    { "type": "replace", "files": ["gradle/libs.versions.toml"], "find": "module = \"com.revenuecat.purchases:", "replace": "module = \"{{mavenGroup}}:", "note": "native Android SDK from our fork" },
+    { "type": "submodule", "path": "upstream/purchases-ios", "url": "https://github.com/{{org}}/purchases-ios.git", "pinToRepo": "purchases-ios", "pinBranch": "fullrevenue/release-{branch}", "note": "native iOS source compiled by cinterop comes from our fork" },
+    { "type": "delete", "files": ["**/META-INF/com/revenuecat/purchases/**/verification.properties"], "note": "RevenueCat's Play SDK Console tokens do not belong to our coordinates" },
+
+    { "type": "license", "files": ["LICENSE"], "note": "copyright holder upstream is JayShortway; kept" },
+    {
+      "type": "readme",
+      "file": "README.md",
+      "title": "FullRevenue Kotlin Multiplatform SDK",
+      "upstreamPackage": "purchases-kmp",
+      "docs": "{{docsUrl}}",
+      "badges": [
+        {
+          "alt": "Maven Central",
+          "image": "https://img.shields.io/maven-central/v/{{mavenGroup}}/purchases-kmp-core?label=Maven%20Central",
+          "link": "https://central.sonatype.com/artifact/{{mavenGroup}}/purchases-kmp-core"
+        }
+      ],
+      "install": [
+        "```kotlin",
+        "// build.gradle.kts, commonMain",
+        "implementation(\"{{mavenGroup}}:purchases-kmp-core:{{version}}\")",
+        "implementation(\"{{mavenGroup}}:purchases-kmp-ui:{{version}}\")   // only if you use paywalls",
+        "```",
+        "Kotlin packages stay `com.revenuecat.purchases.kmp.*`, so imports do not change. The iOS library on Maven Central embeds FullRevenue's host and signing key; no RevenueCat host is left in it."
+      ],
+      "configure": {
+        "lang": "kotlin",
+        "code": [
+          "import com.revenuecat.purchases.kmp.Purchases",
+          "import com.revenuecat.purchases.kmp.PurchasesConfiguration",
+          "",
+          "fun initPurchases(apiKey: String) {   // appl_... on iOS, goog_... on Android, from the FullRevenue dashboard",
+          "    // Self-hosted server only: FullRevenue ({{apiHost}}) is the default.",
+          "    Purchases.proxyURL = \"https://fullrevenue.example.com\"",
+          "    Purchases.configure(PurchasesConfiguration(apiKey))",
+          "}"
+        ]
+      }
+    }
+  ],
+  "version": {"file": "gradle/libs.versions.toml", "regex": "^revenuecat-kmp = \"([^\"]+)\""},
+  "pins": [
+    {"dep": "purchases-android", "follow": "upstream", "files": ["gradle/libs.versions.toml"], "flags": "m", "find": "^revenuecat-android = \"([^\"]+)\"", "note": "KMP depends on native Android directly"},
+    {"dep": "purchases-ios", "follow": "upstream", "files": [".gitmodules"], "find": "path = upstream/purchases-ios\\n[^\\[]*?branch = (\\S+)", "note": "the iOS submodule's upstream tag; the submodule rule pins it to fullrevenue/release-<tag>"}
+  ],
+  "scanExclude": ["apiTester/**", "composeApp/**", "iosApp/**", "watchosTester/**", "e2e-tests/**", "upstream/**", "**/src/*Test/**"],
+  "checks": [
+    { "name": "gradle", "run": "echo 'SKIPPED: needs JDK 17, the Android SDK and Xcode cinterop (this machine has Java 8). CI runs ./gradlew check.'" },
+    { "name": "submodule points at our fork", "run": "git config -f .gitmodules --get submodule.upstream/purchases-ios.url && git ls-tree HEAD upstream/purchases-ios" }
+  ]
+}

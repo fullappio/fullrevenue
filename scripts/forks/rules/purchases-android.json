@@ -1,0 +1,113 @@
+{
+  "repo": "purchases-android",
+  "upstream": "https://github.com/RevenueCat/purchases-android",
+  "publishes": ["Static Maven repository https://maven.fullapp.io (Cloudflare R2 bucket fullrevenue-maven): io.fullapp.fullrevenue:purchases, purchases-ui, purchases-store-amazon, purchases-store-galaxy, purchases-bom, … (same artifact ids, versions <upstream>-fullrevenue; Kotlin packages stay com.revenuecat.purchases.*)"],
+  "rules": [
+    { "type": "delete", "files": [".github/workflows/lock.yml"], "note": "RevenueCat housekeeping: dessant/lock-threads v2 rejects GitHub's current 100+ character tokens, so the daily run failed in every fork" },
+    {
+      "type": "context7",
+      "file": "context7.json",
+      "title": "FullRevenue Android SDK",
+      "description": "FullRevenue's MIT fork of RevenueCat's Android SDK, pointed at FullRevenue, the open-source RevenueCat alternative for in-app purchases and subscriptions.",
+      "excludeFolders": [
+        ".circleci",
+        ".github",
+        "fastlane",
+        ".fullrevenue",
+        "scripts",
+        "api-tester",
+        "baselineprofile",
+        "build-logic",
+        "codegen",
+        "danger",
+        "detekt-rules",
+        "examples",
+        "integration-tests",
+        "maestro",
+        "test-apps",
+        "upstream",
+        "dokka-hide-internal",
+        ".idea",
+        ".run",
+        ".cursor"
+      ],
+      "excludeFiles": [
+        "CHANGELOG.md",
+        "CHANGELOG.latest.md",
+        "CHANGELOG-LATEST.md"
+      ],
+      "rules": [
+        "Add the Maven repository {{mavenRepoUrl}}, then `implementation(\"{{mavenGroup}}:purchases:<version>{{gitTagSuffix}}\")` (and `purchases-ui` for paywalls). Artifact ids match RevenueCat's.",
+        "Kotlin packages stay `com.revenuecat.purchases.*`, so imports such as `import com.revenuecat.purchases.Purchases` do not change.",
+        "FullRevenue ({{apiHost}}) is the default API host. For a self-hosted server, set `Purchases.proxyURL = URL(\"https://fullrevenue.example.com\")` before `Purchases.configure`.",
+        "Pass the app's public key from the FullRevenue dashboard (it starts with goog_) to `PurchasesConfiguration.Builder`."
+      ]
+    },
+    { "type": "replace", "files": ["**/src/main/**/*.kt", "**/src/main/**/*.java"], "find": "https://api.revenuecat.com", "replace": "{{apiHost}}", "note": "main API, codegen client (/v2), test-only force-failure URL" },
+    { "type": "replace", "files": ["**/src/main/**/*.kt"], "find": "https://api-diagnostics.revenuecat.com", "replace": "{{apiHost}}", "note": "diagnostics" },
+    { "type": "replace", "files": ["**/src/main/**/*.kt"], "find": "https://api-paywalls.revenuecat.com", "replace": "{{apiHost}}", "note": "paywall events" },
+    { "type": "replace", "files": ["**/src/main/**/*.kt"], "find": "https://a.revenue.cat", "replace": "{{apiHost}}", "note": "ad events" },
+    { "type": "replace", "files": ["**/src/main/**/*.kt"], "find": "https://api-production.8-lives-cat.io", "replace": "{{apiHost}}", "note": "fallback host" },
+    { "type": "replace", "files": ["**/src/main/**/*.kt"], "find": "https://api.rc-backup.com", "replace": "{{apiHost}}", "note": "second built-in API source" },
+    { "type": "replace", "files": ["purchases/src/main/kotlin/com/revenuecat/purchases/common/verification/SignatureVerifier.kt"], "regex": true, "find": "private const val DEFAULT_PUBLIC_KEY = \"[A-Za-z0-9+/=]+\"", "replace": "private const val DEFAULT_PUBLIC_KEY = \"{{signingPublicKey}}\"", "note": "Trusted Entitlements root key" },
+    { "type": "replace", "files": ["purchases/src/main/kotlin/com/revenuecat/purchases/common/AppConfig.kt"], "find": "    val hasProxyURL: Boolean = proxyURL != null\n", "replace": "    val hasProxyURL: Boolean = proxyURL != null\n\n    // FullRevenue: diagnostics, paywall events and ad events honour proxyURL, like the main API does.\n    val diagnosticsBaseURL: URL = proxyURL ?: diagnosticsURL\n    val paywallEventsBaseURL: URL = proxyURL ?: paywallEventsURL\n    val adEventsBaseURL: URL = proxyURL ?: adEventsURL\n", "done": "val diagnosticsBaseURL: URL", "note": "behaviour patch: events honour proxyURL" },
+    { "type": "replace", "files": ["purchases/src/main/kotlin/com/revenuecat/purchases/PurchasesFactory.kt"], "find": "baseURL = AppConfig.paywallEventsURL,", "replace": "baseURL = appConfig.paywallEventsBaseURL," },
+    { "type": "replace", "files": ["purchases/src/main/kotlin/com/revenuecat/purchases/PurchasesFactory.kt"], "find": "baseURL = AppConfig.adEventsURL,", "replace": "baseURL = appConfig.adEventsBaseURL," },
+    { "type": "replace", "files": ["purchases/src/main/kotlin/com/revenuecat/purchases/common/Backend.kt"], "find": "AppConfig.diagnosticsURL,", "replace": "appConfig.diagnosticsBaseURL," },
+    { "type": "replace", "files": ["purchases/src/test/java/com/revenuecat/purchases/common/AppConfigTest.kt"], "find": "https://api.revenuecat.com/", "replace": "{{apiHost}}/", "note": "unit tests assert the default hosts the fork changes" },
+    { "type": "replace", "files": ["purchases/src/test/java/com/revenuecat/purchases/common/AppConfigTest.kt"], "find": "https://api-production.8-lives-cat.io/", "replace": "{{apiHost}}/" },
+    { "type": "replace", "files": ["purchases/src/test/java/com/revenuecat/purchases/common/remoteconfig/RemoteConfigSourceProviderTest.kt"], "regex": true, "find": "\"https://api\\.(revenuecat|rc-backup)\\.com/\"", "replace": "\"{{apiHost}}/\"", "done": "\"{{apiHost}}/\"", "note": "embedded primary and backup API sources" },
+    { "type": "replace", "files": ["purchases/src/test/java/com/revenuecat/purchases/common/remoteconfig/RemoteConfigSourceProviderTest.kt"], "find": "    @Test\n    fun `embedded api defaults fall back to backup when primary unhealthy`()", "replace": "    @org.junit.Ignore(\"FullRevenue: the embedded primary and backup sources are the same host, so there is no separate backup to fall back to\")\n    @Test\n    fun `embedded api defaults fall back to backup when primary unhealthy`()", "done": "FullRevenue: the embedded primary and backup sources are the same host" },
+    { "type": "replace", "files": ["purchases/src/test/java/com/revenuecat/purchases/common/backend/BackendTest.kt"], "find": "        every { fallbackBaseURLs } returns emptyList()\n        every { store } returns Store.PLAY_STORE\n    }\n", "replace": "        every { fallbackBaseURLs } returns emptyList()\n        every { store } returns Store.PLAY_STORE\n        every { diagnosticsBaseURL } returns AppConfig.diagnosticsURL // FullRevenue: diagnostics honour proxyURL\n    }\n", "done": "every { diagnosticsBaseURL }", "note": "the mocked AppConfig needs the property the diagnostics patch reads" },
+    { "type": "include", "group": "gradle-pom", "files": ["gradle.properties"] },
+    { "type": "replace", "files": ["bom/gradle.properties", "codegen/gradle.properties"], "regex": true, "flags": "m", "find": "^POM_NAME=RevenueCat ", "replace": "POM_NAME=FullRevenue ", "done": "POM_NAME=FullRevenue " },
+    { "type": "replace", "files": ["codegen/build.gradle.kts", "codegen/README.md"], "find": "id = \"com.revenuecat.purchases.codegen\"", "replace": "id = \"{{mavenGroup}}.codegen\"", "note": "the Gradle plugin marker is published as <plugin id>:<plugin id>.gradle.plugin, so the id must sit in our Maven Central namespace" },
+    { "type": "replace", "files": ["codegen/src/test/**/*.kt"], "find": "id(\"com.revenuecat.purchases.codegen\")", "replace": "id(\"{{mavenGroup}}.codegen\")", "note": "functional test applies the plugin by id" },
+    { "type": "replace", "files": ["codegen/README.md"], "find": "The plugin ID is `com.revenuecat.purchases.codegen` and the artifact is `com.revenuecat.purchases:purchases-codegen-plugin`", "replace": "The plugin ID is `{{mavenGroup}}.codegen` and the artifact is `{{mavenGroup}}:purchases-codegen-plugin`", "optional": true },
+    { "type": "license", "files": ["LICENSE"] },
+    {
+      "type": "readme",
+      "file": "README.md",
+      "title": "FullRevenue Android SDK",
+      "upstreamPackage": "purchases-android",
+      "docs": "{{docsUrl}}",
+      "badges": [
+        {
+          "alt": "Maven",
+          "image": "https://img.shields.io/maven-metadata/v?metadataUrl={{mavenRepoUrl}}/io/fullapp/fullrevenue/purchases/maven-metadata.xml&label=maven.fullapp.io",
+          "link": "{{mavenRepoUrl}}/io/fullapp/fullrevenue/purchases/maven-metadata.xml"
+        }
+      ],
+      "install": [
+        "```kotlin",
+        "// settings.gradle.kts",
+        "dependencyResolutionManagement { repositories { google(); mavenCentral(); maven { url = uri(\"{{mavenRepoUrl}}\") } } }",
+        "",
+        "// build.gradle.kts",
+        "implementation(\"{{mavenGroup}}:purchases:{{version}}{{gitTagSuffix}}\")",
+        "implementation(\"{{mavenGroup}}:purchases-ui:{{version}}{{gitTagSuffix}}\")   // only if you use RevenueCat UI",
+        "```",
+        "Kotlin packages stay `com.revenuecat.purchases.*`, so imports do not change. Do not also depend on `com.revenuecat.purchases:*`: the classes are the same."
+      ],
+      "configure": {
+        "lang": "kotlin",
+        "code": [
+          "import com.revenuecat.purchases.Purchases",
+          "import com.revenuecat.purchases.PurchasesConfiguration",
+          "import java.net.URL",
+          "",
+          "// Self-hosted server only: {{apiHost}} is the default.",
+          "Purchases.proxyURL = URL(\"https://fullrevenue.example.com\")",
+          "Purchases.configure(PurchasesConfiguration.Builder(this, \"goog_...\").build())   // the app's public key from the FullRevenue dashboard"
+        ]
+      },
+      "configureNote": "This fork also sends diagnostics, paywall events and ad events to `proxyURL`."
+    }
+  ],
+  "version": { "file": ".version" },
+  "maven": { "dir": "." },
+  "scanExclude": ["**/src/test/**", "**/src/androidTest/**", "**/src/test*/**", "**/src/androidTest*/**", "examples/**", "test-apps/**", "api-tester/**", "**/detekt*/**", "**/*.api"],
+  "checks": [
+    { "name": "gradle: purchases unit tests", "timeoutSec": 3600, "note": "builds the patched SDK and runs the purchases module's unit tests (defaults flavour)", "run": "J=${JAVA21_HOME:-${JAVA_HOME:-}}; A=${ANDROID_HOME:-}; if [ -x \"$J/bin/java\" ] && [ -d \"$A/platforms\" ]; then JAVA_HOME=$J ANDROID_HOME=$A ./gradlew -q --no-daemon -Dorg.gradle.jvmargs=-Xmx6g :purchases:testDefaultsReleaseUnitTest; else echo 'SKIPPED: needs JDK 21 (JAVA21_HOME or JAVA_HOME: the Paparazzi plugin of 11.5.0 needs 21) and the Android SDK (ANDROID_HOME)'; fi" }
+  ]
+}

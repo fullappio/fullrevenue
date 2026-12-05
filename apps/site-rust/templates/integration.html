@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block jsonld %}{% set integrationdata = load_data(path="data/integrations_pages.json") %}{% set page = integrationdata.pages | get(key=section.extra.slug) %}<script type="application/ld+json">{{ page.jsonld | safe }}</script>{% endblock %}
+
+{% block page_css %}{% include "partials/integration-css.html" %}{% endblock %}
+
+{% block content %}
+{% set integrationdata = load_data(path="data/integrations_pages.json") %}
+{% set page = integrationdata.pages | get(key=section.extra.slug) %}
+{% set crumb_parent = "Integrations" %}
+{% set crumb_parent_href = "/integrations" %}
+{% set crumb_name = page.name %}
+{% include "partials/breadcrumbs-2.html" %}
+
+{{ page.head | safe }}
+{% for s in page.sections %}{{ s | safe }}
+{% endfor %}
+{{ page.cta | safe }}
+{% endblock %}

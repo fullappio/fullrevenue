@@ -1,0 +1,90 @@
+{
+  "repo": "cordova-plugin-purchases",
+  "upstream": "https://github.com/RevenueCat/cordova-plugin-purchases",
+  "publishes": ["npm @fullrevenue/cordova-plugin-purchases (Cordova plugin id and the window.Purchases global unchanged)"],
+  "rules": [
+    { "type": "delete", "files": [".github/workflows/lock.yml"], "note": "RevenueCat housekeeping: dessant/lock-threads v2 rejects GitHub's current 100+ character tokens, so the daily run failed in every fork" },
+    {
+      "type": "context7",
+      "file": "context7.json",
+      "title": "FullRevenue Cordova SDK",
+      "description": "FullRevenue's MIT fork of RevenueCat's Cordova plugin, pointed at FullRevenue, the open-source RevenueCat alternative for in-app purchases and subscriptions.",
+      "excludeFolders": [
+        ".circleci",
+        ".github",
+        "fastlane",
+        ".fullrevenue",
+        "scripts",
+        "apiTester",
+        "e2e-tests",
+        "examples",
+        "tests"
+      ],
+      "excludeFiles": [
+        "CHANGELOG.md",
+        "CHANGELOG.latest.md",
+        "CHANGELOG-LATEST.md"
+      ],
+      "rules": [
+        "Install with `cordova plugin add {{npmScope}}/cordova-plugin-purchases@<version>`. The plugin id stays cordova-plugin-purchases and the global stays `Purchases`.",
+        "Call `Purchases.configureWith` after the `deviceready` event, with the app's public key from the FullRevenue dashboard: appl_ for iOS and goog_ for Android.",
+        "FullRevenue ({{apiHost}}) is the default API host. For a self-hosted server, call `Purchases.setProxyURL(\"https://fullrevenue.example.com\")` before `configureWith`."
+      ]
+    },
+    { "type": "replace", "files": ["plugin.xml"], "find": "<framework src=\"com.revenuecat.purchases:purchases-hybrid-common:", "replace": "<framework src=\"{{mavenGroup}}:purchases-hybrid-common:" },
+    { "type": "replace", "files": ["plugin.xml"], "find": "<pod name=\"PurchasesHybridCommon\" ", "replace": "<pod name=\"FullRevenuePurchasesHybridCommon\" " },
+    { "type": "replace", "files": ["plugin.xml"], "find": "<description>Purchases Cordova Plugin</description>", "replace": "<description>Purchases Cordova Plugin. {{disclaimer}}</description>" },
+    { "type": "json", "file": "package.json", "set": { "/name": "{{npmScope}}/cordova-plugin-purchases" } },
+    { "type": "include", "group": "npm-metadata", "file": "package.json" },
+
+    { "type": "license", "files": ["LICENSE"] },
+    {
+      "type": "readme",
+      "file": "README.md",
+      "title": "FullRevenue Cordova SDK",
+      "upstreamPackage": "cordova-plugin-purchases",
+      "docs": "{{docsUrl}}",
+      "badges": [
+        {
+          "alt": "npm",
+          "image": "https://img.shields.io/npm/v/@fullrevenue/cordova-plugin-purchases?label=npm",
+          "link": "https://www.npmjs.com/package/@fullrevenue/cordova-plugin-purchases"
+        }
+      ],
+      "install": [
+        "```sh",
+        "cordova plugin add {{npmScope}}/cordova-plugin-purchases@{{version}}",
+        "```",
+        "The plugin id stays `cordova-plugin-purchases` and the global stays `Purchases`, so `config.xml` and your code do not change. The native side is FullRevenue's `FullRevenuePurchasesHybridCommon` pod and `{{mavenGroup}}:purchases-hybrid-common`."
+      ],
+      "configure": {
+        "lang": "js",
+        "code": [
+          "document.addEventListener(\"deviceready\", () => {",
+          "  // Self-hosted server only: FullRevenue ({{apiHost}}) is the default.",
+          "  Purchases.setProxyURL(\"https://fullrevenue.example.com\");",
+          "  Purchases.configureWith({ apiKey: device.platform === \"iOS\" ? \"appl_...\" : \"goog_...\" });   // each app's public key",
+          "});"
+        ]
+      },
+      "adds": [
+        "**Start for free on [FullRevenue]({{mainRepo}})**: free until your apps make $10,000 a month, then 0.5%, never more than $999 a month ([pricing]({{mainRepo}})).",
+        "**The same REST API and webhook payloads** as RevenueCat, so your backend and integrations keep working ([API reference]({{docsUrl}})).",
+        "**Experiments, targeting and the Customer Center** run from the FullRevenue dashboard on the offerings this plugin fetches ([guides]({{docsUrl}})).",
+        "**A one-line migration:** point the stock plugin at FullRevenue with `setProxyURL`, or install this fork and drop the line ([migration guide]({{docsUrl}}))."
+      ]
+    }
+  ],
+  "version": {"file": "package.json", "regex": "^  \"version\": \"([^\"]+)\""},
+  "pins": [
+    {"dep": "purchases-hybrid-common", "follow": "fork", "files": ["plugin.xml"], "find": "<framework src=\"{{mavenGroup}}:purchases-hybrid-common:([^\"]+)\""},
+    {"dep": "purchases-hybrid-common", "follow": "fork", "files": ["plugin.xml"], "find": "<pod name=\"FullRevenuePurchasesHybridCommon\" spec=\"([^\"]+)\""}
+  ],
+  "scanExclude": ["examples/**", "e2e-tests/**", "apiTester/**", "tests/**"],
+  "checks": [
+    { "name": "install", "run": "npm install --no-audit --no-fund --ignore-scripts --silent 2>&1 | tail -3", "timeoutSec": 600 },
+    { "name": "build (tsc)", "run": "npx tsc", "timeoutSec": 300 },
+    { "name": "jest", "run": "npx jest --silent 2>&1 | tail -6; exit ${PIPESTATUS[0]}", "timeoutSec": 300 },
+    { "name": "plugin.xml well-formed", "run": "xmllint --noout plugin.xml && echo ok" }
+  ]
+}

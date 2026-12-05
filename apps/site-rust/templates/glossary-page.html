@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block jsonld %}{% set gloss = load_data(path="data/glossary_pages.json") %}{% set page = gloss.pages | get(key=section.extra.slug) %}<script type="application/ld+json">{{ page.jsonld | safe }}</script>{% endblock %}
+
+{% block page_css %}{% include "partials/feature-css.html" %}{% include "partials/glossary-css.html" %}{% endblock %}
+
+{% block content %}
+{% set gloss = load_data(path="data/glossary_pages.json") %}
+{% set page = gloss.pages | get(key=section.extra.slug) %}
+{{ page.main | safe }}
+{% endblock %}

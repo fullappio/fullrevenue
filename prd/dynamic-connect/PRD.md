@@ -47,7 +47,10 @@ Returns the complete SDK/app-builder configuration bundle for `project_id`:
 - `apps`: list of `{ id, name, type, bundle_id, public_key }`
 - `entitlements`: list of `{ id, lookup_key, display_name }`
 - `offerings`: list of `{ id, lookup_key, display_name, is_current, has_paywall, paywall_id, packages }`
-- `onboardings`: list of `{ id, identifier, name, placement, has_published, published_revision }`
+- `paywalls`: list of `{ id, name, offering_id, revision, status, has_published, published_at, created_at }`
+- `paywall_templates`: all 10 built-in gallery paywall templates (`id`, `name`, `description`, `screens`, `packages`, `tags`, `evidence`)
+- `onboarding_templates`: all 5 built-in onboarding templates (`id`, `name`, `category`, `description`, `screen_count`)
+- `onboardings`: list of `{ id, identifier, name, placement, status, has_published, revision }`
 - `deep_links`: `{ domain, base_url, apple_team_id, android_sha256_fingerprints, default_scheme, fallback_url, probabilistic_matching, attribution_window_minutes, links_count }`
 
 ### `POST /v2/connect/projects/{project_id}/bootstrap`
@@ -58,6 +61,21 @@ Idempotently provisions or updates:
 - `offering` (`lookup_key`, `display_name`, `is_current`),
 - `deep_links` config (optional `apple_team_id`, `android_sha256_fingerprints`, `default_scheme`).
 Returns the fresh manifest document (`200 OK`).
+
+### `POST /v2/connect/projects/{project_id}/auto-paywall`
+Scope: `project_configuration:offerings:read_write`.
+One-click mobile paywall provisioning designed for FullApp Studio's dedicated **Paywall** workspace:
+- Idempotently ensures the target entitlement (`pro` by default), offering (`default` by default), default packages (`$rc_annual`, `$rc_monthly`) and matching per-app products exist.
+- Builds a gallery paywall from `template_id` (`trial_timeline` by default, or any of the 10 built-in templates) with optional brand colors, app name, terms/privacy URLs, and locale.
+- Repairs, validates against the offering's packages, attaches to the offering (updating in place when `replace_existing` is true), and publishes immediately when `publish` is true (default `true`).
+- Returns `{ object: "auto_paywall_result", paywall, template_id, offering_id, entitlement_id, packages_created, published, manifest }`.
+
+### `POST /v2/connect/projects/{project_id}/auto-onboarding`
+Scope: `project_configuration:offerings:read_write`.
+One-click mobile onboarding provisioning designed for FullApp Studio's dedicated **Onboarding** workspace:
+- Builds an Adapty-style onboarding from `template_id` (`fitness_quiz` by default, or any of the 5 built-in templates) and links its paywall handoff to `exit_offering_id` (or the project's current offering).
+- Applies optional theme colors (`accent_color`, `background_color`), validates the document, upserts by `identifier`, and publishes immediately when `publish` is true (default `true`).
+- Returns `{ object: "auto_onboarding_result", onboarding, template_id, published, manifest }`.
 
 ## Compatibility & Security
 - Never returns secret store credentials (`apps.secrets`) or secret API keys (`sk_...`). Only public SDK keys (`appl_`, `goog_`, `test_`, etc.) are included in manifests.

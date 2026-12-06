@@ -16,9 +16,12 @@ use axum::response::{IntoResponse, Response};
 use axum::routing::{get, post};
 use fr_db::Executor;
 use fr_db::apps::NewApp;
+use fr_db::catalog_write::{NewPackage, NewProduct};
 use fr_db::deep_links::UpsertLinkDomain;
+use fr_db::onboardings::NewOnboarding;
+use fr_db::paywalls::{NewPaywall, PaywallWrite};
 use fr_links::{validate_apple_team_id, validate_scheme, validate_sha256_fingerprint};
-use serde_json::{Value, json};
+use serde_json::{Map, Value, json};
 
 use crate::AppState;
 use crate::v2::{
@@ -36,6 +39,14 @@ pub(crate) fn routes() -> Router<AppState> {
         .route(
             "/v2/connect/projects/{project_id}/bootstrap",
             post(connect_bootstrap),
+        )
+        .route(
+            "/v2/connect/projects/{project_id}/auto-paywall",
+            post(connect_auto_paywall),
+        )
+        .route(
+            "/v2/connect/projects/{project_id}/auto-onboarding",
+            post(connect_auto_onboarding),
         )
 }
 
@@ -469,6 +480,631 @@ async fn connect_bootstrap(
     }
 }
 
+/// One-click automatic mobile Paywall provisioning for FullApp Studio
+/// (`POST /v2/connect/projects/{project_id}/auto-paywall`).
+///
+/// Idempotently ensures the target entitlement, offering, default packages (`$rc_annual`,
+/// `$rc_monthly`) and per-app products exist, builds a ready-to-render paywall from a gallery
+/// template, validates & repairs it, attaches it to the offering, and optionally publishes it
+/// immediately so mobile SDKs pick it up on the next launch.
+async fn connect_auto_paywall(
+    State(state): State<AppState>,
+    Path(project_id): Path<String>,
+    headers: HeaderMap,
+    body: Bytes,
+) -> Response {
+    let answer = async {
+        let client = database(&state).await?;
+        authorize_scopes(
+            &client,
+            &state,
+            &headers,
+            &project_id,
+            &["project_configuration:offerings:read_write"],
+        )
+        .await?;
+        let raw: Value = if body.is_empty() {
+            json!({})
+        } else {
+            read_json(&body)?
+        };
+        let Some(obj) = raw.as_object() else {
+            return Err(V2Error::param(
+                "Request body must be a JSON object.",
+                "body",
+            ));
+        };
+        let now = request_now(&state);
+        let base = base_url_from_request(&state, &headers);
+
+        let template_id = str_opt(obj, "template_id").unwrap_or("trial_timeline");
+        let template = fr_paywalls::gallery::template(template_id).ok_or_else(|| {
+            let ids = fr_paywalls::gallery::TEMPLATES
+                .iter()
+                .map(|t| t.id)
+                .collect::<Vec<_>>()
+                .join(", ");
+            V2Error::param(
+                format!("Unknown template_id '{template_id}'. Available: {ids}."),
+                "template_id",
+            )
+        })?;
+        let offering_lookup = str_opt(obj, "offering_lookup_key").unwrap_or("default");
+        let offering_display = str_opt(obj, "offering_display_name").unwrap_or("Default Offering");
+        let entitlement_lookup = str_opt(obj, "entitlement_lookup_key").unwrap_or("pro");
+        let entitlement_display = str_opt(obj, "entitlement_display_name").unwrap_or("Pro");
+        let paywall_name = str_opt(obj, "name").unwrap_or(template.name);
+        let publish = obj.get("publish").and_then(Value::as_bool).unwrap_or(true);
+        let replace_existing = obj
+            .get("replace_existing")
+            .and_then(Value::as_bool)
+            .unwrap_or(true);
+
+        // 1. Ensure entitlement exists.
+        let entitlement_id = match fr_db::catalog_write::entitlement_id_for_lookup(
+            &client,
+            &project_id,
+            entitlement_lookup,
+        )
+        .await?
+        {
+            Some(id) => id,
+            None => {
+                let id = random_id("entl", 10);
+                fr_db::catalog_write::insert_entitlement(
+                    &client,
+                    &id,
+                    &project_id,
+                    entitlement_lookup,
+                    entitlement_display,
+                    now,
+                )
+                .await?;
+                id
+            }
+        };
+
+        // 2. Ensure offering exists.
+        let offering_id = match fr_db::catalog_write::offering_id_for_lookup(
+            &client,
+            &project_id,
+            offering_lookup,
+        )
+        .await?
+        {
+            Some(id) => id,
+            None => {
+                let id = random_id("ofrng", 10);
+                let existing_count =
+                    fr_db::catalog_write::offering_count(&client, &project_id).await?;
+                let is_current = existing_count == 0 || offering_lookup == "default";
+                if is_current {
+                    fr_db::catalog_write::clear_current_offerings(&client, &project_id, &id)
+                        .await?;
+                }
+                let empty_meta = json!({});
+                fr_db::catalog_write::insert_offering(
+                    &client,
+                    &fr_db::catalog_write::NewOffering {
+                        id: &id,
+                        project_id: &project_id,
+                        lookup_key: offering_lookup,
+                        display_name: offering_display,
+                        is_current,
+                        metadata: Some(&empty_meta),
+                        created_at: now,
+                    },
+                )
+                .await?;
+                id
+            }
+        };
+
+        // 3. Ensure at least default packages ($rc_annual, $rc_monthly) exist on the offering,
+        //    and attach matching store products to every configured app + entitlement.
+        let existing_packages = fr_db::paywalls::package_refs(&client, &offering_id).await?;
+        let mut packages_created: usize = 0;
+        if existing_packages.is_empty() {
+            let apps = fr_db::catalog_v2::apps(&client, &project_id).await?;
+            let defaults = [
+                ("$rc_annual", "Annual", 0_i32, "pro_annual", "P1Y"),
+                ("$rc_monthly", "Monthly", 1_i32, "pro_monthly", "P1M"),
+            ];
+            let mut entitlement_product_ids: Vec<String> = Vec::new();
+            for (pkg_key, pkg_label, pos, store_id, duration) in defaults {
+                let pkg_id = random_id("pkge", 10);
+                fr_db::catalog_write::insert_package(
+                    &client,
+                    &NewPackage {
+                        id: &pkg_id,
+                        offering_id: &offering_id,
+                        lookup_key: pkg_key,
+                        display_name: pkg_label,
+                        position: pos,
+                        created_at: now,
+                    },
+                )
+                .await?;
+                packages_created += 1;
+
+                for app in &apps {
+                    let prod_id = match fr_db::catalog_write::product_id_for_store_identifier(
+                        &client, &app.id, store_id,
+                    )
+                    .await?
+                    {
+                        Some(id) => id,
+                        None => {
+                            let id = random_id("prod", 10);
+                            fr_db::catalog_write::insert_product(
+                                &client,
+                                &NewProduct {
+                                    id: &id,
+                                    project_id: &project_id,
+                                    app_id: &app.id,
+                                    store_identifier: store_id,
+                                    product_type: "subscription",
+                                    display_name: Some(pkg_label),
+                                    duration: Some(duration),
+                                    created_at: now,
+                                },
+                            )
+                            .await?;
+                            id
+                        }
+                    };
+                    fr_db::catalog_write::upsert_package_product(&client, &pkg_id, &prod_id, "all")
+                        .await?;
+                    entitlement_product_ids.push(prod_id);
+                }
+            }
+            if !entitlement_product_ids.is_empty() {
+                fr_db::catalog_write::attach_entitlement_products(
+                    &client,
+                    &entitlement_id,
+                    &entitlement_product_ids,
+                )
+                .await?;
+            }
+        }
+
+        // 4. Build, repair, and validate the paywall document against the offering's packages.
+        let pkg_refs = fr_db::paywalls::package_refs(&client, &offering_id).await?;
+        let pkg_keys: Vec<String> = pkg_refs.iter().map(|(k, _)| k.clone()).collect();
+        let template_pkgs: Vec<fr_paywalls::gallery::TemplatePackage> = pkg_refs
+            .into_iter()
+            .map(|(id, label)| fr_paywalls::gallery::TemplatePackage {
+                id,
+                label: Some(label),
+            })
+            .collect();
+        let icon_base = format!("{base}/assets/icons");
+        let built = fr_paywalls::gallery::build(
+            template_id,
+            &fr_paywalls::gallery::TemplateInput {
+                app_name: str_opt(obj, "app_name").map(str::to_owned),
+                packages: if template_pkgs.is_empty() {
+                    None
+                } else {
+                    Some(template_pkgs)
+                },
+                colors: fr_paywalls::gallery::TemplateColors {
+                    accent: str_opt(obj, "accent_color").map(str::to_owned),
+                    background: str_opt(obj, "background_color").map(str::to_owned),
+                    text: str_opt(obj, "text_color").map(str::to_owned),
+                },
+                image_url: str_opt(obj, "image_url").map(str::to_owned),
+                image_width: None,
+                image_height: None,
+                icon_base_url: Some(icon_base.clone()),
+                terms_url: str_opt(obj, "terms_url").map(str::to_owned),
+                privacy_url: str_opt(obj, "privacy_url").map(str::to_owned),
+                locale: str_opt(obj, "locale").map(str::to_owned),
+                now: now.timestamp_millis(),
+            },
+        )
+        .ok_or_else(|| V2Error::internal("gallery template disappeared"))?;
+
+        let repaired = fr_paywalls::repair_paywall(
+            &built,
+            &fr_paywalls::RepairOptions {
+                packages: Some(pkg_keys.clone()),
+                icon_base_url: icon_base,
+                locale: str_opt(obj, "locale").map(str::to_owned),
+                colors: fr_paywalls::RepairColors::default(),
+                now: now.timestamp_millis(),
+            },
+        );
+        let validation = fr_paywalls::validate_paywall(
+            &repaired.doc,
+            &fr_paywalls::ValidateOptions {
+                packages: Some(pkg_keys),
+            },
+        );
+        if !validation.valid {
+            let msg = validation
+                .errors
+                .first()
+                .map(|e| format!("{}: {}", e.path, e.message))
+                .unwrap_or_else(|| "Paywall document failed validation.".to_owned());
+            return Err(V2Error {
+                status: StatusCode::UNPROCESSABLE_ENTITY,
+                kind: "unprocessable_entity_error",
+                message: msg,
+                param: None,
+                retryable: false,
+            });
+        }
+
+        // 5. Upsert and optionally publish the paywall attached to this offering.
+        let existing_pw = fr_db::paywalls::paywall_for_offering(&client, &offering_id).await?;
+        let row = if let Some(prev_id) = existing_pw {
+            if !replace_existing {
+                return Err(V2Error {
+                    status: StatusCode::CONFLICT,
+                    kind: "resource_already_exists",
+                    message: "That offering already has a paywall.".to_owned(),
+                    param: Some("offering_id".to_owned()),
+                    retryable: false,
+                });
+            }
+            let prev = fr_db::paywalls::find(&client, &project_id, &prev_id)
+                .await?
+                .ok_or_else(|| not_found("Paywall"))?;
+            let next_rev = prev.revision + 1;
+            let content = wrap_paywall_content(&repaired.doc, next_rev);
+            let (draft_ref, pub_ref, pub_at) = if publish {
+                (None, Some(&content), Some(now))
+            } else {
+                (Some(&content), prev.published.as_ref(), prev.published_at)
+            };
+            fr_db::paywalls::save(
+                &client,
+                &prev.id,
+                &PaywallWrite {
+                    name: Some(paywall_name),
+                    offering_id: Some(&offering_id),
+                    automatically_scale_font_size: true,
+                    revision: next_rev,
+                    draft: draft_ref,
+                    published: pub_ref,
+                    template: prev.template.as_ref(),
+                    published_at: pub_at,
+                },
+            )
+            .await?
+            .ok_or_else(|| V2Error::internal("paywall vanished during auto-paywall save"))?
+        } else {
+            let pw_id = random_id("pw", 14);
+            let content = wrap_paywall_content(&repaired.doc, 1);
+            let (draft_ref, pub_ref, pub_at) = if publish {
+                (None, Some(&content), Some(now))
+            } else {
+                (Some(&content), None, None)
+            };
+            fr_db::paywalls::insert(
+                &client,
+                &NewPaywall {
+                    id: &pw_id,
+                    project_id: &project_id,
+                    name: Some(paywall_name),
+                    offering_id: Some(&offering_id),
+                    automatically_scale_font_size: true,
+                    revision: 1,
+                    draft: draft_ref,
+                    published: pub_ref,
+                    published_at: pub_at,
+                    created_at: now,
+                },
+            )
+            .await?
+        };
+
+        let manifest = build_manifest(&client, &state, &headers, &project_id).await?;
+        Ok::<Value, V2Error>(json!({
+            "object": "auto_paywall_result",
+            "paywall": {
+                "id": row.id,
+                "name": row.name,
+                "offering_id": row.offering_id,
+                "revision": row.revision,
+                "status": if row.published.is_some() { "published" } else { "draft" },
+                "has_published": row.published.is_some(),
+                "published_at": row.published_at.map(|t| t.timestamp_millis()),
+            },
+            "template_id": template_id,
+            "offering_id": offering_id,
+            "entitlement_id": entitlement_id,
+            "packages_created": packages_created,
+            "published": row.published.is_some(),
+            "manifest": manifest,
+        }))
+    }
+    .await;
+    match answer {
+        Ok(body) => (StatusCode::OK, Json(body)).into_response(),
+        Err(err) => err.into_response(),
+    }
+}
+
+/// One-click automatic mobile Onboarding provisioning for FullApp Studio
+/// (`POST /v2/connect/projects/{project_id}/auto-onboarding`).
+///
+/// Builds an Adapty-style onboarding from a built-in template, wires its paywall handoff to the
+/// project's target or current offering, validates it, saves it, and optionally publishes it
+/// immediately so mobile SDKs fetch it right away.
+async fn connect_auto_onboarding(
+    State(state): State<AppState>,
+    Path(project_id): Path<String>,
+    headers: HeaderMap,
+    body: Bytes,
+) -> Response {
+    let answer = async {
+        let client = database(&state).await?;
+        authorize_scopes(
+            &client,
+            &state,
+            &headers,
+            &project_id,
+            &["project_configuration:offerings:read_write"],
+        )
+        .await?;
+        let raw: Value = if body.is_empty() {
+            json!({})
+        } else {
+            read_json(&body)?
+        };
+        let Some(obj) = raw.as_object() else {
+            return Err(V2Error::param(
+                "Request body must be a JSON object.",
+                "body",
+            ));
+        };
+        let now = request_now(&state);
+
+        let template_id = str_opt(obj, "template_id").unwrap_or("fitness_quiz");
+        let meta = fr_onboardings::templates::TEMPLATES
+            .iter()
+            .find(|t| t.id == template_id)
+            .ok_or_else(|| {
+                let ids = fr_onboardings::templates::TEMPLATES
+                    .iter()
+                    .map(|t| t.id)
+                    .collect::<Vec<_>>()
+                    .join(", ");
+                V2Error::param(
+                    format!("Unknown template_id '{template_id}'. Available: {ids}."),
+                    "template_id",
+                )
+            })?;
+        let name = str_opt(obj, "name").unwrap_or(meta.name);
+        let placement = str_opt(obj, "placement").unwrap_or("app_launch");
+        let publish = obj.get("publish").and_then(Value::as_bool).unwrap_or(true);
+        let replace_existing = obj
+            .get("replace_existing")
+            .and_then(Value::as_bool)
+            .unwrap_or(true);
+
+        // Pick paywall offering id for exit_action handoff.
+        let exit_offering =
+            match str_opt(obj, "exit_offering_id").or_else(|| str_opt(obj, "offering_id")) {
+                Some(o) => Some(o.to_owned()),
+                None => fr_db::catalog_v2::offerings(&client, &project_id)
+                    .await?
+                    .into_iter()
+                    .find(|o| o.is_current)
+                    .map(|o| o.lookup_key),
+            };
+
+        let mut doc =
+            fr_onboardings::templates::build_template(template_id, exit_offering.as_deref())
+                .ok_or_else(|| V2Error::internal("onboarding template disappeared"))?;
+
+        // Apply optional theme overrides from FullApp branding.
+        if let Some(theme) = doc.get_mut("theme").and_then(Value::as_object_mut) {
+            if let Some(accent) = str_opt(obj, "accent_color") {
+                theme.insert("primary".to_owned(), json!(accent));
+            }
+            if let Some(bg) = str_opt(obj, "background_color") {
+                theme.insert("background".to_owned(), json!(bg));
+            }
+        }
+        if let Some(custom_doc) = obj.get("document")
+            && custom_doc.is_object()
+        {
+            doc = custom_doc.clone();
+        }
+
+        let validation = fr_onboardings::validate_onboarding(&doc);
+        if !validation.valid {
+            let msg = validation
+                .errors
+                .first()
+                .map(|e| format!("{}: {}", e.path, e.message))
+                .unwrap_or_else(|| "Onboarding document failed validation.".to_owned());
+            return Err(V2Error {
+                status: StatusCode::UNPROCESSABLE_ENTITY,
+                kind: "unprocessable_entity_error",
+                message: msg,
+                param: None,
+                retryable: false,
+            });
+        }
+
+        let base_identifier = str_opt(obj, "identifier")
+            .map(slugify_identifier)
+            .filter(|s| !s.is_empty())
+            .unwrap_or_else(|| slugify_identifier(name));
+        let existing =
+            fr_db::onboardings::find_by_identifier(&client, &project_id, &base_identifier).await?;
+
+        let row = if let Some(mut prev) = existing {
+            if replace_existing {
+                prev.name = name.to_owned();
+                prev.placement = Some(placement.to_owned());
+                prev.revision += 1;
+                prev.draft = Some(doc.clone());
+                if publish {
+                    prev.status = "published".to_owned();
+                    prev.published = Some(doc.clone());
+                    prev.published_at = Some(now);
+                }
+                prev.updated_at = now;
+                let saved = fr_db::onboardings::save(&client, &prev).await?;
+                let ver_id = random_id("onbv", 12);
+                fr_db::onboardings::insert_version(
+                    &client,
+                    &ver_id,
+                    &saved.id,
+                    &project_id,
+                    saved.revision,
+                    if publish { "published" } else { "draft" },
+                    &doc,
+                    now,
+                )
+                .await?;
+                saved
+            } else {
+                let unique_id = format!("{base_identifier}_{}", random_id("", 4));
+                create_and_optionally_publish_onboarding(
+                    &client,
+                    &project_id,
+                    &unique_id,
+                    name,
+                    placement,
+                    &doc,
+                    publish,
+                    now,
+                )
+                .await?
+            }
+        } else {
+            create_and_optionally_publish_onboarding(
+                &client,
+                &project_id,
+                &base_identifier,
+                name,
+                placement,
+                &doc,
+                publish,
+                now,
+            )
+            .await?
+        };
+
+        let manifest = build_manifest(&client, &state, &headers, &project_id).await?;
+        Ok::<Value, V2Error>(json!({
+            "object": "auto_onboarding_result",
+            "onboarding": {
+                "id": row.id,
+                "identifier": row.identifier,
+                "name": row.name,
+                "placement": row.placement,
+                "status": row.status,
+                "has_published": row.published.is_some() && row.status == "published",
+                "revision": row.revision,
+                "published_at": row.published_at.map(|t| t.timestamp_millis()),
+            },
+            "template_id": template_id,
+            "published": row.published.is_some() && row.status == "published",
+            "manifest": manifest,
+        }))
+    }
+    .await;
+    match answer {
+        Ok(body) => (StatusCode::OK, Json(body)).into_response(),
+        Err(err) => err.into_response(),
+    }
+}
+
+#[allow(clippy::too_many_arguments)]
+async fn create_and_optionally_publish_onboarding(
+    client: &fr_db::Client,
+    project_id: &str,
+    identifier: &str,
+    name: &str,
+    placement: &str,
+    doc: &Value,
+    publish: bool,
+    now: chrono::DateTime<chrono::Utc>,
+) -> Result<fr_db::onboardings::OnboardingRow, V2Error> {
+    let id = random_id("onb", 12);
+    let mut created = fr_db::onboardings::insert(
+        client,
+        &NewOnboarding {
+            id: &id,
+            project_id,
+            identifier,
+            name,
+            placement: Some(placement),
+            audience_id: None,
+            priority: 100,
+            draft: Some(doc),
+            now,
+        },
+    )
+    .await?;
+    if publish {
+        created.status = "published".to_owned();
+        created.published = Some(doc.clone());
+        created.published_at = Some(now);
+        created.revision = 2;
+        created.updated_at = now;
+        created = fr_db::onboardings::save(client, &created).await?;
+    }
+    let ver_id = random_id("onbv", 12);
+    fr_db::onboardings::insert_version(
+        client,
+        &ver_id,
+        &created.id,
+        project_id,
+        created.revision,
+        if publish { "published" } else { "draft" },
+        doc,
+        now,
+    )
+    .await?;
+    Ok(created)
+}
+
+fn str_opt<'a>(obj: &'a Map<String, Value>, key: &str) -> Option<&'a str> {
+    obj.get(key)
+        .and_then(Value::as_str)
+        .map(str::trim)
+        .filter(|s| !s.is_empty())
+}
+
+fn wrap_paywall_content(doc: &Value, revision: i32) -> Value {
+    json!({
+        "revision": revision,
+        "components_config": doc.get("components_config").cloned().unwrap_or_else(|| json!({})),
+        "components_localizations": doc.get("components_localizations").cloned().unwrap_or_else(|| json!({})),
+        "default_locale": doc.get("default_locale").cloned().unwrap_or_else(|| json!("en_US")),
+        "automatically_scale_font_size": true,
+    })
+}
+
+fn slugify_identifier(input: &str) -> String {
+    let mut out = String::with_capacity(input.len());
+    let mut prev_underscore = false;
+    for ch in input.trim().chars() {
+        let lower = ch.to_ascii_lowercase();
+        if lower.is_ascii_alphanumeric() {
+            out.push(lower);
+            prev_underscore = false;
+        } else if !prev_underscore && !out.is_empty() {
+            out.push('_');
+            prev_underscore = true;
+        }
+    }
+    let trimmed = out.trim_matches('_').to_owned();
+    if trimmed.is_empty() {
+        "onboarding".to_owned()
+    } else {
+        trimmed
+    }
+}
+
 async fn build_manifest(
     client: &fr_db::Client,
     state: &AppState,
@@ -551,6 +1187,32 @@ async fn build_manifest(
                 "packages": packages_by_offering.remove(&o.id).unwrap_or_default(),
             })
         }).collect::<Vec<_>>(),
+        "paywalls": paywalls.iter().map(|p| json!({
+            "id": p.id,
+            "name": p.name,
+            "offering_id": p.offering_id,
+            "revision": p.revision,
+            "status": if p.published.is_some() { "published" } else { "draft" },
+            "has_published": p.published.is_some(),
+            "published_at": p.published_at.map(|t| t.timestamp_millis()),
+            "created_at": p.created_at.timestamp_millis(),
+        })).collect::<Vec<_>>(),
+        "paywall_templates": fr_paywalls::gallery::TEMPLATES.iter().map(|t| json!({
+            "id": t.id,
+            "name": t.name,
+            "description": t.description,
+            "screens": t.screens,
+            "packages": t.packages,
+            "tags": t.tags,
+            "evidence": t.evidence,
+        })).collect::<Vec<_>>(),
+        "onboarding_templates": fr_onboardings::templates::TEMPLATES.iter().map(|t| json!({
+            "id": t.id,
+            "name": t.name,
+            "category": t.category,
+            "description": t.description,
+            "screen_count": t.screen_count,
+        })).collect::<Vec<_>>(),
         "onboardings": onboardings.iter().map(|o| json!({
             "id": o.id,
             "identifier": o.identifier,

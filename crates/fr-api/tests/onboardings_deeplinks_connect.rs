@@ -689,3 +689,112 @@ async fn deep_links_os_files_redirect_deferred_attribution_and_revenue() {
     assert_eq!(st, StatusCode::CREATED);
     assert_eq!(json_body(&bytes)["slug"], "invite-bob");
 }
+
+#[tokio::test]
+async fn connect_auto_paywall_and_auto_onboarding_provision_and_publish() {
+    let (_db, router, _session, secret_a, sdk_key, proj_a) = setup_fixture().await;
+    let auth = format!("Bearer {secret_a}");
+    let sdk_auth = format!("Bearer {sdk_key}");
+
+    // 1. One-click auto-paywall on a fresh project auto-creates entitlement, offering, packages,
+    //    products, builds from template, validates, attaches and publishes in one round-trip.
+    let (st, _, bytes) = send_req(
+        &router,
+        Method::POST,
+        &format!("/v2/connect/projects/{proj_a}/auto-paywall"),
+        &[("authorization", &auth)],
+        Some(json!({
+            "name": "FullApp Auto Pro Paywall",
+            "template_id": "trial_timeline",
+            "app_name": "Alpha Fitness",
+            "accent_color": "#F7B500",
+            "publish": true
+        })),
+    )
+    .await;
+    assert_eq!(st, StatusCode::OK);
+    let pw_res = json_body(&bytes);
+    assert_eq!(pw_res["object"], "auto_paywall_result");
+    assert_eq!(pw_res["published"], true);
+    assert_eq!(pw_res["packages_created"], 2);
+    assert_eq!(pw_res["paywall"]["status"], "published");
+    assert_eq!(pw_res["paywall"]["name"], "FullApp Auto Pro Paywall");
+    assert_eq!(pw_res["manifest"]["paywalls"].as_array().unwrap().len(), 1);
+    assert_eq!(
+        pw_res["manifest"]["paywall_templates"]
+            .as_array()
+            .unwrap()
+            .len(),
+        10
+    );
+    assert_eq!(
+        pw_res["manifest"]["onboarding_templates"]
+            .as_array()
+            .unwrap()
+            .len(),
+        5
+    );
+    assert_eq!(pw_res["manifest"]["offerings"][0]["has_paywall"], true);
+    assert_eq!(
+        pw_res["manifest"]["offerings"][0]["packages"]
+            .as_array()
+            .unwrap()
+            .len(),
+        2
+    );
+
+    // Re-running auto-paywall updates in place idempotently (bumping revision, 0 new packages).
+    let (st, _, bytes) = send_req(
+        &router,
+        Method::POST,
+        &format!("/v2/connect/projects/{proj_a}/auto-paywall"),
+        &[("authorization", &auth)],
+        Some(json!({
+            "name": "FullApp Annual First",
+            "template_id": "annual_two_plan",
+            "publish": true
+        })),
+    )
+    .await;
+    assert_eq!(st, StatusCode::OK);
+    let pw_res2 = json_body(&bytes);
+    assert_eq!(pw_res2["packages_created"], 0);
+    assert_eq!(pw_res2["paywall"]["revision"], 2);
+    assert_eq!(pw_res2["paywall"]["name"], "FullApp Annual First");
+
+    // 2. One-click auto-onboarding creates + publishes immediately, and SDK fetches it live!
+    let (st, _, bytes) = send_req(
+        &router,
+        Method::POST,
+        &format!("/v2/connect/projects/{proj_a}/auto-onboarding"),
+        &[("authorization", &auth)],
+        Some(json!({
+            "name": "FullApp Launch Onboarding",
+            "template_id": "productivity_goals",
+            "placement": "app_launch",
+            "accent_color": "#3B82F6",
+            "publish": true
+        })),
+    )
+    .await;
+    assert_eq!(st, StatusCode::OK);
+    let onb_res = json_body(&bytes);
+    assert_eq!(onb_res["object"], "auto_onboarding_result");
+    assert_eq!(onb_res["published"], true);
+    assert_eq!(onb_res["onboarding"]["status"], "published");
+    assert_eq!(onb_res["onboarding"]["placement"], "app_launch");
+    let onb_id = onb_res["onboarding"]["id"].as_str().unwrap().to_owned();
+
+    // Mobile SDK immediately receives the published onboarding on `app_launch`!
+    let (st, _, bytes) = send_req(
+        &router,
+        Method::GET,
+        "/v1/subscribers/mobile_auto_user/onboardings?placement=app_launch",
+        &[("authorization", &sdk_auth)],
+        None,
+    )
+    .await;
+    assert_eq!(st, StatusCode::OK);
+    let sdk_onb = json_body(&bytes);
+    assert_eq!(sdk_onb["onboarding"]["id"], onb_id);
+}

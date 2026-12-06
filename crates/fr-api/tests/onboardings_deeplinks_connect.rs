@@ -708,6 +708,10 @@ async fn connect_auto_paywall_and_auto_onboarding_provision_and_publish() {
             "template_id": "trial_timeline",
             "app_name": "Alpha Fitness",
             "accent_color": "#F7B500",
+            "template_state": {
+                "sections": ["hero", "trial_timeline", "packages", "cta"],
+                "auto_theme": true
+            },
             "publish": true
         })),
     )
@@ -719,6 +723,8 @@ async fn connect_auto_paywall_and_auto_onboarding_provision_and_publish() {
     assert_eq!(pw_res["packages_created"], 2);
     assert_eq!(pw_res["paywall"]["status"], "published");
     assert_eq!(pw_res["paywall"]["name"], "FullApp Auto Pro Paywall");
+    assert_eq!(pw_res["paywall"]["template"]["auto_theme"], true);
+    assert!(pw_res["paywall"]["components"]["published"].is_object());
     assert_eq!(pw_res["manifest"]["paywalls"].as_array().unwrap().len(), 1);
     assert_eq!(
         pw_res["manifest"]["paywall_templates"]
@@ -772,7 +778,11 @@ async fn connect_auto_paywall_and_auto_onboarding_provision_and_publish() {
             "name": "FullApp Launch Onboarding",
             "template_id": "productivity_goals",
             "placement": "app_launch",
-            "accent_color": "#3B82F6",
+            "primary_color": "#3B82F6",
+            "background_color": "#0F172A",
+            "surface_color": "#1E293B",
+            "text_color": "#F8FAFC",
+            "corner_radius": 20,
             "publish": true
         })),
     )
@@ -783,6 +793,18 @@ async fn connect_auto_paywall_and_auto_onboarding_provision_and_publish() {
     assert_eq!(onb_res["published"], true);
     assert_eq!(onb_res["onboarding"]["status"], "published");
     assert_eq!(onb_res["onboarding"]["placement"], "app_launch");
+    assert_eq!(
+        onb_res["onboarding"]["document"]["theme"]["primary"],
+        "#3B82F6"
+    );
+    assert_eq!(
+        onb_res["onboarding"]["document"]["theme"]["surface"],
+        "#1E293B"
+    );
+    assert_eq!(
+        onb_res["onboarding"]["document"]["theme"]["corner_radius"],
+        20
+    );
     let onb_id = onb_res["onboarding"]["id"].as_str().unwrap().to_owned();
 
     // Mobile SDK immediately receives the published onboarding on `app_launch`!

@@ -679,31 +679,47 @@ async fn connect_auto_paywall(
             })
             .collect();
         let icon_base = format!("{base}/assets/icons");
-        let built = fr_paywalls::gallery::build(
-            template_id,
-            &fr_paywalls::gallery::TemplateInput {
-                app_name: str_opt(obj, "app_name").map(str::to_owned),
-                packages: if template_pkgs.is_empty() {
-                    None
-                } else {
-                    Some(template_pkgs)
+        let template_state = obj.get("template_state").cloned();
+        let custom_doc_override = if obj.get("components_config").is_some()
+            && obj.get("components_localizations").is_some()
+        {
+            Some(json!({
+                "components_config": obj["components_config"].clone(),
+                "components_localizations": obj["components_localizations"].clone(),
+                "default_locale": str_opt(obj, "locale").unwrap_or("en_US"),
+            }))
+        } else {
+            None
+        };
+        let built = if let Some(custom) = custom_doc_override {
+            custom
+        } else {
+            fr_paywalls::gallery::build(
+                template_id,
+                &fr_paywalls::gallery::TemplateInput {
+                    app_name: str_opt(obj, "app_name").map(str::to_owned),
+                    packages: if template_pkgs.is_empty() {
+                        None
+                    } else {
+                        Some(template_pkgs)
+                    },
+                    colors: fr_paywalls::gallery::TemplateColors {
+                        accent: str_opt(obj, "accent_color").map(str::to_owned),
+                        background: str_opt(obj, "background_color").map(str::to_owned),
+                        text: str_opt(obj, "text_color").map(str::to_owned),
+                    },
+                    image_url: str_opt(obj, "image_url").map(str::to_owned),
+                    image_width: None,
+                    image_height: None,
+                    icon_base_url: Some(icon_base.clone()),
+                    terms_url: str_opt(obj, "terms_url").map(str::to_owned),
+                    privacy_url: str_opt(obj, "privacy_url").map(str::to_owned),
+                    locale: str_opt(obj, "locale").map(str::to_owned),
+                    now: now.timestamp_millis(),
                 },
-                colors: fr_paywalls::gallery::TemplateColors {
-                    accent: str_opt(obj, "accent_color").map(str::to_owned),
-                    background: str_opt(obj, "background_color").map(str::to_owned),
-                    text: str_opt(obj, "text_color").map(str::to_owned),
-                },
-                image_url: str_opt(obj, "image_url").map(str::to_owned),
-                image_width: None,
-                image_height: None,
-                icon_base_url: Some(icon_base.clone()),
-                terms_url: str_opt(obj, "terms_url").map(str::to_owned),
-                privacy_url: str_opt(obj, "privacy_url").map(str::to_owned),
-                locale: str_opt(obj, "locale").map(str::to_owned),
-                now: now.timestamp_millis(),
-            },
-        )
-        .ok_or_else(|| V2Error::internal("gallery template disappeared"))?;
+            )
+            .ok_or_else(|| V2Error::internal("gallery template disappeared"))?
+        };
 
         let repaired = fr_paywalls::repair_paywall(
             &built,
@@ -758,6 +774,7 @@ async fn connect_auto_paywall(
             } else {
                 (Some(&content), prev.published.as_ref(), prev.published_at)
             };
+            let tpl_ref = template_state.as_ref().or(prev.template.as_ref());
             fr_db::paywalls::save(
                 &client,
                 &prev.id,
@@ -768,7 +785,7 @@ async fn connect_auto_paywall(
                     revision: next_rev,
                     draft: draft_ref,
                     published: pub_ref,
-                    template: prev.template.as_ref(),
+                    template: tpl_ref,
                     published_at: pub_at,
                 },
             )
@@ -782,7 +799,7 @@ async fn connect_auto_paywall(
             } else {
                 (Some(&content), None, None)
             };
-            fr_db::paywalls::insert(
+            let inserted = fr_db::paywalls::insert(
                 &client,
                 &NewPaywall {
                     id: &pw_id,
@@ -797,7 +814,27 @@ async fn connect_auto_paywall(
                     created_at: now,
                 },
             )
-            .await?
+            .await?;
+            if let Some(tpl) = template_state.as_ref() {
+                fr_db::paywalls::save(
+                    &client,
+                    &inserted.id,
+                    &PaywallWrite {
+                        name: inserted.name.as_deref(),
+                        offering_id: inserted.offering_id.as_deref(),
+                        automatically_scale_font_size: inserted.automatically_scale_font_size,
+                        revision: inserted.revision,
+                        draft: inserted.draft.as_ref(),
+                        published: inserted.published.as_ref(),
+                        template: Some(tpl),
+                        published_at: inserted.published_at,
+                    },
+                )
+                .await?
+                .unwrap_or(inserted)
+            } else {
+                inserted
+            }
         };
 
         let manifest = build_manifest(&client, &state, &headers, &project_id).await?;
@@ -811,6 +848,11 @@ async fn connect_auto_paywall(
                 "status": if row.published.is_some() { "published" } else { "draft" },
                 "has_published": row.published.is_some(),
                 "published_at": row.published_at.map(|t| t.timestamp_millis()),
+                "components": {
+                    "published": row.published,
+                    "draft": row.draft,
+                },
+                "template": row.template,
             },
             "template_id": template_id,
             "offering_id": offering_id,
@@ -900,13 +942,33 @@ async fn connect_auto_onboarding(
             fr_onboardings::templates::build_template(template_id, exit_offering.as_deref())
                 .ok_or_else(|| V2Error::internal("onboarding template disappeared"))?;
 
-        // Apply optional theme overrides from FullApp branding.
+        // Apply optional theme overrides from FullApp Design System.
         if let Some(theme) = doc.get_mut("theme").and_then(Value::as_object_mut) {
-            if let Some(accent) = str_opt(obj, "accent_color") {
-                theme.insert("primary".to_owned(), json!(accent));
+            if let Some(primary) =
+                str_opt(obj, "primary_color").or_else(|| str_opt(obj, "accent_color"))
+            {
+                theme.insert("primary".to_owned(), json!(primary));
             }
             if let Some(bg) = str_opt(obj, "background_color") {
                 theme.insert("background".to_owned(), json!(bg));
+            }
+            if let Some(surface) = str_opt(obj, "surface_color") {
+                theme.insert("surface".to_owned(), json!(surface));
+            }
+            if let Some(text) = str_opt(obj, "text_color") {
+                theme.insert("text".to_owned(), json!(text));
+            }
+            if let Some(muted) = str_opt(obj, "muted_text_color") {
+                theme.insert("muted_text".to_owned(), json!(muted));
+            }
+            if let Some(secondary) = str_opt(obj, "secondary_accent") {
+                theme.insert("accent".to_owned(), json!(secondary));
+            }
+            if let Some(radius) = obj.get("corner_radius").and_then(Value::as_i64) {
+                theme.insert("corner_radius".to_owned(), json!(radius.clamp(0, 36)));
+            }
+            if let Some(font) = str_opt(obj, "font_family") {
+                theme.insert("font_family".to_owned(), json!(font));
             }
         }
         if let Some(custom_doc) = obj.get("document")
@@ -1004,6 +1066,7 @@ async fn connect_auto_onboarding(
                 "has_published": row.published.is_some() && row.status == "published",
                 "revision": row.revision,
                 "published_at": row.published_at.map(|t| t.timestamp_millis()),
+                "document": row.published.as_ref().or(row.draft.as_ref()),
             },
             "template_id": template_id,
             "published": row.published.is_some() && row.status == "published",

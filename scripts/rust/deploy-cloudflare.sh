@@ -5,19 +5,21 @@
 #   scripts/rust/deploy-cloudflare.sh --instance dev     --schema    # apply pending D1 migrations
 #   scripts/rust/deploy-cloudflare.sh --instance dev     --deploy    # build, deploy, set secrets
 #   scripts/rust/deploy-cloudflare.sh --instance dev     --smoke     # live checks against the host
-#   scripts/rust/deploy-cloudflare.sh --instance prod    --all       # schema + deploy + smoke (Vocostar)
-#   scripts/rust/deploy-cloudflare.sh --instance fullapp --all       # schema + deploy + smoke (FullApp)
+#   scripts/rust/deploy-cloudflare.sh --instance prod       --all    # schema + deploy + smoke (Vocostar)
+#   scripts/rust/deploy-cloudflare.sh --instance fullapp    --all    # schema + deploy + smoke (FullApp)
+#   scripts/rust/deploy-cloudflare.sh --instance afrostream --all    # schema + deploy + smoke (Afrostream)
 #
 # Instances (prd/fullrevenue/PRD.md — always `up.<domain>` by default):
-#   dev     → https://up.mabza.dev     Cloudflare account Mabza,    Worker/D1 fullrevenue-dev, R2 fullrevenue-dev-exports
-#   prod    → https://up.vocostar.com  Cloudflare account Vocostar, Worker/D1 fullrevenue,     R2 fullrevenue-exports
-#   fullapp → https://up.fullapp.io    Cloudflare account FullApp,  Worker/D1 fullrevenue,     R2 fullrevenue-exports
+#   dev        → https://up.mabza.dev       Cloudflare account Mabza,      Worker/D1 fullrevenue-dev, R2 fullrevenue-dev-exports
+#   prod       → https://up.vocostar.com    Cloudflare account Vocostar,   Worker/D1 fullrevenue,     R2 fullrevenue-exports
+#   fullapp    → https://up.fullapp.io      Cloudflare account FullApp,    Worker/D1 fullrevenue,     R2 fullrevenue-exports
+#   afrostream → https://up.afrostream.com  Cloudflare account Afrostream, Worker/D1 fullrevenue,     R2 fullrevenue-exports
 #
 # Authentication: CLOUDFLARE_API_TOKEN in CI (GitHub Actions), or wrangler's OAuth login locally.
 # Values come from the environment or ~/.config/fullrevenue/instances.env, loaded by name and never printed:
-#   FULLREVENUE_CF_ACCOUNT_DEV, FULLREVENUE_CF_ACCOUNT_PROD, FULLREVENUE_CF_ACCOUNT_FULLAPP
+#   FULLREVENUE_CF_ACCOUNT_DEV, FULLREVENUE_CF_ACCOUNT_PROD, FULLREVENUE_CF_ACCOUNT_FULLAPP, FULLREVENUE_CF_ACCOUNT_AFROSTREAM
 #   FULLREVENUE_SIGNING_KEY                                   Ed25519 root key (all instances)
-#   FULLREVENUE_ENCRYPTION_KEY_DEV, FULLREVENUE_ENCRYPTION_KEY_PROD, FULLREVENUE_ENCRYPTION_KEY_FULLAPP
+#   FULLREVENUE_ENCRYPTION_KEY_DEV, FULLREVENUE_ENCRYPTION_KEY_PROD, FULLREVENUE_ENCRYPTION_KEY_FULLAPP, FULLREVENUE_ENCRYPTION_KEY_AFROSTREAM
 # Optional Worker secrets, set when present in that file: FULLREVENUE_STRIPE_CONNECT_*,
 # FULLREVENUE_GOOGLE_OAUTH_CLIENT_*, FULLREVENUE_LICENSE_KEY.
 #
@@ -60,7 +62,12 @@ case "$instance" in
     host="up.fullapp.io"; mail_domain="fullapp.io"
     account_var="FULLREVENUE_CF_ACCOUNT_FULLAPP"; enc_var="FULLREVENUE_ENCRYPTION_KEY_FULLAPP"
     ee_dev="" ;;
-  *) die "--instance dev|prod|fullapp" ;;
+  afrostream)
+    worker="fullrevenue"; db="fullrevenue"; bucket="fullrevenue-exports"
+    host="up.afrostream.com"; mail_domain="afrostream.com"
+    account_var="FULLREVENUE_CF_ACCOUNT_AFROSTREAM"; enc_var="FULLREVENUE_ENCRYPTION_KEY_AFROSTREAM"
+    ee_dev="" ;;
+  *) die "--instance dev|prod|fullapp|afrostream" ;;
 esac
 
 if [ -r "$env_file" ]; then

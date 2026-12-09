@@ -2,7 +2,7 @@
 # Git pre-push hook for FullRevenue (installed into .git/hooks/pre-push).
 # Uses local Wrangler OAuth auth (no Cloudflare API token required):
 #   - push to dev  -> deploys https://up.mabza.dev (Mabza, dev tests)
-#   - push to main -> deploys https://up.vocostar.com (Vocostar) AND https://up.fullapp.io (FullApp)
+#   - push to main -> deploys https://up.vocostar.com (Vocostar), https://up.fullapp.io (FullApp), AND https://up.afrostream.com (Afrostream)
 #
 # Set FULLREVENUE_SKIP_DEPLOY=1 to skip deployment on a push.
 set -euo pipefail
@@ -53,7 +53,8 @@ if [ "$deploy_dev" = "1" ]; then
 fi
 
 if [ "$deploy_main" = "1" ]; then
-  echo "== pre-push: deploying main -> https://up.vocostar.com (Vocostar) + https://up.fullapp.io (FullApp)"
+  echo "== pre-push: deploying main -> https://up.vocostar.com (Vocostar) + https://up.fullapp.io (FullApp) + https://up.afrostream.com (Afrostream)"
   run_deploy prod
   run_deploy fullapp
+  run_deploy afrostream
 fi

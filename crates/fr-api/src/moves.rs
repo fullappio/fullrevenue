@@ -13,6 +13,7 @@
 //! [`crate::move_client::MoveTransport`] seam (a fake in tests; the Worker/self-host adapters are
 //! a later block). [`forwarding_gate`] ports the request gate (`services/archive/gate.ts`).
 
+use crate::clock::Timer;
 use axum::Json;
 use axum::Router;
 use axum::body::to_bytes;
@@ -21,7 +22,6 @@ use axum::http::{HeaderMap, StatusCode, Uri};
 use axum::middleware::Next;
 use axum::response::{IntoResponse, Response};
 use axum::routing::{get, post};
-use std::time::Instant;
 
 use chrono::{DateTime, Utc};
 use fr_importer::{
@@ -846,7 +846,7 @@ async fn run_move_steps(
     secrets: MoveSecrets,
     budget_ms: u64,
 ) -> Result<MoveOutcome, String> {
-    let started = Instant::now();
+    let started = Timer::start();
     let transport = state
         .move_transport()
         .ok_or_else(|| "No move transport is configured on this server.".to_owned())?;
@@ -857,7 +857,7 @@ async fn run_move_steps(
     };
     let mut manifest: Option<fr_importer::Manifest> = None;
     while move_state.phase != Phase::Done {
-        if started.elapsed().as_millis() as u64 >= budget_ms {
+        if started.elapsed_ms() >= budget_ms {
             return Ok(MoveOutcome::More);
         }
         let now = request_now(state);
@@ -906,7 +906,7 @@ async fn run_move_steps(
                     ));
                 }
                 if export.status != "succeeded" {
-                    if started.elapsed().as_millis() as u64 >= budget_ms {
+                    if started.elapsed_ms() >= budget_ms {
                         return Ok(MoveOutcome::More);
                     }
                     continue;
@@ -1160,9 +1160,9 @@ pub(crate) async fn process_server_moves(
     let due = fr_db::imports::due_moves(&client, request_now(state), 3)
         .await
         .map_err(|error| error.to_string())?;
-    let started = Instant::now();
+    let started = Timer::start();
     for id in &due {
-        let left = budget_ms.saturating_sub(started.elapsed().as_millis() as u64);
+        let left = budget_ms.saturating_sub(started.elapsed_ms());
         if left < 1_000 {
             break;
         }

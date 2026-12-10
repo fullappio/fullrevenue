@@ -51,6 +51,8 @@ fr-stores = { path = "../fr-stores" }
 getrandom = "0.2"
 
 [target.'cfg(target_arch = "wasm32")'.dependencies]
+# Use JS Date.now() for chrono::Utc::now() on wasm32 instead of std::time::SystemTime (which panics).
+chrono = { workspace = true, features = ["wasmbind"] }
 # The Workers edge cache (`caches.default`) for the public pages, and `SendFuture` for the
 # Cloudflare for SaaS client (`worker::Fetch`'s promise is not `Send`).
 worker = { version = "0.9", features = ["http", "axum"] }

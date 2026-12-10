@@ -29,6 +29,7 @@
 //!   always has `fetch`); Play one-time products have no write path in the TypeScript either
 //!   (validation refuses them), and Stripe's web-billing products are not created by the editor.
 
+use crate::clock::Deadline;
 use axum::Json;
 use axum::Router;
 use axum::body::Bytes;
@@ -40,7 +41,6 @@ use chrono::Utc;
 use regex::Regex;
 use serde_json::{Map, Value, json};
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
-use std::time::Instant;
 
 use fr_db::catalog_v2::AppCatalogRow;
 use fr_db::product_edits::{
@@ -2562,7 +2562,7 @@ async fn run_commit(
             }
         }
     }
-    let deadline = Instant::now() + std::time::Duration::from_millis(COMMIT_BUDGET_MS);
+    let deadline = Deadline::after_ms(COMMIT_BUDGET_MS);
     let mut price_points: BTreeMap<String, Vec<PricePoint>> = BTreeMap::new();
     let mut fatal: Option<String> = None;
     if let CommitBackend::PlayUnavailable(error) = &backend {
@@ -2570,7 +2570,7 @@ async fn run_commit(
         fatal = Some(play_error_message(error));
     }
     for (key, positions) in &groups {
-        if Instant::now() > deadline {
+        if deadline.expired() {
             break;
         }
         let rows: Vec<&ProductEditLineRow> = positions.iter().map(|&slot| &pending[slot]).collect();
@@ -2858,7 +2858,7 @@ async fn commit_apple<T: ConnectTransport>(
     edit: &ProductEditRow,
     created: &mut BTreeMap<String, String>,
     price_points: &mut BTreeMap<String, Vec<PricePoint>>,
-    deadline: Instant,
+    deadline: Deadline,
     api: &AppStoreConnectApi<T>,
     rows: &[&ProductEditLineRow],
 ) -> Result<Vec<Option<Outcome>>, CommitStoreError> {
@@ -3004,7 +3004,7 @@ async fn commit_apple<T: ConnectTransport>(
             .collect());
     };
 
-    if Instant::now() > deadline {
+    if deadline.expired() {
         return Ok(rows.iter().map(|_| None).collect());
     }
     if is_sub {
@@ -3045,7 +3045,7 @@ async fn commit_apple<T: ConnectTransport>(
                 ))));
                 continue;
             }
-            if Instant::now() > deadline {
+            if deadline.expired() {
                 out.push(None);
                 continue;
             }
@@ -3138,7 +3138,7 @@ async fn commit_apple<T: ConnectTransport>(
     }
     let territories: Vec<String> = rows.iter().map(|row| row.territory.clone()).collect();
     points_for(api, price_points, false, &reference, &territories, deadline).await?;
-    if Instant::now() > deadline {
+    if deadline.expired() {
         return Ok(rows.iter().map(|_| None).collect());
     }
     let mut now_price: BTreeMap<String, Option<i64>> = BTreeMap::new();
@@ -3288,7 +3288,7 @@ async fn points_for<T: ConnectTransport>(
     subscription: bool,
     reference: &str,
     territories: &[String],
-    deadline: Instant,
+    deadline: Deadline,
 ) -> Result<(), CommitStoreError> {
     let mut seen = BTreeSet::new();
     let missing: Vec<String> = territories
@@ -3304,7 +3304,7 @@ async fn points_for<T: ConnectTransport>(
         .cloned()
         .collect();
     for chunk in missing.chunks(20) {
-        if Instant::now() > deadline {
+        if deadline.expired() {
             return Err(CommitStoreError::OutOfTime);
         }
         let got = if subscription {

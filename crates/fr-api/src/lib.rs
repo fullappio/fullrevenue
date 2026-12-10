@@ -22,6 +22,7 @@ mod benchmarks;
 mod billing;
 mod catalog;
 mod charts;
+mod clock;
 mod cloudflare;
 mod connect;
 mod country;

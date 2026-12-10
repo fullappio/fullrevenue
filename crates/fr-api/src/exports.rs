@@ -14,8 +14,8 @@
 //! Files in the archive are exactly `fr-importer`'s: the manifest and checksums are verified by
 //! `ArchiveReader::verify` in the tests, and a `fullrevenue-cli move` on the TS side can read them.
 
+use crate::clock::Timer;
 use std::collections::BTreeMap;
-use std::time::Instant;
 
 use axum::Json;
 use axum::Router;
@@ -603,7 +603,7 @@ pub(crate) async fn advance_slice(
     row: &fr_db::imports::ProjectExportRow,
     budget_ms: u64,
 ) -> Result<fr_db::imports::ProjectExportRow, String> {
-    let started = Instant::now();
+    let started = Timer::start();
     let now = request_now(state);
     let store = archive_store(state, client);
     let shapes = fr_db::archive::table_shapes(client)
@@ -671,7 +671,7 @@ pub(crate) async fn advance_slice(
     };
     let mut wrote = false;
     while progress.table < ARCHIVE_TABLES.len() {
-        if wrote && started.elapsed().as_millis() as u64 >= budget_ms {
+        if wrote && started.elapsed_ms() >= budget_ms {
             let tables_value = serde_json::to_value(&tables).map_err(|error| error.to_string())?;
             let progress_value =
                 serde_json::to_value(&progress).map_err(|error| error.to_string())?;
